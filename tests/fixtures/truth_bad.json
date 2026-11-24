@@ -1,0 +1,8 @@
+{"skills": [
+  {"canonical": "azure", "have": 15, "evidence": "listed", "verified": true},
+  {"canonical": "sas", "have": 0.5, "evidence": "none", "verified": true},
+  {"canonical": "python", "have": 2, "evidence": "x", "verified": false},
+  {"canonical": "Python", "have": 1, "evidence": "x", "verified": true},
+  {"canonical": "dbt", "have": "1", "evidence": "x", "verified": true},
+  {"have": 1}
+]}

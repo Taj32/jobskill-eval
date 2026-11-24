@@ -1,0 +1,5 @@
+{"_instructions": "fixture", "skills": [
+  {"canonical": "Python", "have": 2, "evidence": "SafeAI", "verified": true},
+  {"canonical": "fhir", "have": 0.5, "evidence": "coursework", "verified": true},
+  {"canonical": "aws", "have": 0, "evidence": "none", "verified": true}
+]}

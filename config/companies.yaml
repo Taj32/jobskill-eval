@@ -1,0 +1,148 @@
+# Hand-edited company list. NAMES ONLY: ATS boards are resolved by `jobskill resolve` into
+# data/reference/ats_tokens.yaml. To force a value, set ats (+ token, region) here; it wins.
+# is_target = employer is on your seed-employer list (weights 1.5 in demand scoring, spec s8).
+# Types in manual_types default to ats=manual (Workday/iCIMS etc.) unless a board is found.
+manual_types: [health_system, payer, pharma, bank]
+companies:
+  # ---- Track A / healthtech + AI -------------------------------------------------------
+  - {name: Abridge, tracks: [A], employer_type: healthtech, is_target: true}
+  - {name: PathAI, tracks: [A, C], employer_type: healthtech, is_target: true}
+  - {name: Flatiron Health, tracks: [A, C], employer_type: healthtech, is_target: true}
+  - {name: Tempus AI, tracks: [A], employer_type: healthtech, is_target: true}
+  - {name: Komodo Health, tracks: [A, B], employer_type: healthtech, is_target: true}
+  - {name: Aledade, tracks: [A, B], employer_type: healthtech, is_target: true}
+  - {name: Oscar Health, tracks: [A, B, C], employer_type: healthtech, is_target: true}
+  - {name: athenahealth, tracks: [A, C], employer_type: healthtech, is_target: true}
+  - {name: MITRE, tracks: [A, B, C], employer_type: other, is_target: true, ats: manual}
+  - {name: Philips, tracks: [A, C], employer_type: healthtech, is_target: true}
+  - {name: GE HealthCare, tracks: [A], employer_type: healthtech, is_target: true}
+  - {name: Siemens Healthineers, tracks: [A], employer_type: healthtech, is_target: true}
+  - {name: Veeva, tracks: [A], employer_type: healthtech, is_target: true}
+  - {name: IQVIA, tracks: [A], employer_type: healthtech, is_target: true}
+  - {name: Moderna, tracks: [A], employer_type: pharma, is_target: true}
+  - {name: Merck, tracks: [A], employer_type: pharma, is_target: true}
+  - {name: Pfizer, tracks: [A], employer_type: pharma, is_target: true}
+  - {name: Sanofi, tracks: [A], employer_type: pharma, is_target: true}
+  - {name: Bristol Myers Squibb, tracks: [A], employer_type: pharma, is_target: true}
+  - {name: Novartis, tracks: [A], employer_type: pharma, is_target: true}
+  - {name: Johnson & Johnson, tracks: [A], employer_type: pharma, is_target: true}
+  - {name: Microsoft, tracks: [A, C], employer_type: big_tech, is_target: true, ats: manual}
+  - {name: Google, tracks: [A, C], employer_type: big_tech, is_target: true, ats: manual}
+  - {name: Adobe, tracks: [A], employer_type: big_tech, is_target: true, ats: manual}
+  - {name: Ambience Healthcare, tracks: [A], employer_type: healthtech}
+  - {name: Hippocratic AI, tracks: [A], employer_type: healthtech}
+  - {name: Nabla, tracks: [A], employer_type: healthtech}
+  - {name: Suki, tracks: [A], employer_type: healthtech}
+  - {name: Datavant, tracks: [A, B], employer_type: healthtech}
+  - {name: Truveta, tracks: [A, B], employer_type: healthtech}
+  - {name: Cohere Health, tracks: [A, B], employer_type: healthtech}
+  - {name: Zocdoc, tracks: [A, C], employer_type: healthtech}
+  - {name: Ro, tracks: [A, C], employer_type: healthtech}
+  - {name: Color Health, tracks: [A, B], employer_type: healthtech}
+  - {name: Included Health, tracks: [A, B], employer_type: healthtech}
+  - {name: Spring Health, tracks: [A, B], employer_type: healthtech}
+  - {name: Headway, tracks: [A], employer_type: healthtech}
+  - {name: Devoted Health, tracks: [A, B], employer_type: healthtech}
+  - {name: Lyra Health, tracks: [A, B], employer_type: healthtech}
+  - {name: Carbon Health, tracks: [A], employer_type: healthtech}
+  - {name: Anthropic, tracks: [A], employer_type: ai_startup}
+  - {name: OpenAI, tracks: [A], employer_type: ai_startup}
+  - {name: Cohere, tracks: [A], employer_type: ai_startup}
+  - {name: Scale AI, tracks: [A], employer_type: ai_startup}
+  - {name: Databricks, tracks: [A, C], employer_type: ai_startup}
+  - {name: Hugging Face, tracks: [A], employer_type: ai_startup}
+  - {name: AstraZeneca, tracks: [A], employer_type: pharma}
+  - {name: GSK, tracks: [A], employer_type: pharma}
+  - {name: Eli Lilly, tracks: [A], employer_type: pharma}
+  - {name: Regeneron, tracks: [A], employer_type: pharma}
+  - {name: Amgen, tracks: [A], employer_type: pharma}
+  # ---- Track B / health systems, payers, health analytics -------------------------------
+  - {name: Mass General Brigham, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Boston Children's Hospital, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Dana-Farber Cancer Institute, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Beth Israel Lahey Health, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Penn Medicine, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Children's Hospital of Philadelphia, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Jefferson Health, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Lehigh Valley Health Network, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: St. Luke's University Health Network, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: NYU Langone Health, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Mount Sinai Health System, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Northwell Health, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Johns Hopkins Medicine, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: Yale New Haven Health, tracks: [B], employer_type: health_system, is_target: true}
+  - {name: EmblemHealth, tracks: [B], employer_type: payer, is_target: true}
+  - {name: NewYork-Presbyterian, tracks: [B], employer_type: health_system}
+  - {name: Montefiore Health System, tracks: [B], employer_type: health_system}
+  - {name: Memorial Sloan Kettering, tracks: [B], employer_type: health_system}
+  - {name: Weill Cornell Medicine, tracks: [B], employer_type: health_system}
+  - {name: Columbia University Irving Medical Center, tracks: [B], employer_type: health_system}
+  - {name: Hackensack Meridian Health, tracks: [B], employer_type: health_system}
+  - {name: RWJBarnabas Health, tracks: [B], employer_type: health_system}
+  - {name: Atlantic Health System, tracks: [B], employer_type: health_system}
+  - {name: Geisinger, tracks: [B], employer_type: health_system}
+  - {name: ChristianaCare, tracks: [B], employer_type: health_system}
+  - {name: MedStar Health, tracks: [B], employer_type: health_system}
+  - {name: Tufts Medicine, tracks: [B], employer_type: health_system}
+  - {name: UMass Memorial Health, tracks: [B], employer_type: health_system}
+  - {name: Brown University Health, tracks: [B], employer_type: health_system}
+  - {name: Independence Blue Cross, tracks: [B], employer_type: payer}
+  - {name: Highmark Health, tracks: [B], employer_type: payer}
+  - {name: Horizon Blue Cross Blue Shield of New Jersey, tracks: [B], employer_type: payer}
+  - {name: CVS Health, tracks: [B], employer_type: payer}
+  - {name: Cigna, tracks: [B], employer_type: payer}
+  - {name: Optum, tracks: [B], employer_type: payer}
+  - {name: Elevance Health, tracks: [B], employer_type: payer}
+  - {name: Humana, tracks: [B], employer_type: payer}
+  - {name: Clarify Health, tracks: [B], employer_type: healthtech}
+  - {name: Health Catalyst, tracks: [B], employer_type: healthtech}
+  - {name: Definitive Healthcare, tracks: [B], employer_type: healthtech}
+  - {name: Evolent Health, tracks: [B], employer_type: healthtech}
+  - {name: Inovalon, tracks: [B], employer_type: healthtech}
+  - {name: Cotiviti, tracks: [B], employer_type: healthtech}
+  # ---- Track C / SWE + data engineering -------------------------------------------------
+  - {name: Capital One, tracks: [C], employer_type: bank, is_target: true}
+  - {name: JPMorgan Chase, tracks: [C], employer_type: bank, is_target: true}
+  - {name: Bloomberg, tracks: [C], employer_type: other, is_target: true, ats: manual}
+  - {name: Epic Systems, tracks: [C], employer_type: healthtech, is_target: true, ats: manual}
+  - {name: Amazon, tracks: [C], employer_type: big_tech, ats: manual}
+  - {name: Meta, tracks: [C], employer_type: big_tech, ats: manual}
+  - {name: Two Sigma, tracks: [C], employer_type: other}
+  - {name: Jane Street, tracks: [C], employer_type: other}
+  - {name: Citadel, tracks: [C], employer_type: other}
+  - {name: Stripe, tracks: [C], employer_type: other}
+  - {name: Datadog, tracks: [C], employer_type: other}
+  - {name: MongoDB, tracks: [C], employer_type: other}
+  - {name: HubSpot, tracks: [C], employer_type: other}
+  - {name: Toast, tracks: [C], employer_type: other}
+  - {name: Wayfair, tracks: [C], employer_type: other}
+  - {name: Akamai, tracks: [C], employer_type: other}
+  - {name: Squarespace, tracks: [C], employer_type: other}
+  - {name: Etsy, tracks: [C], employer_type: other}
+  - {name: Peloton, tracks: [C], employer_type: other}
+  - {name: Ramp, tracks: [C], employer_type: other}
+  - {name: Plaid, tracks: [C], employer_type: other}
+  - {name: Brex, tracks: [C], employer_type: other}
+  - {name: Betterment, tracks: [C], employer_type: other}
+  - {name: Robinhood, tracks: [C], employer_type: other}
+  - {name: Coinbase, tracks: [C], employer_type: other}
+  - {name: Affirm, tracks: [C], employer_type: other}
+  - {name: Figma, tracks: [C], employer_type: other}
+  - {name: Cloudflare, tracks: [C], employer_type: other}
+  - {name: Okta, tracks: [C], employer_type: other}
+  - {name: Vimeo, tracks: [C], employer_type: other}
+  - {name: DRW, tracks: [C], employer_type: other}
+  - {name: Point72, tracks: [C], employer_type: other}
+  - {name: Goldman Sachs, tracks: [C], employer_type: bank}
+  - {name: Morgan Stanley, tracks: [C], employer_type: bank}
+  - {name: BlackRock, tracks: [C], employer_type: bank}
+  - {name: Fidelity Investments, tracks: [C], employer_type: bank}
+  - {name: Vanguard, tracks: [C], employer_type: bank}
+  - {name: State Street, tracks: [C], employer_type: bank}
+  - {name: Liberty Mutual, tracks: [C], employer_type: other}
+  - {name: Wellington Management, tracks: [C], employer_type: bank}
+  - {name: MathWorks, tracks: [C], employer_type: other}
+  - {name: Analog Devices, tracks: [C], employer_type: other}
+  - {name: Red Hat, tracks: [C], employer_type: other}
+  - {name: Chime, tracks: [C], employer_type: other}
+  - {name: Block, tracks: [C], employer_type: other}

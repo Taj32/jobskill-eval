@@ -1,0 +1,9 @@
+[
+  {"company_name": "Foo Labs", "title": "Software Engineer New Grad", "active": true, "is_visible": true,
+   "url": "https://job-boards.greenhouse.io/foolabs/jobs/4000000001?utm_source=Simplify&ref=Simplify",
+   "locations": ["San Francisco, CA", "New York, NY"], "company_url": "https://foo.io"},
+  {"company_name": "Closed Co", "title": "Backend Engineer", "active": false,
+   "url": "https://jobs.lever.co/closedco/bbbbbbbb-0000-4000-8000-000000000001", "locations": []},
+  {"company_name": "", "title": "nameless", "url": "https://example.com"},
+  "not-a-dict"
+]

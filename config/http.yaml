@@ -1,0 +1,7 @@
+# Polite-client settings. min_interval is per host; robots Crawl-delay can only raise it.
+min_interval_s: 1.0
+max_retries: 4
+backoff_base_s: 2.0
+timeout_s: 30
+max_bytes: 15000000
+respect_robots: true

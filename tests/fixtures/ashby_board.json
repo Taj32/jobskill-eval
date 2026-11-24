@@ -1,0 +1,12 @@
+{"apiVersion": "1", "jobs": [
+  {"title": "AI Engineer", "location": "New York", "department": "Eng", "team": "ML",
+   "isListed": true, "isRemote": true, "workplaceType": "Hybrid", "employmentType": "FullTime",
+   "descriptionHtml": "<p>Python and LLMs.</p>", "descriptionPlain": "Python and LLMs.",
+   "publishedAt": "2026-11-05T10:00:00.000+00:00",
+   "jobUrl": "https://jobs.ashbyhq.com/exampleco/3F2B9C1E-0000-4000-8000-00000000AAAA",
+   "applyUrl": "https://jobs.ashbyhq.com/exampleco/3F2B9C1E-0000-4000-8000-00000000AAAA/application"},
+  {"title": "Hidden Role", "location": "Remote", "isListed": false,
+   "descriptionHtml": "<p>Direct link only.</p>",
+   "jobUrl": "https://jobs.ashbyhq.com/exampleco/3f2b9c1e-0000-4000-8000-00000000BBBB"},
+  {"title": "No Url Role", "location": "Remote", "isListed": true, "descriptionPlain": "x"}
+]}

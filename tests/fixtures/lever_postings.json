@@ -1,0 +1,14 @@
+[
+  {"id": "aaaaaaaa-0000-4000-8000-000000000001", "text": "Software Engineer, New Grad",
+   "categories": {"location": "New York, NY", "team": "Platform", "commitment": "Full-time",
+                  "allLocations": ["New York, NY"]},
+   "createdAt": 1762000000000, "hostedUrl": "https://jobs.lever.co/exampleco/aaaaaaaa-0000-4000-8000-000000000001",
+   "workplaceType": "hybrid", "descriptionPlain": "Build services in Java.",
+   "description": "<div>Build services in Java.</div>",
+   "lists": [{"text": "Requirements", "content": "<li>Java</li><li>SQL</li>"}],
+   "additional": "<div>We are an equal opportunity employer.</div>"},
+  {"id": "aaaaaaaa-0000-4000-8000-000000000002", "text": "Data Engineer",
+   "categories": {"allLocations": ["Remote", "Boston, MA"]},
+   "createdAt": 1762100000000, "hostedUrl": "https://jobs.lever.co/exampleco/aaaaaaaa-0000-4000-8000-000000000002",
+   "opening": "<div>Opening.</div>", "descriptionBody": "<div>Body.</div>", "lists": []}
+]

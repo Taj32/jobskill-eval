@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobskill-eval"
+version = "0.1.0"
+description = "Evaluated LLM skill-extraction pipeline over public ATS job postings"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.6,<3",
+  "httpx>=0.27",
+  "duckdb>=1.1,<3",
+  "pyyaml>=6",
+  "beautifulsoup4>=4.12",
+  "lxml>=5",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# Deliberately minimal: pyflakes + core pycodestyle errors. Tighten (add "I", "B", E501) after
+# running `ruff check --fix` locally; the first version of this repo was written without ruff.
+select = ["E4", "E7", "E9", "F"]

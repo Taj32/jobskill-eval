@@ -1,0 +1,5 @@
+# Used from S3. Verified 2026-11-23 against console.groq.com docs; re-check before big runs.
+provider: groq
+model: openai/gpt-oss-20b          # strict json_schema supported; free tier 200K tokens/day
+fallback_model: openai/gpt-oss-120b
+structured_output: strict_json_schema
