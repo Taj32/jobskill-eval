@@ -15,6 +15,7 @@ dependencies = [
   "beautifulsoup4>=4.12",
   "lxml>=5",
   "python-dotenv>=1.0",
+  "groq>=1.0",
 ]
 
 [project.optional-dependencies]

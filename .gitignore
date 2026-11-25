@@ -16,3 +16,7 @@ data/exports/*
 !data/exports/.gitkeep
 data/reference/truth_file.json
 *.egg-info/
+# pasted third-party postings (copyright + possible personal data): keep local, only the template is tracked
+data/manual/*
+!data/manual/_TEMPLATE.md
+!data/manual/.gitkeep

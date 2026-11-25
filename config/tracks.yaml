@@ -1,0 +1,55 @@
+# Track = what the TITLE says, not which company tagged it. A Stripe "Machine Learning Engineer"
+# counts toward Track A. Regexes are case-insensitive and match anywhere in the title.
+# diagnostic_hints are only used by the funnel report to list dropped titles worth a second look.
+tracks:
+  A:
+    name: MLE / DS / AI Engineer
+    title_include:
+      - '\b(machine learning|ml)\s+(engineer|scientist|developer|researcher)'
+      - '\bml\s?ops\b'
+      - '\bapplied\s+(ml|machine learning|ai|scientist|research)'
+      - '\b(ai|a\.i\.)\s+(engineer|scientist|developer|researcher|specialist)'
+      - '\bdata\s+scien(ce|tist)'
+      - '\b(ai|ml)\s*/\s*(ml|ai)\s+(software\s+)?(engineer|scientist|developer|researcher)'
+      - '\b(ai|ml|machine learning)\s+software\s+(engineer|developer)'
+      - '\b(nlp|natural language processing|computer vision|llm|genai|generative ai)\s+(engineer|scientist|developer|researcher)'
+      - '\b(machine learning|deep learning|computer vision)\s+(infrastructure|platform|systems)?\s*(researcher|scientist)'
+      - '\bresearch\s+(engineer|scientist)'
+      - '\b(model|ai|llm)\s+evaluation'
+      - '\bresponsible\s+ai'
+      - '\bai\s+(governance|safety|quality)'
+      - '\bclinical\s+ai'
+      - '\bforward[- ]deployed\s+(ai\s+)?engineer'
+      - '\bai\s+and\s+decision'
+      - '\bdecision\s+scientist'
+    diagnostic_hints: ['scientist', 'machine learning', '\bml\b', '\bai\b', 'research', 'data science', 'applied']
+  B:
+    name: Data Analyst (health-flavoured titles included; domain no longer required)
+    title_include:
+      - '\bdata\s+analyst'
+      - '\bclinical\s+(data\s+)?analyst'
+      - '\b(health|healthcare)\s+(informatics|data|economics|analytics)'
+      - '\binformatics\s+analyst'
+      - '\bpopulation\s+health\s+analyst'
+      - '\bresearch\s+(data\s+)?analyst'
+      - '\b(quality|outcomes)\s+(and\s+\w+\s+)?analyst'
+      - '\bapplication\s+analyst'
+      - '\bfeasibility\s+analyst'
+      - '\b(health|healthcare)\s+(economics\s+)?analyst'
+    diagnostic_hints: ['analyst', 'analytics', 'informatics', 'epic', 'reporting', 'bi\b']
+  C:
+    name: SWE / Data Engineer
+    title_include:
+      - '\bsoftware\s+(engineer|developer)'
+      - '\bsoftware\s+development\s+engineer'
+      - '\b(backend|back-end|back end)\s+(software\s+)?(engineer|developer)'
+      - '\bback[- ]?end\b[^,;]{0,25}\b(engineer|developer)'
+      - '\b(android|ios|mobile|front[- ]?end|web)\s+(software\s+)?(engineer|developer)'
+      - '\bfull[- ]?stack\s+(software\s+)?(engineer|developer)'
+      - '\bdata\s+engineer'
+      - '\banalytics\s+engineer'
+      - '\bsdet\b'
+      - '\bsoftware\s+engineer\s+in\s+test'
+      - '\btechnology\s+development\s+program'
+      - '\b(rotational|early career)\s+program'
+    diagnostic_hints: ['engineer', 'developer', 'sde', 'programmer', 'technical staff']

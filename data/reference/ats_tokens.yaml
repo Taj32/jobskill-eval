@@ -12,6 +12,14 @@
   source: seed
   status: accepted
   evidence: https://job-boards.greenhouse.io/affirm/jobs/7673126003
+- company_id: akamai
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: aledade
   ats: lever
   token: aledade
@@ -19,6 +27,22 @@
   source: seed
   status: accepted
   evidence: https://jobs.lever.co/aledade/1f5c4e2f-d8f7-4c55-aefb-d4bf300b1e6f/apply
+- company_id: ambience-healthcare
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: analog-devices
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: anthropic
   ats: greenhouse
   token: anthropic
@@ -33,6 +57,22 @@
   source: seed
   status: review
   evidence: https://job-boards.greenhouse.io/claudecorps/jobs/4402649009
+- company_id: anthropic
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: athenahealth
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: betterment
   ats: greenhouse
   token: betterment
@@ -54,6 +94,14 @@
   source: probe
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/brex name='Brex'
+- company_id: carbon-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: chime
   ats: greenhouse
   token: chime
@@ -62,6 +110,14 @@
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/chime name='Chime Financial,
     Inc'
+- company_id: citadel
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: clarify-health
   ats: lever
   token: clarifyhealth
@@ -69,6 +125,14 @@
   source: probe
   status: review
   evidence: https://jobs.lever.co/clarifyhealth
+- company_id: clarify-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: cloudflare
   ats: greenhouse
   token: cloudflare
@@ -97,6 +161,22 @@
   source: probe
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/coinbase name='Coinbase'
+- company_id: color-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: cotiviti
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: databricks
   ats: greenhouse
   token: databricks
@@ -111,6 +191,30 @@
   source: probe
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/datadog name='Datadog'
+- company_id: datavant
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: definitive-healthcare
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: devoted-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: drw
   ats: greenhouse
   token: drweng
@@ -118,6 +222,22 @@
   source: seed
   status: accepted
   evidence: https://job-boards.greenhouse.io/drweng/jobs/7980165
+- company_id: etsy
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: evolent-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: figma
   ats: greenhouse
   token: figma
@@ -133,6 +253,54 @@
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/flatironhealth name='Flatiron
     Health'
+- company_id: ge-healthcare
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: headway
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: health-catalyst
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: hippocratic-ai
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: hubspot
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: hugging-face
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: included-health
   ats: lever
   token: includedhealth
@@ -140,6 +308,30 @@
   source: probe
   status: review
   evidence: https://jobs.lever.co/includedhealth
+- company_id: included-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: inovalon
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: iqvia
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: jane-street
   ats: greenhouse
   token: janestreet
@@ -154,6 +346,14 @@
   source: probe
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/komodohealth name='Komodo Health'
+- company_id: liberty-mutual
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: lyra-health
   ats: lever
   token: lyrahealth
@@ -161,6 +361,22 @@
   source: probe
   status: review
   evidence: https://jobs.lever.co/lyrahealth
+- company_id: lyra-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: mathworks
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: mongodb
   ats: greenhouse
   token: mongodb
@@ -168,6 +384,14 @@
   source: probe
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/mongodb name='MongoDB'
+- company_id: nabla
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: okta
   ats: greenhouse
   token: okta
@@ -203,6 +427,14 @@
   source: probe
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/peloton name='Peloton'
+- company_id: philips
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: plaid
   ats: ashby
   token: plaid
@@ -224,6 +456,14 @@
   source: seed
   status: accepted
   evidence: https://jobs.ashbyhq.com/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956
+- company_id: red-hat
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: ro
   ats: lever
   token: ro
@@ -231,6 +471,14 @@
   source: probe
   status: review
   evidence: https://jobs.lever.co/ro
+- company_id: ro
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: robinhood
   ats: greenhouse
   token: robinhood
@@ -245,6 +493,22 @@
   source: seed
   status: accepted
   evidence: https://job-boards.greenhouse.io/scaleai/jobs/4609736005
+- company_id: siemens-healthineers
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: spring-health
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: squarespace
   ats: greenhouse
   token: squarespace
@@ -266,6 +530,14 @@
   source: probe
   status: accepted
   evidence: https://boards-api.greenhouse.io/v1/boards/suki name='Suki'
+- company_id: tempus-ai
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: toast
   ats: greenhouse
   token: toast
@@ -280,6 +552,14 @@
   source: seed
   status: accepted
   evidence: https://job-boards.greenhouse.io/truveta/jobs/6002807004
+- company_id: two-sigma
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: veeva
   ats: lever
   token: veeva
@@ -287,6 +567,30 @@
   source: probe
   status: review
   evidence: https://jobs.lever.co/veeva
+- company_id: veeva
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: vimeo
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
+- company_id: wayfair
+  ats: manual
+  token: null
+  region: null
+  source: probe
+  status: accepted
+  evidence: no Greenhouse/Lever board found for <=2 guessed slugs; treated as manual
+    ingest (custom ATS or a different slug)
 - company_id: zocdoc
   ats: greenhouse
   token: zocdoc

@@ -1,5 +1,35 @@
-# Used from S3. Verified 2026-11-23 against console.groq.com docs; re-check before big runs.
-provider: groq
-model: openai/gpt-oss-20b          # strict json_schema supported; free tier 200K tokens/day
-fallback_model: openai/gpt-oss-120b
-structured_output: strict_json_schema
+# Verified 2026-11-24 (Groq docs; Ollama API docs). Re-check before big runs: models get deprecated.
+provider: ollama                      # ollama (local, free) | groq   (override per run: extract --provider ...)
+prompt_version: e2_v2
+# Soft skills (communication, teamwork...) are excluded from gap scoring anyway. Not extracting them cuts
+# output tokens ~15-20% and, for S4, labeling time. true = extract them (spec default).
+extract_soft_skills: false
+temperature: 0.0
+max_text_chars: 12000                 # longer postings are truncated before sending (and flagged)
+max_retries: 4
+
+groq:
+  model: openai/gpt-oss-20b           # strict json_schema supported; prompt caching is automatic
+  fallback_model: openai/gpt-oss-120b
+  reasoning_effort: low               # gpt-oss only; reasoning tokens bill as output
+  max_completion_tokens: 3000
+  # Free tier (verified 2026-11-23): 8K tokens/min and 200K tokens/day PER MODEL. Cached prompt tokens
+  # do not count toward either. Paid Developer tier: use `extract --paid` (no daily cap of our own).
+  tpm_limit: 7000
+  daily_token_budget: 190000
+  # USD per 1M tokens (paid tier). Cached input is billed at cached_input_discount of the input price.
+  price_per_mtok: {input: 0.075, output: 0.30}
+  cached_input_discount: 0.5
+
+ollama:                               # local model: free and unlimited; chosen for an RTX 4070 Ti Super (16 GB)
+  host: http://localhost:11434
+  model: gpt-oss:20b                  # ~13 GB, fits 16 GB VRAM. Plan B if its JSON is unreliable: qwen3:14b
+  num_ctx: 12288                      # MUST be set: Ollama's default (as low as 4K) silently truncates prompts.
+                                      # Needs room for prompt (~4K max) + output (num_predict). Lower it only if
+                                      # `ollama ps` shows a CPU/GPU split.
+  num_predict: 6144                   # output cap, INCLUDING reasoning tokens
+  think: low                          # gpt-oss: low | medium | high.  qwen3: set false.  null = server default
+  seed: 42
+  timeout_s: 900
+  keep_alive: 30m
+  format_mode: schema                 # schema = constrained decoding | json = plain JSON mode | none = prompt only

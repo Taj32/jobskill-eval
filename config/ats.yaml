@@ -1,0 +1,7 @@
+# Which public ATS APIs we may use. A disabled ATS is never requested, and companies whose board
+# is on it become manual-ingest (their token is kept in `notes`). Fix the reason, don't bypass it.
+greenhouse: {enabled: true}
+lever: {enabled: true}
+ashby:
+  enabled: false
+  reason: "api.ashbyhq.com robots.txt disallows our crawler (observed 2026-11-24); manual ingest only"

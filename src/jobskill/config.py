@@ -20,6 +20,19 @@ def load_yaml(path: Path) -> object:
         return yaml.safe_load(f)
 
 
+def load_disabled_ats(config_dir: Path) -> dict[str, str]:
+    """ATS names marked `enabled: false` in config/ats.yaml -> reason."""
+    path = config_dir / "ats.yaml"
+    if not path.exists():
+        return {}
+    data = load_yaml(path) or {}
+    return {
+        name: str(cfg.get("reason") or "disabled")
+        for name, cfg in data.items()
+        if isinstance(cfg, dict) and cfg.get("enabled") is False
+    }
+
+
 @dataclass
 class Settings:
     contact_email: str | None
@@ -48,6 +61,10 @@ class Settings:
     @property
     def tokens_path(self) -> Path:
         return self.data_dir / "reference" / "ats_tokens.yaml"
+
+    @property
+    def discovered_path(self) -> Path:
+        return self.data_dir / "reference" / "discovered_companies.yaml"
 
     @property
     def truth_path(self) -> Path:

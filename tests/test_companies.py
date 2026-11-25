@@ -63,3 +63,31 @@ def test_shipped_companies_yaml_is_valid_and_big_enough():
     for track in "ABC":
         assert summary[track]["total"] >= 40, summary
     assert len({c.company_id for c in cs}) == len(cs)
+
+
+def test_disabled_ats_becomes_manual_and_keeps_note(tmp_path):
+    tokens = tmp_path / "tokens.yaml"
+    save_resolutions(tokens, [
+        Resolution(company_id="alpha-health", ats="ashby", token="alpha", source="seed", status="accepted"),
+    ])
+    cs = {c.company_id: c for c in load_companies(
+        write(tmp_path, YAML), tokens, disabled_ats={"ashby": "robots.txt disallows"})}
+    a = cs["alpha-health"]
+    assert (a.ats, a.token) == ("manual", None)
+    assert "ashby board 'alpha'" in a.notes and "robots.txt" in a.notes
+    # without the switch the board is used
+    cs2 = {c.company_id: c for c in load_companies(write(tmp_path, YAML), tokens)}
+    assert (cs2["alpha-health"].ats, cs2["alpha-health"].token) == ("ashby", "alpha")
+
+
+def test_manual_resolution_applies_but_real_board_beats_it(tmp_path):
+    tokens = tmp_path / "tokens.yaml"
+    save_resolutions(tokens, [
+        Resolution(company_id="delta", ats="manual", source="probe", status="accepted"),
+        Resolution(company_id="alpha-health", ats="manual", source="probe", status="accepted"),
+        Resolution(company_id="alpha-health", ats="lever", token="alpha", source="probe", status="accepted"),
+    ])
+    cs = {c.company_id: c for c in load_companies(write(tmp_path, YAML), tokens)}
+    assert cs["delta"].ats == "manual"
+    assert (cs["alpha-health"].ats, cs["alpha-health"].token) == ("lever", "alpha")
+    assert track_summary(list(cs.values()))["C"]["unresolved"] == 0

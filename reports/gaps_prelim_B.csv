@@ -1,0 +1,51 @@
+rank,skill,category,level,n_postings,demand_pct,required_share,have,gap_pct
+1,excel,tool,skill,11,24.00,0.64,0.0,24.00
+2,power bi,tool,skill,10,23.71,0.70,0.0,23.71
+3,looker,tool,skill,9,21.43,0.67,0.0,21.43
+4,r,language,skill,9,21.43,0.67,0.0,21.43
+5,microsoft office,tool,skill,6,15.14,0.83,0.0,15.14
+6,aws,cloud,skill,6,11.43,0.33,0.0,11.43
+7,bigquery,data_infra,skill,5,11.43,0.60,0.0,11.43
+8,redshift,data_infra,skill,3,7.14,0.67,0.0,7.14
+9,snowflake,data_infra,skill,4,6.57,0.25,0.0,6.57
+10,c++,language,skill,3,8.57,1.00,0.5,6.43
+11,google cloud,cloud,skill,5,11.43,0.60,1.0,5.71
+12,google sheets,tool,skill,2,5.71,1.00,0.0,5.71
+13,qlik,tool,skill,2,5.71,1.00,0.0,5.71
+14,statistics,ml_method,skill,4,8.57,0.50,1.0,4.29
+15,dbt,data_infra,skill,2,4.29,0.50,0.0,4.29
+16,jira,tool,skill,2,4.29,0.50,0.0,4.29
+17,spark,data_infra,skill,2,4.29,0.50,0.5,3.21
+18,azure,cloud,skill,3,5.71,0.33,1.0,2.86
+19,regression,ml_method,skill,2,5.71,1.00,1.0,2.86
+20,salesforce,tool,skill,2,2.86,0.00,0.0,2.86
+21,time series,ml_method,skill,2,2.86,0.00,0.0,2.86
+22,ai coding assistants,tool,skill,1,2.86,1.00,0.0,2.86
+23,pyspark,data_infra,skill,1,2.86,1.00,0.0,2.86
+24,clickhouse,data_infra,skill,2,2.29,0.00,0.0,2.29
+25,airflow,data_infra,skill,1,1.43,0.00,0.0,1.43
+26,bash,language,skill,1,1.43,0.00,0.0,1.43
+27,causal inference,ml_method,skill,1,1.43,0.00,0.0,1.43
+28,data warehousing,data_infra,skill,1,1.43,0.00,0.0,1.43
+29,linux,tool,skill,1,1.43,0.00,0.0,1.43
+30,llm apis,tool,skill,1,1.43,0.00,0.0,1.43
+31,numpy,library,skill,1,2.86,1.00,1.0,1.43
+32,oracle,data_infra,skill,1,1.43,0.00,0.0,1.43
+33,s3,cloud,skill,1,1.43,0.00,0.0,1.43
+34,sas,language,skill,1,1.43,0.00,0.0,1.43
+35,spss,tool,skill,1,1.43,0.00,0.0,1.43
+36,go,language,skill,1,0.86,0.00,0.0,0.86
+37,grafana,tool,skill,1,0.86,0.00,0.0,0.86
+38,rust,language,skill,1,0.86,0.00,0.0,0.86
+39,icd-10,domain_standard,skill,1,1.43,0.00,1.0,0.71
+40,observability,tool,parent,1,0.86,0.00,0.5,0.64
+41,python,language,skill,24,53.14,0.58,2.0,0.00
+42,sql,language,skill,20,53.14,0.90,2.0,0.00
+43,tableau,tool,skill,12,28.00,0.67,2.0,0.00
+44,pandas,library,skill,6,15.71,0.83,2.0,0.00
+45,jupyter,tool,skill,4,8.57,0.50,2.0,0.00
+46,llms,ml_method,skill,3,3.71,0.00,2.0,0.00
+47,data pipelines,data_infra,skill,1,1.43,0.00,2.0,0.00
+48,data visualization,tool,skill,1,0.86,0.00,2.0,0.00
+49,git,tool,skill,1,1.43,0.00,2.0,0.00
+50,machine learning,ml_method,skill,1,0.86,0.00,2.0,0.00

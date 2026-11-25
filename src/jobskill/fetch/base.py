@@ -6,7 +6,31 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from jobskill.models import RawPosting
     from jobskill.net_types import FetchResult
+
+
+def join_locations(*parts: object) -> str | None:
+    """Join distinct non-empty location strings with '; ' (case-insensitive de-dupe)."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for part in parts:
+        text = str(part).strip() if part else ""
+        if text and text.lower() not in seen:
+            seen.add(text.lower())
+            out.append(text)
+    return "; ".join(out) or None
+
+
+def compact_posting(posting: RawPosting) -> RawPosting:
+    """Keep what the date/geo/title filters need; drop the heavy text and raw JSON.
+
+    Used for postings whose title matches no track: they can never reach text cleaning, so the
+    funnel stays exact while the database stays small. The full response remains in the cache.
+    """
+    data = posting.model_dump()
+    data.update(description_html=None, description_plain=None, raw_json="{}", extras={})
+    return type(posting)(**data)
 
 
 def json_validator(expect: type, required_key: str | None = None) -> Callable[[FetchResult], bool]:

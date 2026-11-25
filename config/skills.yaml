@@ -1,0 +1,790 @@
+# Canonical skill dictionary (hand-seeded; O*NET Technology Skills could not be fetched when this was written).
+# c = canonical, cat = category, a = aliases, p = parent canonical (counted at both levels), cs = match
+# aliases case-sensitively in E0 (for words that are also plain English: Excel, Spark, Swift, SAS...).
+# Canonical names must equal the names in data/reference/truth_file.json: gap math joins on them.
+# Grow it from reports/unmatched_surfaces.csv; run `build-dictionary` after editing.
+skills:
+- c: python
+  cat: language
+  a: [python3, py, python 3]
+- {c: java, cat: language}
+- c: javascript
+  cat: language
+  a: [js, ecmascript, es6]
+- c: typescript
+  cat: language
+  a: [ts]
+- c: c++
+  cat: language
+  a: [cpp, c plus plus]
+- c: c
+  cat: language
+  a: [c programming, c language]
+- c: c#
+  cat: language
+  a: [csharp, c sharp]
+- c: go
+  cat: language
+  a: [Golang, golang, Go programming language]
+  cs: true
+- {c: rust, cat: language}
+- {c: scala, cat: language}
+- {c: kotlin, cat: language}
+- c: swift
+  cat: language
+  a: [Swift]
+  cs: true
+- {c: ruby, cat: language}
+- {c: php, cat: language}
+- c: r
+  cat: language
+  a: [r programming, r language, rstudio, tidyverse, ggplot2]
+- {c: matlab, cat: language}
+- c: sql
+  cat: language
+  a: [structured query language, t-sql, tsql, pl/sql, plsql, sql queries]
+- c: bash
+  cat: language
+  a: [shell scripting, bash scripting, unix shell, shell scripts]
+- {c: perl, cat: language}
+- c: julia
+  cat: language
+  a: [Julia]
+  cs: true
+- c: sas
+  cat: language
+  a: [SAS, SAS programming]
+  cs: true
+- {c: stata, cat: language}
+- c: spss
+  cat: tool
+  a: [ibm spss]
+- c: html/css
+  cat: language
+  a: [html, css, html5, css3, html and css]
+- {c: dart, cat: language}
+- c: objective-c
+  cat: language
+  a: [objective c]
+- c: vba
+  cat: language
+  a: [visual basic for applications]
+- c: react
+  cat: framework
+  a: [react.js, reactjs]
+- c: angular
+  cat: framework
+  a: [angularjs]
+- c: vue
+  cat: framework
+  a: [vue.js, vuejs]
+- c: next.js
+  cat: framework
+  a: [nextjs]
+  p: react
+- c: node.js
+  cat: framework
+  a: [nodejs]
+  p: javascript
+- c: express
+  cat: framework
+  a: [express.js, expressjs]
+  p: node.js
+- {c: django, cat: framework, p: python}
+- {c: flask, cat: framework, p: python}
+- c: fastapi
+  cat: framework
+  a: [fast api]
+  p: python
+- c: spring boot
+  cat: framework
+  a: [spring framework]
+  p: java
+- c: .net
+  cat: framework
+  a: [dotnet, .net core, asp.net, asp.net core]
+  p: c#
+- c: ruby on rails
+  cat: framework
+  a: [rails]
+  p: ruby
+- {c: react native, cat: framework, p: react}
+- {c: flutter, cat: framework, p: dart}
+- c: android
+  cat: framework
+  a: [android development, android sdk]
+- c: ios
+  cat: framework
+  a: [ios development]
+- {c: redux, cat: library, p: react}
+- {c: jquery, cat: library, p: javascript}
+- c: tailwind css
+  cat: library
+  a: [tailwind]
+  p: html/css
+- {c: graphql, cat: tool}
+- c: rest apis
+  cat: tool
+  a: [rest, restful, rest api, restful apis, restful api, api design, api development, web apis, apis, api]
+- {c: grpc, cat: tool}
+- c: microservices
+  cat: tool
+  a: [micro-services, microservice architecture]
+- c: websockets
+  cat: tool
+  a: [websocket]
+- {c: pandas, cat: library, p: python}
+- {c: numpy, cat: library, p: python}
+- {c: scipy, cat: library, p: python}
+- c: scikit-learn
+  cat: library
+  a: [sklearn, scikit learn]
+  p: python
+- {c: matplotlib, cat: library, p: python}
+- {c: seaborn, cat: library, p: python}
+- {c: plotly, cat: library, p: python}
+- c: pytorch
+  cat: library
+  a: [torch]
+  p: python
+- c: tensorflow
+  cat: library
+  a: [tensorflow 2]
+  p: python
+- {c: keras, cat: library, p: tensorflow}
+- {c: jax, cat: library, p: python}
+- {c: xgboost, cat: library, p: python}
+- {c: lightgbm, cat: library, p: python}
+- {c: catboost, cat: library, p: python}
+- c: hugging face transformers
+  cat: library
+  a: [transformers, huggingface, hugging face, huggingface transformers, hf transformers]
+  p: python
+- c: spacy
+  cat: library
+  a: [spacy nlp]
+  p: python
+- {c: medspacy, cat: library, p: spacy}
+- {c: scispacy, cat: library, p: spacy}
+- {c: nltk, cat: library, p: python}
+- {c: gensim, cat: library, p: python}
+- c: opencv
+  cat: library
+  a: [open cv, cv2]
+- c: sentence-transformers
+  cat: library
+  a: [sentence transformers, sbert]
+  p: python
+- {c: langchain, cat: framework}
+- {c: langgraph, cat: framework, p: langchain}
+- c: llamaindex
+  cat: framework
+  a: [llama index]
+- c: faiss
+  cat: library
+  a: [faiss index]
+- {c: pinecone, cat: tool}
+- c: chroma
+  cat: tool
+  a: [chromadb]
+- {c: weaviate, cat: tool}
+- {c: milvus, cat: tool}
+- {c: pgvector, cat: tool, p: postgresql}
+- c: vector databases
+  cat: data_infra
+  a: [vector database, vector db, vector search, vector stores, vector store]
+- c: openai api
+  cat: tool
+  a: [openai, gpt-4, gpt-3.5, chatgpt, gpt-4o]
+- c: llm apis
+  cat: tool
+  a: [llm api, anthropic api, claude api, gemini api, claude, gemini]
+- {c: groq, cat: tool}
+- {c: gradio, cat: library, p: python}
+- {c: streamlit, cat: library, p: python}
+- c: jupyter
+  cat: tool
+  a: [jupyter notebooks, jupyter notebook, jupyterlab]
+- {c: mlflow, cat: tool}
+- c: weights & biases
+  cat: tool
+  a: [wandb, w&b, weights and biases]
+- {c: kubeflow, cat: tool, p: kubernetes}
+- c: sagemaker
+  cat: cloud
+  a: [amazon sagemaker]
+  p: aws
+- {c: vertex ai, cat: cloud, p: google cloud}
+- c: azure ml
+  cat: cloud
+  a: [azure machine learning]
+  p: azure
+- c: bedrock
+  cat: cloud
+  a: [amazon bedrock]
+  p: aws
+- c: rag
+  cat: ml_method
+  a: [retrieval augmented generation, retrieval-augmented generation, retrieval augmented, rag pipelines, rag systems]
+- c: llms
+  cat: ml_method
+  a: [llm, large language models, large language model, generative ai, genai, gen ai, foundation models, ai tools, generative ai tools]
+- c: prompt engineering
+  cat: ml_method
+  a: [prompt design, prompting]
+- c: fine-tuning
+  cat: ml_method
+  a: [finetuning, fine tuning, lora, qlora, peft, model fine-tuning]
+- c: ai agents
+  cat: ml_method
+  a: [agents, agentic, agentic workflows, llm agents, multi-agent, agentic ai systems, agentic ai, agentic systems, ai agent systems]
+- c: embeddings
+  cat: ml_method
+  a: [text embeddings, embedding models]
+- c: bert
+  cat: ml_method
+  a: [bert models]
+- c: nlp
+  cat: ml_method
+  a: [natural language processing, text mining, text analytics]
+- c: clinical nlp
+  cat: ml_method
+  a: [clinical natural language processing, medical nlp, clinical text]
+  p: nlp
+- c: computer vision
+  cat: ml_method
+  a: [image recognition, image classification, object detection]
+- c: medical image segmentation
+  cat: ml_method
+  a: [image segmentation, segmentation models, 3d segmentation]
+  p: computer vision
+- c: medical imaging
+  cat: domain_standard
+  a: [dicom, radiology imaging, medical images]
+- {c: monai, cat: library, p: pytorch}
+- c: deep learning
+  cat: ml_method
+  a: [neural networks, deep neural networks, dnn]
+- c: machine learning
+  cat: ml_method
+  a: [ml, machine-learning, ml models, predictive modeling, predictive models]
+- c: reinforcement learning
+  cat: ml_method
+  a: [rl, rlhf]
+- c: time series
+  cat: ml_method
+  a: [time-series, time series forecasting, forecasting]
+- c: statistics
+  cat: ml_method
+  a: [statistical analysis, statistical modeling, statistical methods, applied statistics]
+- c: a/b testing
+  cat: ml_method
+  a: [ab testing, experimentation, experiment design, hypothesis testing, controlled experiments]
+  p: statistics
+- c: causal inference
+  cat: ml_method
+  a: [causal analysis, causal modeling]
+  p: statistics
+- c: bayesian methods
+  cat: ml_method
+  a: [bayesian statistics, bayesian modeling, bayesian inference]
+  p: statistics
+- c: regression
+  cat: ml_method
+  a: [linear regression, logistic regression, regression analysis]
+  p: statistics
+- c: feature engineering
+  cat: ml_method
+  a: [feature extraction, feature selection]
+- c: model deployment
+  cat: ml_method
+  a: [model serving, ml deployment, productionizing models, productionizing ml, model productionization]
+- c: mlops
+  cat: ml_method
+  a: [ml ops, ml pipelines, machine learning operations, ml infrastructure]
+- c: llm evaluation
+  cat: ml_method
+  a: [llm evals, evals, evaluation harness, model evaluation, ai evaluation, llm benchmarking, evaluating llms]
+- c: fairness / bias evaluation
+  cat: ml_method
+  a: [bias evaluation, algorithmic fairness, fairness, bias detection, bias mitigation, subgroup analysis, fairness metrics]
+- c: calibration / drift monitoring
+  cat: ml_method
+  a: [model monitoring, drift detection, data drift, model drift, calibration, monitoring models]
+- {c: fairlearn, cat: library, p: fairness / bias evaluation}
+- c: evidently
+  cat: library
+  a: [evidently ai]
+  p: calibration / drift monitoring
+- c: shap
+  cat: library
+  a: [shapley, shapley values]
+  p: explainability
+- c: explainability
+  cat: ml_method
+  a: [model explainability, interpretability, explainable ai, xai, lime]
+- c: responsible ai
+  cat: ml_method
+  a: [ai governance, ai ethics, ai safety, trustworthy ai, ai risk management, ai risk]
+- c: data science
+  cat: ml_method
+  a: [data scientist work, analytics and data science]
+- c: generative models
+  cat: ml_method
+  a: [diffusion models, gans, generative models]
+  p: deep learning
+- c: recommendation systems
+  cat: ml_method
+  a: [recommender systems, recommendation engines, recommender]
+- c: information retrieval
+  cat: ml_method
+  a: [search relevance, semantic search, search ranking]
+- c: anomaly detection
+  cat: ml_method
+  a: [outlier detection]
+- c: optimization
+  cat: ml_method
+  a: [operations research, linear programming]
+- c: icd-10
+  cat: domain_standard
+  a: [icd10, icd-10-cm, icd coding]
+- c: snomed
+  cat: domain_standard
+  a: [snomed ct]
+- {c: loinc, cat: domain_standard}
+- {c: rxnorm, cat: domain_standard}
+- {c: umls, cat: domain_standard}
+- c: cpt
+  cat: domain_standard
+  a: [CPT, CPT codes, CPT coding]
+  cs: true
+- c: hedis
+  cat: domain_standard
+  a: [HEDIS]
+  cs: true
+- c: omop
+  cat: domain_standard
+  a: [omop cdm, observational medical outcomes partnership, ohdsi]
+- c: fhir
+  cat: domain_standard
+  a: [hl7 fhir, fhir apis, fhir resources]
+- c: hl7
+  cat: domain_standard
+  a: [hl7 v2, hl7 messaging]
+- c: epic
+  cat: domain_standard
+  a: [epic systems, epic ehr, epic certification, epic certified]
+- c: clarity
+  cat: domain_standard
+  a: [epic clarity, clarity reporting]
+  p: epic
+- c: caboodle
+  cat: domain_standard
+  a: [epic caboodle]
+  p: epic
+- c: cerner
+  cat: domain_standard
+  a: [oracle health, oracle cerner]
+- c: ehr data
+  cat: domain_standard
+  a: [ehr, emr, electronic health records, electronic medical records, electronic health record]
+- c: claims data
+  cat: domain_standard
+  a: [medical claims, insurance claims, healthcare claims, claims analytics]
+- c: cdisc
+  cat: domain_standard
+  a: [sdtm, adam]
+- c: redcap
+  cat: tool
+  a: [REDCap]
+  cs: true
+- c: hipaa
+  cat: domain_standard
+  a: [HIPAA, phi, protected health information]
+- c: cohort analysis
+  cat: domain_standard
+  a: [cohort studies, cohort definition, cohort building, retention analysis]
+- c: real-world data
+  cat: domain_standard
+  a: [rwd, real world data, rwe, real-world evidence, real world evidence]
+- c: healthcare analytics
+  cat: domain_standard
+  a: [health analytics, clinical analytics, healthcare data analysis]
+- c: population health
+  cat: domain_standard
+  a: [population health analytics]
+- c: quality measures
+  cat: domain_standard
+  a: [clinical quality measures, quality metrics, ecqm]
+- c: clinical trials
+  cat: domain_standard
+  a: [clinical trial data, clinical research]
+- c: aws
+  cat: cloud
+  a: [amazon web services]
+- c: ec2
+  cat: cloud
+  a: [amazon ec2]
+  p: aws
+- c: s3
+  cat: cloud
+  a: [amazon s3]
+  p: aws
+- c: aws lambda
+  cat: cloud
+  a: [serverless, serverless functions]
+  p: aws
+- c: rds
+  cat: cloud
+  a: [amazon rds]
+  p: aws
+- c: redshift
+  cat: data_infra
+  a: [amazon redshift]
+  p: aws
+- c: dynamodb
+  cat: data_infra
+  a: [amazon dynamodb]
+  p: aws
+- c: aws glue
+  cat: data_infra
+  a: []
+  p: aws
+- c: athena
+  cat: data_infra
+  a: [amazon athena]
+  p: aws
+- c: sqs
+  cat: cloud
+  a: [amazon sqs, sns]
+  p: aws
+- c: azure
+  cat: cloud
+  a: [microsoft azure]
+- {c: azure devops, cat: tool, p: azure}
+- c: azure data factory
+  cat: data_infra
+  a: [adf]
+  p: azure
+- c: synapse
+  cat: data_infra
+  a: [azure synapse]
+  p: azure
+- c: google cloud
+  cat: cloud
+  a: [gcp, google cloud platform]
+- c: bigquery
+  cat: data_infra
+  a: [big query]
+  p: google cloud
+- c: dataflow
+  cat: data_infra
+  a: [gcp dataflow, google dataflow]
+  p: google cloud
+- c: cloud computing
+  cat: cloud
+  a: [cloud platforms, cloud infrastructure, cloud services]
+- c: spark
+  cat: data_infra
+  a: [Spark, Apache Spark]
+  cs: true
+- {c: pyspark, cat: data_infra, p: spark}
+- c: hadoop
+  cat: data_infra
+  a: [hdfs, mapreduce]
+- c: hive
+  cat: data_infra
+  a: [apache hive]
+  p: hadoop
+- c: kafka
+  cat: data_infra
+  a: [apache kafka]
+- c: flink
+  cat: data_infra
+  a: [apache flink]
+- c: airflow
+  cat: data_infra
+  a: [apache airflow]
+- c: dbt
+  cat: data_infra
+  a: [data build tool, dbt core, dbt cloud]
+- {c: snowflake, cat: data_infra}
+- {c: databricks, cat: data_infra}
+- {c: delta lake, cat: data_infra, p: databricks}
+- {c: duckdb, cat: data_infra}
+- c: postgresql
+  cat: data_infra
+  a: [postgres, psql]
+- {c: mysql, cat: data_infra}
+- c: sql server
+  cat: data_infra
+  a: [mssql, microsoft sql server, ms sql]
+- c: oracle
+  cat: data_infra
+  a: [Oracle, Oracle Database]
+  cs: true
+- c: mongodb
+  cat: data_infra
+  a: [mongo]
+- {c: redis, cat: data_infra}
+- c: elasticsearch
+  cat: data_infra
+  a: [elastic search, opensearch, elk stack]
+- c: cassandra
+  cat: data_infra
+  a: [apache cassandra]
+- {c: sqlite, cat: data_infra}
+- c: neo4j
+  cat: data_infra
+  a: [graph databases, graph database]
+- c: nosql
+  cat: data_infra
+  a: [no-sql, nosql databases]
+- c: data pipelines
+  cat: data_infra
+  a: [etl, elt, etl/elt, data pipeline, data ingestion, pipeline development, batch processing]
+- c: data warehousing
+  cat: data_infra
+  a: [data warehouse, data warehouses, dwh, data lakehouse]
+- c: data modeling
+  cat: data_infra
+  a: [dimensional modeling, star schema, schema design, database design]
+- c: data quality
+  cat: data_infra
+  a: [data validation, great expectations, data cleaning, data cleansing]
+- c: data governance
+  cat: data_infra
+  a: [data stewardship, data lineage, master data management]
+- c: data engineering
+  cat: data_infra
+  a: [data infrastructure, data platform]
+- c: big data
+  cat: data_infra
+  a: [large-scale data, large scale data]
+- c: data visualization
+  cat: tool
+  a: [dashboards, dashboarding, data visualisation, visualization tools, reporting dashboards]
+- c: business intelligence
+  cat: tool
+  a: [bi, bi tools, bi reporting]
+- c: tableau
+  cat: tool
+  a: [tableau desktop, tableau server]
+- c: power bi
+  cat: tool
+  a: [powerbi, power-bi]
+- c: looker
+  cat: tool
+  a: [looker studio, lookml]
+- {c: metabase, cat: tool}
+- c: qlik
+  cat: tool
+  a: [qlikview, qlik sense]
+- c: excel
+  cat: tool
+  a: [Excel, MS Excel, Microsoft Excel, excel spreadsheets, pivot tables]
+  cs: true
+- {c: google sheets, cat: tool}
+- {c: github, cat: tool, p: git}
+- c: git
+  cat: tool
+  a: [version control, gitlab, source control]
+- {c: github actions, cat: tool, p: ci/cd}
+- c: ci/cd
+  cat: tool
+  a: [cicd, ci cd, continuous integration, continuous delivery, continuous deployment, build pipelines, ci/cd pipelines, ci/cd pipeline]
+- {c: jenkins, cat: tool, p: ci/cd}
+- c: docker
+  cat: tool
+  a: [docker compose, containers, containerization, containerized]
+- c: kubernetes
+  cat: tool
+  a: [k8s, helm, eks, gke, aks]
+- c: terraform
+  cat: tool
+  a: [infrastructure as code, iac]
+- {c: ansible, cat: tool}
+- c: linux
+  cat: tool
+  a: [unix]
+- {c: prometheus, cat: tool, p: observability}
+- {c: grafana, cat: tool, p: observability}
+- {c: datadog, cat: tool, p: observability}
+- c: observability
+  cat: tool
+  a: [monitoring and observability, application monitoring, logging and monitoring, telemetry]
+- c: hugging face spaces
+  cat: tool
+  a: [hf spaces, huggingface spaces]
+- {c: jira, cat: tool}
+- c: agile
+  cat: tool
+  a: [scrum, kanban, agile methodologies, agile development]
+- {c: pytest, cat: tool, p: python}
+- {c: junit, cat: tool, p: java}
+- c: unit testing
+  cat: tool
+  a: [unit tests, test automation, integration testing, tdd, test-driven development, automated testing, testing, software testing]
+- {c: selenium, cat: tool}
+- {c: cypress, cat: tool}
+- {c: k6, cat: tool}
+- c: load testing
+  cat: tool
+  a: [performance testing, jmeter, stress testing]
+- {c: ruff, cat: tool, p: python}
+- {c: postman, cat: tool}
+- c: openapi
+  cat: tool
+  a: [swagger]
+  p: rest apis
+- {c: rabbitmq, cat: tool}
+- {c: celery, cat: tool, p: python}
+- c: message queues
+  cat: tool
+  a: [message queue, pub/sub, event-driven, event driven architecture, event streaming, event-driven architectures, event-driven architecture]
+- c: firebase
+  cat: tool
+  a: [firestore]
+- c: jwt authentication
+  cat: tool
+  a: [jwt, json web tokens, json web token]
+- c: oauth
+  cat: tool
+  a: [oauth2, oauth 2.0, sso, single sign-on]
+- c: software security
+  cat: tool
+  a: [application security, secure coding, cybersecurity, appsec]
+- c: system design
+  cat: tool
+  a: [distributed systems, scalability, system architecture, scalable systems, distributed computing]
+- c: concurrency
+  cat: tool
+  a: [multithreading, multi-threading, parallel programming, asynchronous programming]
+- c: data structures and algorithms
+  cat: tool
+  a: [data structures, algorithms, dsa, algorithm design]
+- c: object-oriented programming
+  cat: tool
+  a: [oop, object oriented, object-oriented design]
+- c: design patterns
+  cat: tool
+  a: [software design patterns]
+- c: code review
+  cat: tool
+  a: [code reviews, peer review]
+- c: technical writing
+  cat: soft
+  a: [technical documentation, documentation, writing documentation]
+- c: communication
+  cat: soft
+  a: [written and verbal communication, communication skills, verbal communication, written communication, strong communication]
+- c: collaboration
+  cat: soft
+  a: [teamwork, cross-functional collaboration, work cross-functionally, cross-functional teams, team player]
+- c: problem solving
+  cat: soft
+  a: [problem-solving, analytical skills, analytical thinking, critical thinking]
+- c: stakeholder management
+  cat: soft
+  a: [stakeholder communication, stakeholder engagement, stakeholders]
+- c: leadership
+  cat: soft
+  a: [team leadership, technical leadership]
+- c: mentoring
+  cat: soft
+  a: [mentorship, coaching]
+- c: project management
+  cat: soft
+  a: [program management, project planning]
+- c: time management
+  cat: soft
+  a: [prioritization, managing priorities]
+- c: attention to detail
+  cat: soft
+  a: [detail-oriented, detail oriented]
+- c: adaptability
+  cat: soft
+  a: [learn quickly, fast learner, fast-paced environment, ability to learn]
+- c: databases
+  cat: data_infra
+  a: [database, relational databases, database management, rdbms]
+- c: ai coding assistants
+  cat: tool
+  a: [claude code, codex, cursor, github copilot, copilot, windsurf, ai coding tools, ai-assisted coding, ai-assisted development, ai pair programming]
+- c: robotics
+  cat: domain_standard
+  a: [robotics engineering, robot control, robotic systems]
+- c: ros
+  cat: framework
+  a: [ROS, ROS 2, ROS2, Robot Operating System]
+  p: robotics
+  cs: true
+- c: mujoco
+  cat: framework
+  a: [mujoco physics]
+  p: robotics
+- c: isaac sim
+  cat: framework
+  a: [nvidia isaac sim, isaac lab]
+  p: robotics
+- {c: gazebo, cat: framework, p: robotics}
+- c: cuda
+  cat: tool
+  a: [cuda programming, gpu programming, cuda kernels, nvidia cuda]
+- c: salesforce
+  cat: tool
+  a: [salesforce crm]
+- c: palantir foundry
+  cat: tool
+  a: [palantir, foundry, palantir gotham]
+- c: quantization
+  cat: ml_method
+  a: [model quantization, int8 quantization]
+- c: ray
+  cat: tool
+  a: [Ray, Ray Serve, Ray Train]
+  cs: true
+- c: workflow automation
+  cat: tool
+  a: [automation workflows, process automation, business process automation]
+- c: signal processing
+  cat: ml_method
+  a: [dsp, digital signal processing, dsp algorithms]
+- c: networking
+  cat: tool
+  a: [tcp/ip, network protocols, ethernet, computer networking, network programming]
+- {c: wireshark, cat: tool, p: networking}
+- c: embedded systems
+  cat: tool
+  a: [embedded software, embedded development, firmware, firmware development, embedded programming]
+- c: rtos
+  cat: tool
+  a: [real-time operating system, freertos, zephyr]
+  p: embedded systems
+- c: embedded linux
+  cat: tool
+  a: [yocto]
+  p: embedded systems
+- {c: i2c, cat: tool, p: embedded systems}
+- c: spi
+  cat: tool
+  a: [SPI]
+  p: embedded systems
+  cs: true
+- c: uart
+  cat: tool
+  a: [UART]
+  p: embedded systems
+  cs: true
+- c: can bus
+  cat: tool
+  a: [can protocol, canbus]
+  p: embedded systems
+- {c: clickhouse, cat: data_infra}
+- c: nifi
+  cat: data_infra
+  a: [apache nifi]
+- c: microsoft office
+  cat: tool
+  a: [powerpoint, microsoft powerpoint, ms office, microsoft office, microsoft 365, office 365]
+- {c: active learning, cat: ml_method}

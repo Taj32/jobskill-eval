@@ -1,0 +1,8 @@
+# Gap scoring (spec s8). Soft skills are extracted but excluded from gaps by default.
+w_req: {required: 1.0, preferred: 0.5, unspecified: 0.3}
+w_company_target: 1.5          # is_target employers (your curated seed employers)
+# Spec weights healthcare employers 1.5 for Tracks A/B. Set to 1.0 after the 2026-11-24 "horizontal
+# search" decision; restore 1.5 if you want healthcare employers up-weighted again.
+w_company_healthcare: 1.0
+exclude_categories: [soft]
+top_n: 30

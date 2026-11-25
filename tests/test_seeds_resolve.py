@@ -97,3 +97,12 @@ def test_probe_company_greenhouse_name_mismatch_needs_review():
     gh = r.greenhouse.board_url("ro")
     hits = probe_company(FakeClient({gh: [(200, json.dumps({"name": "Rodeo Drive Lending"}))]}), co("Ro"))
     assert hits[0].status == "review"
+
+
+def test_probe_skips_disabled_ats_without_requesting_it():
+    from jobskill.seeds import resolve as r
+
+    client = FakeClient({})
+    probe_company(client, co("PathAI"), skip_ats={"ashby", "lever"})
+    urls = [u for u, _ in client.calls]
+    assert urls == [r.greenhouse.board_url("pathai")]  # no lever / ashby requests at all

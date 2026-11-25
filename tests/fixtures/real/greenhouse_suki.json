@@ -1,0 +1,101 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://www.suki.ai/open-positions?gh_jid=8026661003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5899727003,
+   "location": {
+    "name": "Bengaluru "
+   },
+   "metadata": null,
+   "id": 8026661003,
+   "updated_at": "2026-11-12T01:40:11-05:00",
+   "requisition_id": "346",
+   "title": "Data Engineer",
+   "company_name": "Suki",
+   "first_published": "2026-11-12T01:36:30-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;What we want to accomplish and why we need you&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Suki is a leading technology company that provides AI voice solutions for healthcare. Its mission&amp;nbsp;is to reimagine the healthcare technology stack, making it invisible and assistive to lift the&amp;nbsp;administrative burden from clinicians. Its flagship product is Suki Assistant, an AI ",
+   "departments": [
+    {
+     "id": 4006288003,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4033607003,
+     "name": "Suki India",
+     "location": null,
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.suki.ai/open-positions?gh_jid=7805013003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5795511003,
+   "location": {
+    "name": "Redwood City, CA"
+   },
+   "metadata": null,
+   "id": 7805013003,
+   "updated_at": "2026-11-09T16:23:24-05:00",
+   "requisition_id": null,
+   "title": "Director, Growth Marketing",
+   "company_name": "Suki",
+   "first_published": "2026-08-19T19:16:54-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;h2&gt;&lt;strong&gt;What we want to accomplish and why we need you&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;Suki is a leading technology company that provides AI solutions for healthcare. Our mission is to reimagine the healthcare technology stack, making it invisible and assistive to lift the administrative burden from clinicians. Suki&#39;s Ambient Clinical Intelligence (ACI) platform goes beyond ",
+   "departments": [
+    {
+     "id": 4006295003,
+     "name": "Marketing",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4003590003,
+     "name": "Suki HQ",
+     "location": "1823 El Camino Real, Redwood City, CA 94063",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  }
+ ],
+ "meta": {
+  "total": 2
+ }
+}

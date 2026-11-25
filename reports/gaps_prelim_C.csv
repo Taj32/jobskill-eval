@@ -1,0 +1,199 @@
+rank,skill,category,level,n_postings,demand_pct,required_share,have,gap_pct
+1,c++,language,skill,108,29.50,0.91,0.5,22.12
+2,aws,cloud,skill,100,21.72,0.52,0.0,21.72
+3,typescript,language,skill,72,18.54,0.81,0.0,18.54
+4,go,language,skill,69,18.11,0.84,0.0,18.11
+5,linux,tool,skill,63,15.75,0.76,0.0,15.75
+6,kubernetes,tool,skill,69,15.18,0.54,0.0,15.18
+7,rust,language,skill,32,8.18,0.78,0.0,8.18
+8,javascript,language,skill,61,16.15,0.85,1.0,8.08
+9,c,language,skill,37,10.47,0.97,0.5,7.86
+10,kafka,data_infra,skill,28,6.40,0.57,0.0,6.40
+11,terraform,tool,skill,27,6.00,0.59,0.0,6.00
+12,embedded systems,tool,skill,26,5.68,0.54,0.0,5.68
+13,kotlin,language,skill,21,5.54,0.86,0.0,5.54
+14,ai coding assistants,tool,skill,21,5.45,0.81,0.0,5.45
+15,ruby,language,skill,19,4.96,0.84,0.0,4.96
+16,spark,data_infra,skill,27,5.80,0.56,0.5,4.35
+17,observability,tool,skill,26,5.74,0.54,0.5,4.30
+18,c#,language,skill,16,4.30,0.88,0.0,4.30
+19,robotics,domain_standard,skill,20,3.96,0.40,0.0,3.96
+20,networking,tool,skill,19,3.59,0.32,0.0,3.59
+21,mongodb,data_infra,skill,14,3.59,0.79,0.0,3.59
+22,snowflake,data_infra,skill,14,3.59,0.79,0.0,3.59
+23,vue,framework,skill,15,3.24,0.47,0.0,3.24
+24,google cloud,cloud,skill,33,6.40,0.36,1.0,3.20
+25,angular,framework,skill,13,2.81,0.54,0.0,2.81
+26,azure,cloud,skill,29,5.60,0.34,1.0,2.80
+27,mysql,data_infra,skill,13,2.75,0.54,0.0,2.75
+28,databricks,data_infra,skill,12,2.67,0.58,0.0,2.67
+29,grpc,tool,skill,11,2.58,0.64,0.0,2.58
+30,airflow,data_infra,skill,14,2.32,0.21,0.0,2.32
+31,elasticsearch,data_infra,skill,11,2.30,0.45,0.0,2.30
+32,llm apis,tool,skill,9,2.15,0.67,0.0,2.15
+33,signal processing,ml_method,skill,9,2.15,0.67,0.0,2.15
+34,node.js,framework,skill,17,4.02,0.65,1.0,2.01
+35,jenkins,tool,skill,10,2.01,0.40,0.0,2.01
+36,ros,framework,skill,9,2.01,0.56,0.0,2.01
+37,ruby on rails,framework,skill,7,2.01,1.00,0.0,2.01
+38,dbt,data_infra,skill,9,1.95,0.56,0.0,1.95
+39,dynamodb,data_infra,skill,9,1.95,0.56,0.0,1.95
+40,swift,language,skill,8,1.95,0.75,0.0,1.95
+41,bash,language,skill,8,1.87,0.62,0.0,1.87
+42,scala,language,skill,9,1.81,0.44,0.0,1.81
+43,system design,tool,skill,18,3.53,0.39,1.0,1.76
+44,hadoop,data_infra,skill,9,1.75,0.44,0.0,1.75
+45,grafana,tool,skill,9,1.72,0.33,0.0,1.72
+46,prometheus,tool,skill,8,1.72,0.50,0.0,1.72
+47,.net,framework,skill,7,1.72,0.71,0.0,1.72
+48,rtos,tool,skill,9,1.66,0.33,0.0,1.66
+49,redshift,data_infra,skill,7,1.66,0.71,0.0,1.66
+50,embedded linux,tool,skill,8,1.58,0.38,0.0,1.58
+51,nosql,data_infra,skill,7,1.58,0.57,0.0,1.58
+52,redis,data_infra,skill,14,3.13,0.64,1.0,1.56
+53,html/css,language,skill,12,2.90,0.75,1.0,1.45
+54,i2c,tool,skill,7,1.43,0.43,0.0,1.43
+55,next.js,framework,skill,7,1.43,0.43,0.0,1.43
+56,datadog,tool,skill,6,1.43,0.67,0.0,1.43
+57,sqs,cloud,skill,7,1.38,0.29,0.0,1.38
+58,microservices,tool,skill,6,1.38,0.67,0.0,1.38
+59,graphql,tool,skill,7,1.29,0.29,0.0,1.29
+60,pyspark,data_infra,skill,7,1.29,0.29,0.0,1.29
+61,bigquery,data_infra,skill,5,1.29,0.80,0.0,1.29
+62,s3,cloud,skill,4,1.29,1.00,0.0,1.29
+63,nifi,data_infra,skill,7,1.23,0.29,0.0,1.23
+64,oracle,data_infra,skill,6,1.23,0.50,0.0,1.23
+65,ansible,tool,skill,5,1.23,0.80,0.0,1.23
+66,data structures and algorithms,tool,skill,11,2.41,0.64,1.0,1.21
+67,wireshark,tool,skill,6,1.15,0.33,0.0,1.15
+68,django,framework,skill,4,1.15,0.75,0.0,1.15
+69,flink,data_infra,skill,7,1.12,0.29,0.0,1.12
+70,cuda,tool,skill,7,1.09,0.14,0.0,1.09
+71,databases,data_infra,skill,7,1.03,0.14,0.0,1.03
+72,palantir foundry,tool,skill,5,1.03,0.60,0.0,1.03
+73,react native,framework,skill,8,2.01,0.75,1.0,1.00
+74,agile,tool,skill,6,1.00,0.17,0.0,1.00
+75,spi,tool,skill,5,1.00,0.40,0.0,1.00
+76,websockets,tool,skill,4,1.00,0.75,0.0,1.00
+77,concurrency,tool,skill,10,1.95,0.40,1.0,0.98
+78,jira,tool,skill,7,0.89,0.00,0.0,0.89
+79,openai api,tool,skill,4,0.86,0.50,0.0,0.86
+80,rabbitmq,tool,skill,4,0.86,0.50,0.0,0.86
+81,reinforcement learning,ml_method,skill,4,0.86,0.50,0.0,0.86
+82,android,framework,skill,3,0.86,1.00,0.0,0.86
+83,azure data factory,data_infra,skill,3,0.86,1.00,0.0,0.86
+84,objective-c,language,skill,3,0.86,1.00,0.0,0.86
+85,salesforce,tool,skill,5,0.80,0.20,0.0,0.80
+86,ai agents,ml_method,skill,6,1.00,0.17,0.5,0.75
+87,isaac sim,framework,skill,4,0.72,0.25,0.0,0.72
+88,aws glue,data_infra,skill,3,0.72,0.67,0.0,0.72
+89,cassandra,data_infra,skill,3,0.72,0.67,0.0,0.72
+90,clickhouse,data_infra,skill,3,0.72,0.67,0.0,0.72
+91,code review,tool,skill,3,0.72,0.67,0.0,0.72
+92,flask,framework,skill,3,0.72,0.67,0.0,0.72
+93,jax,library,skill,3,0.72,0.67,0.0,0.72
+94,optimization,ml_method,skill,3,0.72,0.67,0.0,0.72
+95,sql server,data_infra,skill,3,0.72,0.67,0.0,0.72
+96,data engineering,data_infra,skill,3,0.66,0.67,0.0,0.66
+97,redux,library,skill,3,0.66,0.67,0.0,0.66
+98,tensorflow,library,skill,4,0.86,0.50,0.5,0.65
+99,numpy,library,skill,4,1.15,1.00,1.0,0.57
+100,a/b testing,ml_method,skill,3,0.57,0.33,0.0,0.57
+101,ec2,cloud,skill,3,0.57,0.33,0.0,0.57
+102,mujoco,framework,skill,3,0.57,0.33,0.0,0.57
+103,power bi,tool,skill,3,0.57,0.33,0.0,0.57
+104,uart,tool,skill,3,0.57,0.33,0.0,0.57
+105,workflow automation,tool,skill,3,0.57,0.33,0.0,0.57
+106,scipy,library,skill,2,0.57,1.00,0.0,0.57
+107,cloud computing,cloud,skill,8,1.12,0.12,1.0,0.56
+108,dart,language,parent,3,0.52,0.33,0.0,0.52
+109,data governance,data_infra,skill,3,0.52,0.33,0.0,0.52
+110,flutter,framework,skill,3,0.52,0.33,0.0,0.52
+111,langchain,framework,skill,6,1.00,0.17,1.0,0.50
+112,message queues,tool,skill,6,1.00,0.17,1.0,0.50
+113,statistics,ml_method,skill,5,1.00,0.40,1.0,0.50
+114,data modeling,data_infra,skill,4,0.95,0.75,1.0,0.47
+115,bedrock,cloud,skill,3,0.43,0.00,0.0,0.43
+116,delta lake,data_infra,skill,3,0.43,0.00,0.0,0.43
+117,langgraph,framework,skill,3,0.43,0.00,0.0,0.43
+118,scikit-learn,library,skill,3,0.86,1.00,1.0,0.43
+119,aws lambda,cloud,skill,2,0.43,0.50,0.0,0.43
+120,data quality,data_infra,skill,2,0.43,0.50,0.0,0.43
+121,excel,tool,skill,2,0.43,0.50,0.0,0.43
+122,hipaa,domain_standard,skill,2,0.43,0.50,0.0,0.43
+123,hive,data_infra,skill,2,0.43,0.50,0.0,0.43
+124,matlab,language,skill,2,0.43,0.50,0.0,0.43
+125,plotly,library,skill,2,0.43,0.50,0.0,0.43
+126,selenium,tool,skill,2,0.43,0.50,0.0,0.43
+127,rds,cloud,skill,1,0.43,1.00,0.0,0.43
+128,quantization,ml_method,skill,3,0.37,0.00,0.0,0.37
+129,looker,tool,skill,2,0.29,0.00,0.0,0.29
+130,php,language,skill,2,0.29,0.00,0.0,0.29
+131,design patterns,tool,skill,1,0.29,1.00,0.0,0.29
+132,duckdb,data_infra,skill,1,0.29,1.00,0.0,0.29
+133,generative models,ml_method,skill,1,0.29,1.00,0.0,0.29
+134,ios,framework,skill,1,0.29,1.00,0.0,0.29
+135,keras,library,skill,1,0.29,1.00,0.0,0.29
+136,kubeflow,tool,skill,1,0.29,1.00,0.0,0.29
+137,oauth,tool,skill,1,0.29,1.00,0.0,0.29
+138,r,language,skill,1,0.29,1.00,0.0,0.29
+139,sagemaker,cloud,skill,1,0.29,1.00,0.0,0.29
+140,computer vision,ml_method,skill,2,0.29,0.00,1.0,0.14
+141,azure devops,tool,skill,1,0.14,0.00,0.0,0.14
+142,can bus,tool,skill,1,0.14,0.00,0.0,0.14
+143,cypress,tool,skill,1,0.14,0.00,0.0,0.14
+144,ehr data,domain_standard,skill,1,0.29,1.00,1.0,0.14
+145,gazebo,framework,skill,1,0.14,0.00,0.0,0.14
+146,jwt authentication,tool,skill,1,0.29,1.00,1.0,0.14
+147,llamaindex,framework,skill,1,0.14,0.00,0.0,0.14
+148,medical imaging,domain_standard,skill,1,0.14,0.00,0.0,0.14
+149,microsoft office,tool,skill,1,0.14,0.00,0.0,0.14
+150,neo4j,data_infra,skill,1,0.14,0.00,0.0,0.14
+151,opencv,library,skill,1,0.14,0.00,0.0,0.14
+152,perl,language,skill,1,0.14,0.00,0.0,0.14
+153,prompt engineering,ml_method,skill,1,0.29,1.00,1.0,0.14
+154,qlik,tool,skill,1,0.14,0.00,0.0,0.14
+155,sqlite,data_infra,skill,1,0.14,0.00,0.0,0.14
+156,fhir,domain_standard,skill,1,0.14,0.00,0.5,0.11
+157,hl7,domain_standard,skill,1,0.14,0.00,0.5,0.11
+158,data warehousing,data_infra,skill,1,0.09,0.00,0.0,0.09
+159,dataflow,data_infra,skill,1,0.09,0.00,0.0,0.09
+160,jquery,library,skill,1,0.09,0.00,0.0,0.09
+161,sas,language,skill,1,0.09,0.00,0.0,0.09
+162,feature engineering,ml_method,skill,1,0.14,0.00,1.0,0.07
+163,firebase,tool,skill,1,0.14,0.00,1.0,0.07
+164,k6,tool,skill,1,0.14,0.00,1.0,0.07
+165,python,language,skill,197,51.16,0.82,2.0,0.00
+166,java,language,skill,70,17.62,0.77,2.0,0.00
+167,react,framework,skill,63,14.89,0.67,2.0,0.00
+168,docker,tool,skill,58,12.14,0.45,2.0,0.00
+169,git,tool,skill,58,13.80,0.67,2.0,0.00
+170,ci/cd,tool,skill,53,10.99,0.49,2.0,0.00
+171,rest apis,tool,skill,47,11.10,0.68,2.0,0.00
+172,sql,language,skill,46,11.08,0.70,2.0,0.00
+173,postgresql,data_infra,skill,40,10.07,0.75,2.0,0.00
+174,llms,ml_method,skill,19,3.73,0.37,2.0,0.00
+175,unit testing,tool,skill,19,4.45,0.63,2.0,0.00
+176,pytorch,library,skill,11,2.58,0.64,2.0,0.00
+177,machine learning,ml_method,skill,9,1.38,0.11,2.0,0.00
+178,pandas,library,skill,9,1.87,0.44,2.0,0.00
+179,github actions,tool,skill,8,1.87,0.62,2.0,0.00
+180,data pipelines,data_infra,skill,6,1.03,0.33,2.0,0.00
+181,fastapi,framework,skill,5,1.43,0.80,2.0,0.00
+182,spring boot,framework,skill,4,1.15,1.00,2.0,0.00
+183,data science,ml_method,skill,2,0.43,0.50,2.0,0.00
+184,data visualization,tool,skill,2,0.43,0.50,2.0,0.00
+185,github,tool,skill,2,0.57,1.00,2.0,0.00
+186,jupyter,tool,skill,2,0.29,0.00,2.0,0.00
+187,llm evaluation,ml_method,skill,2,0.43,0.50,2.0,0.00
+188,nlp,ml_method,skill,2,0.29,0.00,2.0,0.00
+189,rag,ml_method,skill,2,0.29,0.00,2.0,0.00
+190,tableau,tool,skill,2,0.43,0.50,2.0,0.00
+191,business intelligence,tool,skill,1,0.29,1.00,2.0,0.00
+192,deep learning,ml_method,parent,1,0.29,1.00,2.0,0.00
+193,fine-tuning,ml_method,skill,1,0.29,1.00,2.0,0.00
+194,hugging face transformers,library,skill,1,0.14,0.00,2.0,0.00
+195,mlflow,tool,skill,1,0.29,1.00,2.0,0.00
+196,mlops,ml_method,skill,1,0.09,0.00,2.0,0.00
+197,spacy,library,skill,1,0.14,0.00,2.0,0.00
+198,streamlit,library,skill,1,0.14,0.00,2.0,0.00

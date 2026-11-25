@@ -8,7 +8,8 @@ from pathlib import Path
 import duckdb
 
 from jobskill.models import Company, RawPosting, TruthEntry
-from jobskill.store.schema import SCHEMA_STATEMENTS
+from jobskill.process.pipeline import ProcessedPosting, RawRow
+from jobskill.store.schema import ADDED_COLUMNS, SCHEMA_STATEMENTS
 
 
 def connect(path: Path | str = ":memory:") -> duckdb.DuckDBPyConnection:
@@ -19,9 +20,33 @@ def connect(path: Path | str = ":memory:") -> duckdb.DuckDBPyConnection:
     return conn
 
 
+def _migrate_postings(conn: duckdb.DuckDBPyConnection) -> None:
+    """S1 created `postings` with a different shape and never wrote to it. Recreate it for S2,
+    but refuse if it somehow holds rows."""
+    cols = {r[0] for r in conn.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_name = 'postings'"
+    ).fetchall()}
+    if cols and "stage_dropped" not in cols:
+        if conn.execute("SELECT COUNT(*) FROM postings").fetchone()[0]:
+            raise RuntimeError("postings has rows in the old S1 format; refusing to drop it")
+        conn.execute("DROP VIEW IF EXISTS postings_kept")
+        conn.execute("DROP TABLE postings")
+
+
+def _add_missing_columns(conn: duckdb.DuckDBPyConnection) -> None:
+    for table, cols in ADDED_COLUMNS.items():
+        have = {r[0] for r in conn.execute(
+            "SELECT column_name FROM information_schema.columns WHERE table_name = ?", [table]).fetchall()}
+        for col, ctype in cols.items():
+            if col not in have:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {ctype}")
+
+
 def init_db(conn: duckdb.DuckDBPyConnection) -> None:
+    _migrate_postings(conn)
     for stmt in SCHEMA_STATEMENTS:
         conn.execute(stmt)
+    _add_missing_columns(conn)
 
 
 def upsert_companies(conn: duckdb.DuckDBPyConnection, companies: list[Company]) -> int:
@@ -42,12 +67,13 @@ def insert_raw_postings(
     fetched_at: datetime | None = None,
 ) -> int:
     fetched_at = fetched_at or datetime.now(UTC).replace(tzinfo=None)
-    for p in postings:
-        conn.execute(
-            "INSERT OR REPLACE INTO postings_raw VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            [p.posting_id, snapshot_date, company_id, p.ats, fetched_at, p.raw_json, p.title,
-             p.location, p.url, p.posted_at, p.updated_at, p.description_html, p.description_plain],
-        )
+    rows = [
+        [p.posting_id, snapshot_date, company_id, p.ats, fetched_at, p.raw_json, p.title,
+         p.location, p.url, p.posted_at, p.updated_at, p.description_html, p.description_plain]
+        for p in postings
+    ]
+    if rows:
+        conn.executemany("INSERT OR REPLACE INTO postings_raw VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
     return len(postings)
 
 
@@ -87,3 +113,234 @@ def postings_per_track(conn: duckdb.DuckDBPyConnection, snapshot_date: str) -> d
         for t in json.loads(tracks_json):
             out[t] = out.get(t, 0) + n
     return out
+
+
+def load_raw_for_process(conn: duckdb.DuckDBPyConnection, snapshot_date: str) -> list[RawRow]:
+    """All raw postings of a snapshot joined to their company (fetched and manual alike)."""
+    rows = conn.execute(
+        """SELECT p.posting_id, p.company_id, c.name, c.employer_type, p.source, p.title,
+                  p.location, p.url, p.posted_at, p.updated_at, p.description_html,
+                  p.description_plain, p.raw_json
+           FROM postings_raw p JOIN companies c ON c.company_id = p.company_id
+           WHERE p.snapshot_date = ?""",
+        [snapshot_date],
+    ).fetchall()
+    out: list[RawRow] = []
+    for (pid, cid, cname, etype, source, title, loc, url, posted, updated, html_, plain, raw) in rows:
+        forced = None
+        if source == "manual":
+            try:
+                forced = json.loads(raw).get("front_matter", {}).get("track") or None
+            except (ValueError, AttributeError):
+                forced = None
+        out.append(RawRow(
+            posting_id=pid, company_id=cid, company_name=cname or "", employer_type=etype or "other",
+            source=source, title=title or "", location=loc, url=url, posted_at=posted,
+            updated_at=updated, description_html=html_, description_plain=plain, forced_track=forced,
+        ))
+    return out
+
+
+_POSTING_COLS = (
+    "posting_id", "track", "snapshot_date", "company_id", "source", "title", "title_norm",
+    "location", "geo_bucket", "url", "posted_at", "updated_at", "text_clean", "min_yoe",
+    "yoe_max_mention", "early_career_signal", "stratum", "healthcare_flag", "n_locations",
+    "locations_all", "stage_dropped", "drop_reason", "pii_stripped",
+)
+
+
+def replace_postings(
+    conn: duckdb.DuckDBPyConnection, snapshot_date: str, postings: list[ProcessedPosting]
+) -> int:
+    """Full recompute for a snapshot: delete its rows, insert the new ones."""
+    conn.execute("DELETE FROM postings WHERE snapshot_date = ?", [snapshot_date])
+    sql = f"INSERT INTO postings ({', '.join(_POSTING_COLS)}) VALUES ({', '.join('?' * len(_POSTING_COLS))})"
+    conn.executemany(sql, [[getattr(p, c) for c in _POSTING_COLS] for p in postings])
+    return len(postings)
+
+
+def load_postings_for_funnel(conn: duckdb.DuckDBPyConnection, snapshot_date: str) -> list[dict]:
+    cols = ("track", "source", "stage_dropped", "drop_reason", "stratum", "geo_bucket",
+            "healthcare_flag", "location", "title", "company_id", "min_yoe", "early_career_signal")
+    rows = conn.execute(
+        f"SELECT {', '.join(cols)} FROM postings WHERE snapshot_date = ?", [snapshot_date]
+    ).fetchall()
+    return [dict(zip(cols, r, strict=True)) for r in rows]
+
+
+# ---------------- S3: dictionary, postings selection, extraction store, gap inputs ----------------
+def load_dictionary_tables(conn: duckdb.DuckDBPyConnection, dictionary) -> dict[str, int]:
+    """(Re)load canonical_skills + aliases from the YAML dictionary; returns canonical -> skill_id."""
+    conn.execute("DELETE FROM aliases")
+    conn.execute("DELETE FROM canonical_skills")
+    ids = {c: i for i, c in enumerate(dictionary.entries, 1)}
+    conn.executemany(
+        "INSERT INTO canonical_skills VALUES (?,?,?,?,?,?)",
+        [[ids[c], c, e.category, ids.get(e.parent) if e.parent else None, None, None]
+         for c, e in dictionary.entries.items()])
+    conn.executemany("INSERT INTO aliases VALUES (?,?)",
+                     [[alias, ids[canon]] for alias, canon in dictionary.alias_map.items()])
+    return ids
+
+
+def select_postings(
+    conn: duckdb.DuckDBPyConnection, snapshot_date: str, strata: list[str],
+    tracks: list[str] | None = None, limit: int | None = None,
+):
+    """Distinct kept postings (any track) in the given strata, with the tracks they belong to."""
+    from jobskill.extract.run import PostingInput
+
+    marks = ", ".join("?" * len(strata))
+    rows = conn.execute(
+        f"""SELECT posting_id, track, title, text_clean FROM postings_kept
+            WHERE snapshot_date = ? AND stratum IN ({marks}) AND text_clean IS NOT NULL
+            ORDER BY posting_id""", [snapshot_date, *strata]).fetchall()
+    grouped: dict[str, PostingInput] = {}
+    for pid, track, title, text in rows:
+        if tracks and track not in tracks:
+            continue
+        p = grouped.setdefault(pid, PostingInput(pid, title or "", text or "", []))
+        p.tracks.append(track)
+    out = list(grouped.values())
+    if limit and limit < len(out):  # evenly spaced, not the first N (those are all from one company)
+        step = len(out) / limit
+        out = [out[int(i * step)] for i in range(limit)]
+    return out
+
+
+class DuckStore:
+    """ExtractionStore backed by DuckDB."""
+
+    def __init__(self, conn: duckdb.DuckDBPyConnection, skill_ids: dict[str, int] | None = None) -> None:
+        self.conn, self.skill_ids = conn, skill_ids or {}
+
+    def done_ids(self, extractor: str, model: str, prompt_version: str) -> set[str]:
+        rows = self.conn.execute(
+            "SELECT posting_id FROM extractions WHERE extractor=? AND model=? AND prompt_version=? "
+            "AND status='ok'", [extractor, model, prompt_version]).fetchall()
+        return {r[0] for r in rows}
+
+    def tokens_today(self, model: str) -> int:
+        # created_at is stored as naive UTC, so compare against the UTC date (not DuckDB's local date).
+        # Groq's own day boundary is not documented here; this is a conservative approximation.
+        today = datetime.now(UTC).date()
+        row = self.conn.execute(
+            "SELECT COALESCE(SUM(prompt_tokens - COALESCE(cached_tokens, 0) + completion_tokens), 0) "
+            "FROM extractions WHERE model=? AND CAST(created_at AS DATE) = ?", [model, today]).fetchone()
+        return int(row[0])
+
+    def observed_tokens(self, model: str, prompt_version: str) -> tuple[int, float, float] | None:
+        """(n, avg tokens counted against limits per input, avg output tokens) from real runs."""
+        n, a_in, a_out = self.conn.execute(
+            """SELECT COUNT(*), AVG(prompt_tokens - COALESCE(cached_tokens, 0)), AVG(completion_tokens)
+               FROM extractions WHERE extractor='e2' AND model=? AND prompt_version=? AND status='ok'""",
+            [model, prompt_version]).fetchone()
+        return (int(n), float(a_in), float(a_out)) if n and n >= 3 else None
+
+    def save(self, run_id, extractor, model, prompt_version, row, mentions) -> None:
+        now = datetime.now(UTC).replace(tzinfo=None)
+        r = {"title_normalized": None, "seniority": None, "min_yoe": None, "max_yoe": None,
+             "degree_req": None, "sponsorship_note": None, "prompt_tokens": 0, "completion_tokens": 0,
+             "cached_tokens": 0, "latency_s": 0.0, "strict_used": None, "truncated": None, "problems": None,
+             "raw_response": None, **row}
+        self.conn.execute(
+            "INSERT OR REPLACE INTO extractions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            [r["posting_id"], extractor, model, prompt_version, run_id, r["status"], r["title_normalized"],
+             r["seniority"], r["min_yoe"], r["max_yoe"], r["degree_req"], r["sponsorship_note"],
+             r["prompt_tokens"], r["completion_tokens"], r["cached_tokens"], r["latency_s"], r["strict_used"],
+             r["truncated"],
+             r["problems"], r["raw_response"], now])
+        if mentions:
+            self.conn.executemany(
+                """INSERT INTO skill_mentions (posting_id, extractor, run_id, surface, skill_id, requirement,
+                   evidence_quote, evidence_ok, canonical, category, canonical_guess, reject_reason)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                [[r["posting_id"], extractor, run_id, m.surface, self.skill_ids.get(m.canonical or ""),
+                  m.requirement, m.evidence_quote, m.evidence_ok, m.canonical, m.category,
+                  m.canonical_guess, m.reject_reason] for m in mentions])
+
+    def save_run(self, summary, config: dict) -> None:
+        self.conn.execute(
+            "INSERT OR REPLACE INTO eval_runs VALUES (?,?,?,?,?,?,?,?,?,?)",
+            [summary.run_id, summary.extractor, summary.model, summary.prompt_version, "corpus:main",
+             json.dumps(config), json.dumps(summary.metrics()), summary.cost_usd, summary.latency_s,
+             datetime.now(UTC).replace(tzinfo=None)])
+
+
+def pick_extraction_version(conn: duckdb.DuckDBPyConnection, extractor: str) -> tuple[str, str] | None:
+    """(model, prompt_version) with the most successful extractions for this extractor."""
+    row = conn.execute(
+        """SELECT model, prompt_version, COUNT(*) n FROM extractions WHERE extractor=? AND status='ok'
+           GROUP BY 1, 2 ORDER BY n DESC, MAX(created_at) DESC LIMIT 1""", [extractor]).fetchone()
+    return (row[0], row[1]) if row else None
+
+
+def load_gap_inputs(conn: duckdb.DuckDBPyConnection, snapshot_date: str, track: str, extractor: str,
+                    model: str, prompt_version: str) -> tuple[list[tuple], int]:
+    """(main-stratum postings in the track that have a usable extraction, n main-stratum postings)."""
+    n_selected = conn.execute(
+        "SELECT COUNT(*) FROM postings_kept WHERE snapshot_date=? AND track=? AND stratum='main'",
+        [snapshot_date, track]).fetchone()[0]
+    postings = conn.execute(
+        """SELECT p.posting_id, c.is_target, c.employer_type FROM postings_kept p
+           JOIN companies c ON c.company_id = p.company_id
+           JOIN extractions e ON e.posting_id = p.posting_id AND e.extractor=? AND e.model=?
+                AND e.prompt_version=? AND e.status='ok'
+           WHERE p.snapshot_date=? AND p.track=? AND p.stratum='main'""",
+        [extractor, model, prompt_version, snapshot_date, track]).fetchall()
+    return postings, n_selected
+
+
+def load_gap_mentions(conn: duckdb.DuckDBPyConnection, extractor: str, model: str,
+                      prompt_version: str) -> list[dict]:
+    """Evidence-passing mentions of one extractor version, as stored (canonical names are NOT trusted:
+    they are re-derived from the surface with the current dictionary by extract.resolve)."""
+    rows = conn.execute(
+        """SELECT m.posting_id, m.surface, m.canonical_guess, m.canonical, m.requirement, m.category,
+                  m.evidence_quote
+           FROM skill_mentions m JOIN extractions e ON e.posting_id=m.posting_id AND e.run_id=m.run_id
+                AND e.extractor=m.extractor
+           WHERE e.extractor=? AND e.model=? AND e.prompt_version=? AND e.status='ok' AND m.evidence_ok""",
+        [extractor, model, prompt_version]).fetchall()
+    keys = ("posting_id", "surface", "canonical_guess", "canonical", "requirement", "category", "evidence_quote")
+    return [dict(zip(keys, r, strict=True)) for r in rows]
+
+
+def load_truth_have(conn: duckdb.DuckDBPyConnection) -> dict[str, float]:
+    return {r[0]: float(r[1]) for r in conn.execute("SELECT skill_id, have FROM truth").fetchall()}
+
+
+# ---------------- S3: evidence audit / recheck ----------------
+def load_mentions(conn: duckdb.DuckDBPyConnection, extractor: str, model: str, prompt_version: str,
+                  rejected_only: bool = False, posting_id: str | None = None) -> list[dict]:
+    sql = """SELECT m.rowid, m.posting_id, m.surface, m.evidence_quote, m.evidence_ok, m.reject_reason
+             FROM skill_mentions m JOIN extractions e ON e.posting_id=m.posting_id AND e.run_id=m.run_id
+                  AND e.extractor=m.extractor
+             WHERE e.extractor=? AND e.model=? AND e.prompt_version=? AND e.status='ok'"""
+    params: list = [extractor, model, prompt_version]
+    if rejected_only:
+        sql += " AND NOT m.evidence_ok"
+    if posting_id:
+        sql += " AND m.posting_id=?"
+        params.append(posting_id)
+    rows = conn.execute(sql + " ORDER BY m.posting_id, m.rowid", params).fetchall()
+    return [{"rowid": r[0], "posting_id": r[1], "surface": r[2], "evidence_quote": r[3],
+             "evidence_ok": bool(r[4]), "reject_reason": r[5]} for r in rows]
+
+
+def load_posting_texts(conn: duckdb.DuckDBPyConnection, snapshot_date: str, ids: list[str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for i in range(0, len(ids), 400):  # chunk the IN list
+        chunk = ids[i:i + 400]
+        marks = ", ".join("?" * len(chunk))
+        for pid, text in conn.execute(
+                f"SELECT DISTINCT posting_id, text_clean FROM postings_kept WHERE snapshot_date=? "
+                f"AND posting_id IN ({marks})", [snapshot_date, *chunk]).fetchall():
+            out[pid] = text or ""
+    return out
+
+
+def update_evidence(conn: duckdb.DuckDBPyConnection, changes: list[tuple[bool, str | None, int]]) -> None:
+    if changes:
+        conn.executemany("UPDATE skill_mentions SET evidence_ok = ?, reject_reason = ? WHERE rowid = ?",
+                         [[ok, reason, rid] for ok, reason, rid in changes])

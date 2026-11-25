@@ -51,28 +51,33 @@ def _names_match(a: str, b: str) -> bool:
     return bool(x and y) and (x == y or (min(len(x), len(y)) >= 4 and (x in y or y in x)))
 
 
-def probe_company(client, company: Company, on_error=None) -> list[Resolution]:
+def probe_company(
+    client, company: Company, on_error=None, skip_ats: frozenset[str] | set[str] = frozenset()
+) -> list[Resolution]:
     """Probe candidate slugs on each ATS with a cheap call. Hits are 'review' unless the
     Greenhouse board's own name matches the company (the only ATS that returns a name)."""
     hits: list[Resolution] = []
     for slug in guess_slugs(company.name):
         try:
-            gh = client.get(greenhouse.board_url(slug), validate=json_validator(dict))
-            if gh.status == 200:
+            gh = (client.get(greenhouse.board_url(slug), validate=json_validator(dict))
+                  if "greenhouse" not in skip_ats else None)
+            if gh is not None and gh.status == 200:
                 board_name = str(gh.json().get("name", ""))
                 ok = _names_match(board_name, company.name)
                 hits.append(Resolution(
                     company_id=company.company_id, ats="greenhouse", token=slug, source="probe",
                     status="accepted" if ok else "review",
                     evidence=f"{greenhouse.board_url(slug)} name={board_name!r}"))
-            lv = client.get(lever.postings_url(slug), params={"mode": "json", "limit": 1},
-                            validate=json_validator(list))
-            if lv.status == 200:
+            lv = (client.get(lever.postings_url(slug), params={"mode": "json", "limit": 1},
+                             validate=json_validator(list))
+                  if "lever" not in skip_ats else None)
+            if lv is not None and lv.status == 200:
                 hits.append(Resolution(
                     company_id=company.company_id, ats="lever", token=slug, source="probe",
                     status="review", evidence=f"https://jobs.lever.co/{slug}"))
-            ab = client.get(ashby.board_url(slug), validate=json_validator(dict, "jobs"))
-            if ab.status == 200:
+            ab = (client.get(ashby.board_url(slug), validate=json_validator(dict, "jobs"))
+                  if "ashby" not in skip_ats else None)
+            if ab is not None and ab.status == 200:
                 hits.append(Resolution(
                     company_id=company.company_id, ats="ashby", token=slug, source="probe",
                     status="review", evidence=f"https://jobs.ashbyhq.com/{slug}"))

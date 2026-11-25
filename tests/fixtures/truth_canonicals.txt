@@ -1,0 +1,66 @@
+python
+sql
+postgresql
+pandas
+numpy
+pytorch
+monai
+hugging face transformers
+spacy
+scikit-learn
+tensorflow
+sentence-transformers
+faiss
+langchain
+rag
+groq
+llm evaluation
+fairness / bias evaluation
+calibration / drift monitoring
+fairlearn
+evidently
+shap
+mlflow
+fastapi
+docker
+github actions
+pytest
+ruff
+streamlit
+hugging face spaces
+metabase
+tableau
+java
+spring boot
+redis
+k6
+junit
+react
+javascript
+html/css
+react native
+node.js
+firebase
+azure
+c++
+c
+jwt authentication
+git
+clinical nlp
+medical image segmentation
+icd-10
+ehr data
+cohort analysis
+aws
+google cloud
+kubernetes
+fhir
+hl7
+epic
+dbt
+airflow
+spark
+snowflake
+databricks
+power bi
+sas

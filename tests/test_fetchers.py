@@ -57,7 +57,7 @@ def test_lever_parse_builds_description_and_iso_date():
     assert "equal opportunity" in first.description_html
     assert first.posted_at.startswith("2025-11-01T") and first.posted_at.endswith("+00:00")
     assert first.description_plain == "Build services in Java."
-    assert posts[1].location == "Remote, Boston, MA"
+    assert posts[1].location == "Remote; Boston, MA"  # union of location + allLocations
     assert posts[1].description_html.startswith("<div>Opening.</div><div>Body.</div>")
 
 
@@ -106,3 +106,31 @@ def test_ashby_native_id_fallbacks():
     assert ashby.native_id_from_url(None) is None
     a = ashby.native_id_from_url("https://jobs.ashbyhq.com/x/some-slug")
     assert a == ashby.native_id_from_url("https://jobs.ashbyhq.com/x/some-slug") and len(a) == 16
+
+
+def test_greenhouse_location_includes_office_cities_when_location_is_just_hybrid():
+    payload = {"jobs": [
+        {"id": 1, "title": "Data Scientist", "location": {"name": "Hybrid"}, "content": "&lt;p&gt;x&lt;/p&gt;",
+         "offices": [{"name": "New York", "location": "New York, NY"}, {"name": "Boston", "location": None}]},
+        {"id": 2, "title": "Engineer", "location": {"name": "Remote"}, "offices": []},
+        {"id": 3, "title": "Engineer", "location": {"name": "Boston, MA"},
+         "offices": [{"name": "Boston", "location": "boston, ma"}]},
+    ]}
+    posts = greenhouse.parse_jobs("x", payload)
+    assert posts[0].location == "Hybrid; New York, NY; Boston"
+    assert posts[1].location == "Remote"
+    assert posts[2].location == "Boston, MA"  # case-insensitive de-dupe
+
+
+def test_join_locations_and_compact_posting():
+    from jobskill.fetch.base import compact_posting, join_locations
+
+    assert join_locations("A", None, "", "a", "B ") == "A; B"
+    assert join_locations(None, "") is None
+    posts = greenhouse.parse_jobs("exampleco", json.loads(read("greenhouse_jobs.json")))
+    full, stub = posts[0], compact_posting(posts[0])
+    assert full.description_html and full.raw_json != "{}"
+    assert stub.description_html is None and stub.description_plain is None
+    assert stub.raw_json == "{}" and stub.extras == {}
+    assert (stub.posting_id, stub.title, stub.location, stub.posted_at, stub.url) == (
+        full.posting_id, full.title, full.location, full.posted_at, full.url)

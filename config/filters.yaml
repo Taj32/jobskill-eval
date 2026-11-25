@@ -1,0 +1,103 @@
+# Comparability filters (spec s4). All regexes: single-quoted YAML (no escape processing).
+window_days: 90
+
+geo:
+  # DECISION (2026-11-24): willing to relocate, so the filter is "in the United States?", not "in
+  # one of four metros". Keep a posting if there is US evidence; drop it only if there is non-US
+  # evidence (or no location at all). The four metro buckets below are INFORMATIONAL tags.
+  buckets:        # first match wins; used only to label postings
+    boston:
+      - '\bboston\b'
+      - 'cambridge,?\s*(ma|mass(achusetts)?)\b'
+      - '\b(somerville|waltham|watertown|brookline|quincy|newton|needham|burlington|lexington|woburn|medford),\s*(ma|mass)'
+    nyc:
+      - '\bnew york( city)?\b'
+      - '\bnyc\b'
+      - '\b(manhattan|brooklyn|bronx|long island city)\b'
+      - '\bqueens,?\s*ny'
+      - '\b(jersey city|newark|hoboken|princeton|new brunswick|piscataway|edison|paramus|secaucus|weehawken|morristown|parsippany)\b'
+      - ',\s*nj\b|\bnew jersey\b'
+    philadelphia:
+      - '\b(philadelphia|philly)\b'
+      - '\b(lehigh valley|allentown|bethlehem|easton|breinigsville|center valley|macungie)\b'
+      - '\b(king of prussia|conshohocken|malvern|radnor|blue bell|horsham|west chester|exton|doylestown)\b'
+      - 'wilmington,\s*(de|delaware)'
+    dc:
+      - 'washington,?\s*(dc|d\.c\.)|\bwashington dc\b|\bd\.c\.? metro'
+      - '\b(arlington|alexandria|reston|mclean|tysons|herndon|fairfax|vienna),\s*(va|virginia)'
+      - '\b(bethesda|rockville|silver spring|gaithersburg|college park),\s*(md|maryland)'
+  remote: ['\bremote\b', 'work from home', '\banywhere\b', '\bdistributed\b']
+  us_markers: ['united states', '\busa\b', '\bu\.s\.a?\b', '(?-i:\bUS\b)']
+  # STRONG US evidence (lists are matched as whole words, case-insensitive)
+  us_states: [alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida,
+    hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts,
+    michigan, minnesota, mississippi, missouri, montana, nebraska, nevada, 'new hampshire', 'new jersey',
+    'new mexico', 'new york', 'north carolina', 'north dakota', ohio, oklahoma, oregon, pennsylvania,
+    'rhode island', 'south carolina', 'south dakota', tennessee, texas, utah, vermont, virginia,
+    washington, 'west virginia', wisconsin, wyoming]   # "Georgia" omitted on purpose (also a country)
+  us_cities: [chicago, seattle, austin, denver, atlanta, dallas, houston, 'los angeles', 'san diego',
+    'san jose', 'san francisco', 'palo alto', 'mountain view', sunnyvale, 'menlo park', 'redwood city',
+    'santa clara', cupertino, fremont, oakland, sacramento, 'south san francisco', 'bay area', bellevue,
+    redmond, kirkland, portland, miami, orlando, tampa, pittsburgh, raleigh, durham, charlotte,
+    nashville, minneapolis, 'st. louis', 'saint louis', 'kansas city', detroit, 'ann arbor', madison,
+    milwaukee, cleveland, columbus, cincinnati, indianapolis, baltimore, 'salt lake city', provo,
+    phoenix, scottsdale, tempe, 'las vegas', boulder, honolulu, 'new orleans', richmond, 'san mateo',
+    'foster city', 'santa monica', irvine, 'el segundo', plano, 'fort worth', 'oklahoma city', omaha]
+  # WEAK US evidence: ", TX"-style state codes. Loses to non-US evidence ("Tel Aviv, IL" is Israel).
+  # DE is omitted (Germany); Wilmington DE is covered by the philadelphia bucket.
+  us_state_codes: [AL, AK, AZ, AR, CA, CO, CT, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA,
+    MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA,
+    WA, WV, WI, WY]
+  non_us_markers: ['canada', 'united kingdom', '\buk\b', 'england', 'india', 'germany', 'france', 'ireland',
+    'netherlands', 'spain', 'poland', 'mexico', 'brazil', 'argentina', 'colombia', '\bemea\b', '\bapac\b',
+    '\blatam\b', 'europe', 'australia', 'singapore', 'israel', 'japan', 'china', 'philippines', 'nigeria',
+    'kenya', 'south africa', 'portugal', 'switzerland', 'sweden', 'denmark', 'italy', 'romania', 'ukraine',
+    'turkey', 'dubai', 'uae', 'austria', 'korea', 'taiwan', 'vietnam', 'chile', 'peru']
+  non_us_cities: [london, dublin, bengaluru, bangalore, hyderabad, mumbai, pune, gurgaon, gurugram, noida,
+    chennai, delhi, tokyo, sydney, melbourne, toronto, vancouver, montreal, ottawa, calgary, berlin, munich,
+    paris, amsterdam, madrid, barcelona, warsaw, krakow, zurich, stockholm, copenhagen, 'tel aviv', 'sao paulo',
+    'mexico city', seoul, shanghai, beijing, 'hong kong', taipei, manila, lisbon, milan, bucharest, kyiv,
+    istanbul, cairo, lagos, nairobi, johannesburg, bogota, 'buenos aires', santiago, lima, auckland, brisbane,
+    edinburgh, manchester, belfast, prague, budapest, athens, helsinki, oslo, brussels]
+  # What to do with a location that has NO evidence either way ("Hybrid", "Remote", "Distributed").
+  # keep = benefit of the doubt (you said do not drop anything that may be in the US); drop = stricter.
+  unplaced: keep
+
+title_exclude: '\b(senior|sr\.?|staff|principal|lead|manager|director|head of|architect|vp)\b'
+# Case-sensitive. "II" is excluded except Track B "Data Analyst II" when min_yoe <= 2.
+roman_levels: '\b(II|III|IV)\b'
+intern_title: '\b(interns?|internships?|co-?ops?)\b'
+
+yoe:
+  stretch_min: 3          # min_yoe >= 3 (and no early-career signal) -> stretch stratum
+  window_chars: 100       # "experience" must appear within this many chars of the number
+
+early_career_signals:
+  - '\bnew[- ]grad(uate)?s?\b'
+  - '\brecent\s+grad(uate)?s?\b'
+  - '\buniversity\s+(grad(uate)?s?|hire|recruit)'
+  - '\bearly[- ]career\b'
+  - '\bentry[- ]level\b'
+  - '\bclass of 202[67]\b'
+  - '\b2027\s+(grad|start|class|new grad)'
+  - '\bgraduating\s+(in\s+)?((spring|summer|fall|winter|may|june)\s+)?202[67]\b'
+  - '\brotational\s+(program|development)'
+
+healthcare:
+  # DECISION (2026-11-24): horizontal search; domain no longer filters. The flag is still computed
+  # (stratum for analysis). To require it again for a track, e.g. B, set required_for_tracks: [B].
+  required_for_tracks: []
+  employer_types: [healthtech, health_system, payer, pharma]
+  # case-sensitive (acronyms / proper nouns)
+  keywords_case_sensitive:
+    - '\b(EHR|EMR|HL7|FHIR|HEDIS|HIPAA|PHI|RWD|RWE|OMOP|REDCap|CPT|Caboodle|Cerner)\b'
+    - '\bICD-?10\b'
+    - '\bEpic\s+(Clarity|Systems|EHR|Caboodle|Cogito|Resolute|Hyperspace|certified|analyst)\b'
+    - '\bClarity\s+(reporting|database|data|ETL|queries|SQL)\b'
+    - '\bCMS\s+(data|quality|measures|regulations|requirements)\b|\bCenters for Medicare\b'
+  # case-insensitive phrases
+  keywords: ['oracle health', 'quality measures', 'clinical trial', '\b(medical|insurance|health(care)?|pharmacy) claims\b', '\bclaims\s+(data|processing|analytics|adjudication)\b', 'real[- ]world (data|evidence)']
+
+dedupe:
+  similarity: 0.9
+  shingle_words: 5

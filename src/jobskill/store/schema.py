@@ -1,7 +1,11 @@
 """DuckDB schema (spec s5). Later-session tables are created now so S2+ need no migration.
 
-Deviation from the spec: postings_raw carries snapshot_date and is keyed on
-(posting_id, snapshot_date), so repeat fetches on different days are kept as snapshots.
+Deviations from the spec:
+- postings_raw carries snapshot_date and is keyed on (posting_id, snapshot_date), so repeat
+  fetches on different days are kept as snapshots.
+- postings (S2) holds one row per (posting, track, snapshot) for EVERY candidate, including the
+  ones a filter dropped (stage_dropped / drop_reason), so the funnel is reproducible from SQL.
+  Use the postings_kept view for analysis. text_clean is stored only for kept rows.
 """
 
 SCHEMA_STATEMENTS = [
@@ -17,10 +21,14 @@ SCHEMA_STATEMENTS = [
         company_id VARCHAR, ats VARCHAR, token VARCHAR, snapshot_date DATE, fetched_at TIMESTAMP,
         status VARCHAR, n_postings INTEGER, message VARCHAR)""",
     """CREATE TABLE IF NOT EXISTS postings (
-        posting_id VARCHAR PRIMARY KEY, company_id VARCHAR, track VARCHAR, title VARCHAR,
-        title_norm VARCHAR, location VARCHAR, geo_bucket VARCHAR, posted_at TIMESTAMP,
-        text_clean VARCHAR, min_yoe INTEGER, stratum VARCHAR, healthcare_flag BOOLEAN,
-        n_locations INTEGER, snapshot_date DATE)""",
+        posting_id VARCHAR, track VARCHAR, snapshot_date DATE, company_id VARCHAR, source VARCHAR,
+        title VARCHAR, title_norm VARCHAR, location VARCHAR, geo_bucket VARCHAR, url VARCHAR,
+        posted_at TIMESTAMP, updated_at TIMESTAMP, text_clean VARCHAR, min_yoe INTEGER,
+        yoe_max_mention INTEGER, early_career_signal BOOLEAN, stratum VARCHAR,
+        healthcare_flag BOOLEAN, n_locations INTEGER, locations_all VARCHAR,
+        stage_dropped VARCHAR, drop_reason VARCHAR, pii_stripped VARCHAR,
+        PRIMARY KEY (posting_id, track, snapshot_date))""",
+    "CREATE OR REPLACE VIEW postings_kept AS SELECT * FROM postings WHERE stage_dropped IS NULL",
     """CREATE TABLE IF NOT EXISTS canonical_skills (
         skill_id INTEGER PRIMARY KEY, canonical VARCHAR UNIQUE, category VARCHAR,
         parent_skill_id INTEGER, esco_uri VARCHAR, onet_tech_skill VARCHAR)""",
@@ -28,6 +36,13 @@ SCHEMA_STATEMENTS = [
     """CREATE TABLE IF NOT EXISTS skill_mentions (
         posting_id VARCHAR, extractor VARCHAR, run_id VARCHAR, surface VARCHAR, skill_id INTEGER,
         requirement VARCHAR, evidence_quote VARCHAR, evidence_ok BOOLEAN)""",
+    """CREATE TABLE IF NOT EXISTS extractions (
+        posting_id VARCHAR, extractor VARCHAR, model VARCHAR, prompt_version VARCHAR, run_id VARCHAR,
+        status VARCHAR, title_normalized VARCHAR, seniority VARCHAR, min_yoe INTEGER, max_yoe INTEGER,
+        degree_req VARCHAR, sponsorship_note VARCHAR, prompt_tokens INTEGER, completion_tokens INTEGER,
+        cached_tokens INTEGER, latency_s DOUBLE, strict_used BOOLEAN, truncated BOOLEAN, problems VARCHAR,
+        raw_response VARCHAR, created_at TIMESTAMP,
+        PRIMARY KEY (posting_id, extractor, model, prompt_version))""",
     """CREATE TABLE IF NOT EXISTS gold_labels (
         posting_id VARCHAR, skill_id INTEGER, requirement VARCHAR, annotator_pass INTEGER,
         labeled_at TIMESTAMP)""",
@@ -38,3 +53,9 @@ SCHEMA_STATEMENTS = [
     """CREATE TABLE IF NOT EXISTS truth (
         skill_id VARCHAR PRIMARY KEY, have DOUBLE, evidence VARCHAR, verified BOOLEAN)""",
 ]
+
+# Columns added to tables that S1 already created (applied only if missing; see db._add_missing_columns)
+ADDED_COLUMNS = {
+    "skill_mentions": {"canonical": "VARCHAR", "category": "VARCHAR", "canonical_guess": "VARCHAR",
+                       "reject_reason": "VARCHAR"},
+}

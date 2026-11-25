@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from jobskill.fetch.base import json_validator
+from jobskill.fetch.base import join_locations, json_validator
 from jobskill.models import RawPosting
 from jobskill.util import unescape_stable
 
@@ -25,6 +25,8 @@ def parse_jobs(token: str, payload: dict) -> list[RawPosting]:
         if not native_id:
             continue
         location = job.get("location")
+        # `location.name` is sometimes just "Hybrid"/"Remote"; the offices carry the real city
+        office_locs = [o.get("location") or o.get("name") for o in job.get("offices") or []]
         out.append(
             RawPosting(
                 posting_id=f"greenhouse:{token}:{native_id}",
@@ -32,7 +34,8 @@ def parse_jobs(token: str, payload: dict) -> list[RawPosting]:
                 token=token,
                 native_id=native_id,
                 title=job.get("title") or "",
-                location=location.get("name") if isinstance(location, dict) else None,
+                location=join_locations(
+                    location.get("name") if isinstance(location, dict) else None, *office_locs),
                 url=job.get("absolute_url"),
                 posted_at=job.get("first_published"),
                 updated_at=job.get("updated_at"),

@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 
-from jobskill.fetch.base import json_validator
+from jobskill.fetch.base import join_locations, json_validator
 from jobskill.models import RawPosting
 
 PAGE_SIZE = 100
@@ -45,7 +45,7 @@ def parse_postings(site: str, items: list[dict]) -> list[RawPosting]:
         if not native_id:
             continue
         cats = p.get("categories") or {}
-        location = cats.get("location") or ", ".join(cats.get("allLocations") or []) or None
+        location = join_locations(cats.get("location"), *(cats.get("allLocations") or []))
         out.append(
             RawPosting(
                 posting_id=f"lever:{site}:{native_id}",

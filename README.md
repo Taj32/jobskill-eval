@@ -4,7 +4,7 @@ Evaluated LLM skill-extraction pipeline over public ATS job postings: finds the 
 between three resumes (A: MLE/DS/AI, B: Health Data Analyst, C: SWE/DE) and current entry-level
 postings, and measures how trustworthy the extraction is. Spec: `docs/SPEC.md`.
 
-**Status: Session 1 of 8 (ingestion).** Nothing below S1 exists yet.
+**Status: Session 3 of 8 (skill extraction + preliminary gaps).**
 
 ## Hard rules
 No LinkedIn / Indeed / Glassdoor. Public ATS APIs (Greenhouse, Lever, Ashby), seed lists for
@@ -24,7 +24,7 @@ python tasks.py ci               # ruff + pytest, fully offline
 
 ## S1 run order
 ```powershell
-copy data\reference\truth_file.json data\reference\truth_file.json   # gitignored, personal
+copy path\to\your\truth_file.json data\reference\truth_file.json   # gitignored, personal
 python -m jobskill.cli truth-validate --load      # must print OK before S3
 python -m jobskill.cli init-db
 python -m jobskill.cli seeds-fetch                # downloads seed lists (names/tokens only)
@@ -38,6 +38,154 @@ python -m jobskill.cli report                     # S1 acceptance: >=40 resolved
 ```
 If `seeds-fetch` reports a 404, save the file from your browser into `data/seeds/<date>/` and
 run `seeds-parse --file <path>`; fix the URL in `config/seeds.yaml`.
+
+## Findings from the first real run (2026-11-24)
+- **Ashby API is off-limits:** `api.ashbyhq.com/robots.txt` disallows our crawler, and the polite
+  client refused every request. `config/ats.yaml` disables Ashby; those companies are manual-ingest.
+- Greenhouse and Lever boards worked. Raw counts are dominated by a few large tech boards
+  (Databricks, Stripe, Cloudflare...) and are not comparable across companies: judge coverage
+  after the S2 funnel, not before. Healthcare tracks will lean on manual ingest.
+
+## S1 close-out commands
+```powershell
+python -m jobskill.cli resolve --probe --mark-unresolved-manual   # probe results are cached: instant
+python -m jobskill.cli review-list
+python -m jobskill.cli review-set <company_id> <greenhouse|lever|ashby> <accepted|rejected>
+python -m jobskill.cli fetch
+python scripts/s1_sanity.py                    # checks on real data (escaping, nulls, empty boards)
+python scripts/s1_sanity.py --save-fixtures    # 2 truncated real postings per ATS -> tests/fixtures/real/
+python tasks.py ci
+```
+
+## S2: clean, filter, funnel
+```powershell
+# 1. (optional, in parallel) paste postings into data/manual/*.md - copy data\manual\_TEMPLATE.md
+python -m jobskill.cli ingest-manual     # validates ALL files, lists every problem at once
+python -m jobskill.cli process           # HTML->text, PII strip, filters 1-7, funnel reports
+python -m jobskill.cli funnel            # re-render reports/funnel_{A,B,C}.md from stored results
+```
+- Tracks are defined by **title** (`config/tracks.yaml`), not by which company tagged them.
+- **Geography is United States only.** A posting is kept with US evidence (state, US city, "United
+  States", "Remote - US"), dropped with non-US evidence, and an unplaced one ("Hybrid", "Remote") is
+  kept by default (`geo.unplaced` in `config/filters.yaml`). The Boston / NYC / Philadelphia / DC
+  buckets are now informational tags only.
+- **Healthcare is a tag, not a filter.** `healthcare_flag` is still computed (a stratum for analysis);
+  set `healthcare.required_for_tracks: [B]` in `config/filters.yaml` to require it again.
+- Every decision that departs from the spec is logged in `docs/DECISIONS.md`.
+- Every (posting, track) row is stored with the stage that dropped it (`postings.stage_dropped`);
+  analysis uses the `postings_kept` view. `text_clean` is stored only for kept rows.
+- Strata: `main` (min_yoe <= 2, unknown YOE, or an early-career signal), `stretch` (min_yoe >= 3,
+  stored not deleted), `internship` (intern/co-op titles, excluded from main analysis).
+- Re-run `process` after editing `config/filters.yaml` or `config/tracks.yaml`: it recomputes the
+  whole snapshot. Read the diagnostics at the bottom of each funnel report to tune the regexes.
+- Limitations: PII names are only caught on labelled lines ("Recruiter: ..."); the YOE regex takes
+  the lowest requirement mentioned (reconciled with the LLM's min_yoe in S3); a bare
+  "United States" location is not treated as remote unless you flip the switch in filters.yaml.
+- `data/manual/*.md` is gitignored (third-party text); only the template is tracked.
+
+## Growing the corpus (S2 follow-up)
+The first real run found only 18 / 0 / 42 main-stratum postings (A / B / C) from 30 curated boards.
+```powershell
+python -m jobskill.cli discover --max-boards 400   # top boards by ACTIVE seed listings (new-grad lists)
+python -m jobskill.cli fetch                        # ~1 req/s per host: 400 boards is roughly 7-10 min
+python -m jobskill.cli process
+```
+- `discover` writes `data/reference/discovered_companies.yaml` (names + tokens only); it never
+  touches `config/companies.yaml`. `report` still counts only the curated list.
+- `fetch` stores a **stub** (no text, no raw JSON) for postings whose title matches no track, so the
+  database stays small while funnel counts stay exact. Use `fetch --full` to keep everything; the
+  full responses are in `data/raw/<date>/` either way.
+- Locations now combine Greenhouse `offices` / Lever `allLocations` with the headline location, so
+  "Hybrid" + an office in New York is classified as NYC.
+- If A/C are still short after this, the spec says report the shortfall, not pad it. Track B depends
+  on `data/manual/` postings.
+
+## S3: extract skills, preliminary gaps
+```powershell
+python tasks.py setup                                  # installs the groq dependency
+python -m jobskill.cli truth-validate --load           # the gap math reads `have` from this table
+python -m jobskill.cli build-dictionary                # validates config/skills.yaml, loads it into DuckDB
+python -m jobskill.cli extract --extractor e0          # keyword baseline: free, instant
+python -m jobskill.cli extract --extractor e2 --dry-run   # estimate tokens/cost/days, sends nothing
+python -m jobskill.cli extract --extractor e2 --limit 5   # smoke test (GROQ_API_KEY in .env)
+python -m jobskill.cli extract --extractor e2          # full main-stratum run; resumable
+python -m jobskill.cli gaps                            # reports/gaps_prelim_{A,B,C}.md|csv + unmatched_surfaces.csv
+```
+**What the LLM does:** reads one cleaned posting and fills a fixed form (title, seniority, years of
+experience, degree, skills). Every skill must carry a **verbatim quote**; code rejects quotes that are not in
+the posting and counts them (the hallucination numerator for S6). Gap math is plain arithmetic; the model
+never sees your truth file.
+
+### How to run it: cost / time options (main stratum, about 550 postings)
+| Option | Time | Cost | Notes |
+|---|---|---|---|
+| **Groq paid tier** (`extract --paid`) | ~15-30 min | **about $0.30** (my estimate; the dry run recomputes it from real tokens) | Cheapest model Groq has for you is already `gpt-oss-20b`. Recommended. |
+| Groq free tier, one model | **~10 days** | $0 | 200K tokens/day per model; resumable, run it once a day. Cached prompt tokens do not count. |
+| **Local `gpt-oss:20b` via Ollama (chosen)** | ~2-4 h on a 16 GB-VRAM GPU; **impractical** on 8 GB VRAM or CPU only | $0 | Same model family as the hosted one. See below. |
+| Local smaller model (`--model qwen3:8b`) | hours on an 8 GB GPU | $0 | Cheaper to run, expect more misses; judge it on the gold set in S6, not here. |
+| Rotating 3 free Groq models | ~3-4 days | $0 | **Not recommended**: three different models in one corpus confound the evaluation. |
+
+### Local run (the chosen path: RTX 4070 Ti Super, 16 GB VRAM)
+```powershell
+# one-time
+# 1. install Ollama for Windows from ollama.com (it starts a background server on port 11434)
+ollama pull gpt-oss:20b                      # ~13 GB download
+ollama run gpt-oss:20b "say hi" --verbose    # look at 'eval rate' (tokens/s); expect roughly 80-140 on this GPU
+ollama ps                                    # PROCESSOR must say 100% GPU. A CPU/GPU split means VRAM spill:
+                                             # close GPU-heavy apps or lower ollama.num_ctx (config/llm.yaml)
+# smoke test (provider is already ollama in config/llm.yaml)
+python -m jobskill.cli extract --extractor e2 --dry-run
+python -m jobskill.cli extract --extractor e2 --limit 5
+# overnight
+powercfg /change standby-timeout-ac 0        # no sleep while plugged in (restore afterwards, e.g. 30)
+python -m jobskill.cli extract --extractor e2 2>&1 | Tee-Object -FilePath reports\extract_e2.log
+```
+- **Read the smoke test before going overnight:** `failed` should be 0-1 of 5, `evidence failures` a minority, and
+  `model time` per posting roughly 10-30 s (then ~550 postings is 2-4 hours).
+- The run is **resumable**: if it stops (reboot, Windows Update, Ctrl+C) run the same command again; finished
+  postings are skipped and failed ones are retried.
+- **gpt-oss + schema-constrained output has a history of problems in Ollama.** If the smoke test shows several
+  failed postings or malformed JSON, try in this order: (1) `ollama.format_mode: json` in `config/llm.yaml`;
+  (2) `format_mode: none` (the schema is already in the prompt; our validator and one repair retry still apply);
+  (3) **Plan B model:** `ollama pull qwen3:14b` (~9 GB, fits 16 GB, structured output is reliable),
+  then set `ollama.model: qwen3:14b` and `ollama.think: false`. Each model has its own results, never mixed.
+- `ollama.think: low` is the reasoning level for gpt-oss (it ignores a plain true/false). If an Ollama error
+  mentions `think`, set it to `null`.
+- Results are stored under `ollama:<model>`, so local and Groq-hosted extractions never overwrite each other.
+
+### Before the overnight run: check the evidence-failure rate
+The first smoke test rejected 35% of quotes (and 15 of 15 on one posting). Find out why before spending 3 hours:
+```powershell
+python -m jobskill.cli recheck-evidence          # re-scores stored mentions with the current guard (no model, instant)
+python -m jobskill.cli audit-evidence --limit 40 # why quotes were rejected, with the closest text in the posting
+python -m jobskill.cli extract --extractor e2 --limit 10   # a representative sample (evenly spaced, not the first 10)
+python -m jobskill.cli audit-evidence
+```
+- `near_miss` (>= 0.90 similar) = formatting only: the guard is too strict or the prompt should say how to quote
+  (e.g. merged bullets). Fixable without re-running the model.
+- `paraphrase` / `fabricated` = the model reworded or invented: that is the real hallucination signal for S6.
+  If these dominate, change `prompts/e2_v2.txt` (or try `think: medium`, or Plan B `qwen3:14b`) BEFORE the full run.
+
+**Token savers already on:** prompt v2 asks for the shortest verbatim quote (output is ~100 tokens per skill, so
+quote length is the biggest cost); soft skills are not extracted (`extract_soft_skills: false`; they are excluded
+from gaps anyway, and this also shrinks the S4 labeling job); Groq's automatic prompt cache covers the fixed system
+prompt. The dry run uses real averages once 3+ postings have been extracted.
+
+### After the run: grow the dictionary, no re-extraction needed
+Skill names are mapped **when `gaps` runs** (surface phrase -> canonical skill with the current dictionary), so
+editing the dictionary never requires re-running the model. "C/C++" and "JavaScript/TypeScript" map to two skills.
+```powershell
+python -m jobskill.cli gaps                      # writes reports/unmatched_surfaces.csv (ranked by postings)
+# open the CSV; in the add_to_dictionary_as column write the skill each row belongs to (an existing name
+# makes the surface an alias; a new name creates the skill with the CSV's category). Leave junk rows blank.
+python -m jobskill.cli apply-aliases --dry-run   # shows what would change; conflicts are listed, nothing written
+python -m jobskill.cli apply-aliases
+python -m jobskill.cli build-dictionary
+python -m jobskill.cli gaps                      # unmatched share drops; repeat until the top rows are junk
+```
+**The truth file limits the gap list.** `have` comes only from `data/reference/truth_file.json`, and a skill missing
+there counts as 0. Umbrella skills (llms, machine learning, ci/cd, rest apis...) that your specific skills clearly
+imply must be listed too, or they show up as false gaps. `truth_additions_DRAFT.json` proposes entries; verify them.
 
 ## Layout
 `config/` yaml settings and the company list (names only) - `src/jobskill/` code -
