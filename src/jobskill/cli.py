@@ -594,16 +594,18 @@ def cmd_gaps(args, settings: Settings) -> int:
         top = [r.skill for r in rows if r.gap_pct > 0][:5]
         print(f"Track {track}: {len(metas)}/{n_selected} postings used; top gaps: {', '.join(top) or 'none'}"
               f" | reports/gaps_prelim_{track}.md")
+    from jobskill.extract.suggest import suggest_canonical
+
     with open(reports / "unmatched_surfaces.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["surface", "postings", "mentions", "llm_canonical_guess", "category", "example_quote",
-                    "add_to_dictionary_as"])
-        w.writerows([[u.surface, len(u.postings), u.mentions, u.guess, u.category, u.example[:120], ""]
-                     for u in unmatched[:400]])
+                    "suggested", "add_to_dictionary_as"])
+        w.writerows([[u.surface, len(u.postings), u.mentions, u.guess, u.category, u.example[:120],
+                      suggest_canonical(u.surface, dictionary), ""] for u in unmatched[:400]])
     total = len(mentions) + sum(u.mentions for u in unmatched)
     print(f"reports/unmatched_surfaces.csv: {len(unmatched)} distinct surfaces unknown to the dictionary "
           f"({sum(u.mentions for u in unmatched)} of {total} mentions). Fill `add_to_dictionary_as`, "
-          f"then run `apply-aliases`.")
+          f"then run `apply-aliases` (or `apply-aliases --accept-suggestions` to take the high-confidence ones).")
     return 0
 
 
@@ -613,7 +615,8 @@ def cmd_apply_aliases(args, settings: Settings) -> int:
 
     path = Path(args.csv) if args.csv else settings.data_dir.parent / "reports" / "unmatched_surfaces.csv"
     try:
-        res = apply_alias_csv(path, settings.config_dir / "skills.yaml", dry_run=args.dry_run)
+        res = apply_alias_csv(path, settings.config_dir / "skills.yaml", dry_run=args.dry_run,
+                              accept_suggestions=args.accept_suggestions)
     except DictionaryError as exc:
         print(exc)
         print("nothing was written")
@@ -621,8 +624,145 @@ def cmd_apply_aliases(args, settings: Settings) -> int:
     print(f"{'(dry run) ' if args.dry_run else ''}{len(res['aliases_added'])} aliases added, "
           f"{len(res['created'])} new skills ({', '.join(res['created'][:12])}{'...' if len(res['created']) > 12 else ''}), "
           f"{res['skipped_blank']} rows left blank; dictionary now {res['total_skills']} skills")
+    if args.dry_run:
+        for surface, target in res["aliases_added"][:40]:
+            print(f"   {surface!r} -> {target}")
+    if res["from_suggestions"]:
+        print(f"{res['from_suggestions']} rows came from the `suggested` column")
     if not args.dry_run:
         print("next: python -m jobskill.cli build-dictionary ; python -m jobskill.cli gaps")
+    return 0
+
+
+def _gold_paths(settings: Settings) -> dict:
+    d = settings.data_dir / "gold"
+    return {"dir": d, "sample": d / "sample.csv", "texts": d / "sample_texts.json", "labels": d / "labels.jsonl"}
+
+
+def cmd_gold_sample(args, settings: Settings) -> int:
+    import json
+    from collections import Counter
+
+    from jobskill.gold.sample import sample_gold, write_sample_csv
+    from jobskill.store import db
+
+    gp = _gold_paths(settings)
+    if gp["labels"].exists() and gp["labels"].stat().st_size:
+        print(f"{gp['labels']} already has labels: the sample is frozen and will NOT be redrawn.")
+        return 1
+    if gp["sample"].exists() and not args.force:
+        print(f"{gp['sample']} already exists. The gold sample is drawn once; use --force only before labeling.")
+        return 1
+    cfg = load_yaml(settings.config_dir / "gold.yaml")
+    cands = db.gold_candidates(db.connect(settings.db_path), settings.snapshot_date)
+    rows, notes = sample_gold(cands, cfg)
+    if not rows:
+        print("no eligible main-stratum postings; run `process` first")
+        return 1
+    write_sample_csv(gp["sample"], rows)
+    text_by_id = {c["posting_id"]: c for c in cands}
+    gp["texts"].write_text(json.dumps({
+        r["posting_id"]: {"title": r["title"], "company_id": r["company_id"], "url": r["url"], "track": r["track"],
+                          "text": text_by_id[r["posting_id"]]["text"]} for r in rows}, ensure_ascii=False),
+        encoding="utf-8")
+    print(f"drew {len(rows)} postings (seed {cfg['seed']}) -> {gp['sample']}")
+    for (track, split), n in sorted(Counter((r["track"], r["split"]) for r in rows).items()):
+        print(f"  Track {track} {split}: {n}")
+    print(f"  re-label set: {sum(r['relabel'] for r in rows)} test postings | companies: "
+          f"{len({r['company_id'] for r in rows})} | employer types: {dict(Counter(r['employer_type'] for r in rows))}")
+    for n in notes:
+        print(f"  NOTE: {n}")
+    print(f"texts for labeling saved to {gp['texts']} (gitignored, third-party text: back it up).")
+    print("next: streamlit run src/jobskill/gold/app.py")
+    return 0
+
+
+def cmd_gold_status(args, settings: Settings) -> int:
+    from datetime import UTC, datetime, timedelta
+
+    from jobskill.gold.labels import LabelStore
+    from jobskill.gold.sample import read_sample_csv
+    from jobskill.gold.status import days_since, progress
+
+    gp = _gold_paths(settings)
+    if not gp["sample"].exists():
+        print("no sample yet: run `gold-sample`")
+        return 1
+    cfg = load_yaml(settings.config_dir / "gold.yaml")
+    sample = read_sample_csv(gp["sample"])
+    store = LabelStore(gp["labels"], cfg["annotator"])
+    labels, done = store.replay()
+    if store.corrupt_lines:
+        print(f"WARNING: {store.corrupt_lines} unreadable line(s) in {gp['labels']} were skipped")
+    for pass_no in (1, 2):
+        pr = progress(sample, done, pass_no)
+        cells = ", ".join(f"{sp} {tr}: {d}/{t}" for (sp, tr), (d, t) in pr["cells"].items())
+        print(f"pass {pass_no}: {pr['overall'][0]}/{pr['overall'][1]} done  ({cells})")
+    empty = [r["posting_id"] for r in sample for p in (1, 2) if (r["posting_id"], p) in done
+             and not labels.get((r["posting_id"], p))]
+    if empty:
+        print(f"note: {len(empty)} postings were marked done with ZERO skills: {empty[:5]}")
+    ready = [(r["posting_id"], done[(r["posting_id"], 1)]) for r in sample if r["relabel"] and (r["posting_id"], 1) in done]
+    if ready:
+        gap = timedelta(days=cfg["min_days_between_passes"])
+        first = min(datetime.fromisoformat(ts) for _, ts in ready) + gap
+        last = max(datetime.fromisoformat(ts) for _, ts in ready) + gap
+        print(f"pass 2 (kappa): {len(ready)}/{sum(r['relabel'] for r in sample)} re-label postings finished pass 1; "
+              f"each is eligible >= {cfg['min_days_between_passes']} days later: "
+              f"{first.astimezone().strftime('%Y-%m-%d %H:%M')} to {last.astimezone().strftime('%Y-%m-%d %H:%M')}")
+        young = [pid for pid, ts in ready if (days_since(ts, datetime.now(UTC)) or 0) < cfg["min_days_between_passes"]]
+        print(f"  still too recent for pass 2: {len(young)}")
+    return 0
+
+
+def cmd_gold_load(args, settings: Settings) -> int:
+    from jobskill.gold.export import gold_rows
+    from jobskill.gold.labels import LabelStore
+    from jobskill.gold.sample import read_sample_csv
+    from jobskill.store import db
+
+    gp = _gold_paths(settings)
+    if not gp["sample"].exists():
+        print("no sample yet: run `gold-sample`")
+        return 1
+    dictionary = _dictionary(settings)
+    conn = db.connect(settings.db_path)
+    ids = db.load_dictionary_tables(conn, dictionary)
+    sample = read_sample_csv(gp["sample"])
+    labels, done = LabelStore(gp["labels"]).replay()
+    rows = gold_rows(labels, done, {r["posting_id"]: r for r in sample}, dictionary, ids)
+    db.load_gold(conn, sample, rows)
+    done_posts = {(r["posting_id"], r["annotator_pass"]) for r in rows}
+    new = [r for r in rows if r["is_new"]]
+    print(f"loaded {len(sample)} sampled postings and {len(rows)} gold labels from {len(done_posts)} completed "
+          f"(posting, pass) pairs; {len(new)} labels are skills the dictionary does not know yet "
+          f"(run `gold-new-skills`).")
+    return 0
+
+
+def cmd_gold_new_skills(args, settings: Settings) -> int:
+    import csv
+
+    from jobskill.gold.export import gold_rows, new_skill_rows
+    from jobskill.gold.labels import LabelStore
+    from jobskill.gold.sample import read_sample_csv
+
+    gp = _gold_paths(settings)
+    dictionary = _dictionary(settings)
+    sample = read_sample_csv(gp["sample"])
+    labels, done = LabelStore(gp["labels"]).replay()
+    rows = new_skill_rows(gold_rows(labels, done, {r["posting_id"]: r for r in sample}, dictionary, {},
+                                    only_done=False), dictionary)
+    out = settings.data_dir.parent / "reports" / "gold_new_skills.csv"
+    out.parent.mkdir(exist_ok=True)
+    cols = ["surface", "postings", "mentions", "llm_canonical_guess", "category", "example_quote", "suggested",
+            "add_to_dictionary_as"]
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{len(rows)} gold skills are not in the dictionary -> {out}\n"
+          f"fill add_to_dictionary_as, then: python -m jobskill.cli apply-aliases --csv {out}")
     return 0
 
 
@@ -716,7 +856,17 @@ def build_parser() -> argparse.ArgumentParser:
     aa = sub.add_parser("apply-aliases", help="apply the reviewed unmatched_surfaces.csv to config/skills.yaml")
     aa.add_argument("--csv", help="default: reports/unmatched_surfaces.csv")
     aa.add_argument("--dry-run", action="store_true")
+    aa.add_argument("--accept-suggestions", action="store_true",
+                    help="where add_to_dictionary_as is blank, use the `suggested` column")
     aa.set_defaults(fn=cmd_apply_aliases)
+    gs = sub.add_parser("gold-sample", help="draw the 60-posting gold sample once (seeded, stratified)")
+    gs.add_argument("--force", action="store_true", help="redraw (only possible before any label exists)")
+    gs.set_defaults(fn=cmd_gold_sample)
+    sub.add_parser("gold-status", help="labeling progress and when the kappa re-label pass opens").set_defaults(
+        fn=cmd_gold_status)
+    sub.add_parser("gold-load", help="load sample + completed labels into DuckDB").set_defaults(fn=cmd_gold_load)
+    sub.add_parser("gold-new-skills", help="gold skills missing from the dictionary, as an apply-aliases CSV").set_defaults(
+        fn=cmd_gold_new_skills)
     sub.add_parser("ingest-manual", help="load data/manual/*.md into the raw store").set_defaults(
         fn=cmd_ingest_manual)
     sub.add_parser("process", help="clean text, strip PII, apply filters 1-7, write funnels").set_defaults(

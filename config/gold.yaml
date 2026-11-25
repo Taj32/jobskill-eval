@@ -1,0 +1,10 @@
+# Gold set (spec s10). The sample is drawn ONCE, seeded, from MAIN-stratum postings, without looking at any
+# extractor output. `gold-sample` refuses to redraw once a sample exists (and never once labels exist).
+seed: 20261124
+per_track: 20
+dev_per_track: {A: 7, B: 7, C: 6}     # dev = 20 total, test = 40 total
+relabel_per_track: 5                  # 15 test postings are labeled twice (kappa)
+max_per_company: 2                    # diversity: no company dominates a track's sample
+min_chars: 800                        # skip stub-length postings that carry almost no skills
+min_days_between_passes: 5            # spec: re-label at least 5 days after pass 1
+annotator: self

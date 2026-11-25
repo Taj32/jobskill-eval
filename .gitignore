@@ -20,3 +20,5 @@ data/reference/truth_file.json
 data/manual/*
 !data/manual/_TEMPLATE.md
 !data/manual/.gitkeep
+# gold labeling texts are third-party posting text: keep local (sample.csv and labels.jsonl ARE tracked)
+data/gold/sample_texts.json

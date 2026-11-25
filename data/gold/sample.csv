@@ -1,0 +1,61 @@
+posting_id,track,split,relabel,employer_type,company_id,title,url,n_chars
+greenhouse:addepar1:8879308002,A,dev,no,other,addepar,Software Engineer - Customer Facing Applied AI ,https://job-boards.greenhouse.io/addepar1/jobs/8879308002,6401
+greenhouse:biohub:7747517,A,dev,no,other,biohub,"Research Engineer, AI",https://job-boards.greenhouse.io/biohub/jobs/7747517,4178
+greenhouse:janestreet:8384490002,A,dev,no,other,jane-street,Machine Learning Researcher,https://www.janestreet.com/join-jane-street/apply/8384490002?gh_jid=8384490002,2878
+greenhouse:pdtpartners:5403145,A,dev,no,other,pdt-partners,Research Engineer,https://job-boards.greenhouse.io/pdtpartners/jobs/5403145,2629
+greenhouse:wonderschool:8036581003,A,dev,no,other,wonderschool,Forward Deployed Engineer – Applied AI,https://job-boards.greenhouse.io/wonderschool/jobs/8036581003,3976
+lever:hive:8977b31f-787d-4b17-ab00-5825764774fe,A,dev,no,other,hive,Machine Learning Engineer,https://jobs.lever.co/hive/8977b31f-787d-4b17-ab00-5825764774fe,5288
+lever:kitware:ec5bd557-3f6a-46f4-9a15-64cd9292959c,A,dev,no,other,kitware,"3D Computer Vision Researcher – Clifton Park, NY",https://jobs.lever.co/kitware/ec5bd557-3f6a-46f4-9a15-64cd9292959c,5180
+greenhouse:datadog:6572669,A,test,no,other,datadog,AI Research Scientist – Datadog AI Research,https://careers.datadoghq.com/detail/6572669/?gh_jid=6572669,6404
+greenhouse:evolver:4402424009,A,test,yes,other,evolver,Research Scientist - Information Theory and Statistical Inference,https://job-boards.greenhouse.io/evolver/jobs/4402424009,4602
+greenhouse:innodatainc:4266798009,A,test,no,other,innodata,Applied AI Analyst -  Flexible Hours,https://job-boards.greenhouse.io/innodatainc/jobs/4266798009,4540
+greenhouse:networkbio:5445891008,A,test,no,other,network-bio,AI Scientist,https://job-boards.greenhouse.io/networkbio/jobs/5445891008,4502
+greenhouse:scaleai:4631848005,A,test,no,ai_startup,scale-ai,"Machine Learning Engineer, Public Sector",https://job-boards.greenhouse.io/scaleai/jobs/4631848005,7246
+greenhouse:sharkninjaoperatingllc:4728338006,A,test,no,other,sharkninja,Mid-Level Forward Deployed Engineer,https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4728338006,9029
+greenhouse:striveworks:8002515003,A,test,no,other,striveworks,Junior Machine Learning Engineer,https://job-boards.greenhouse.io/striveworks/jobs/8002515003,5127
+greenhouse:textnowinc:4421318009,A,test,yes,other,textnow,Data Scientist,https://job-boards.greenhouse.io/textnowinc/jobs/4421318009,7658
+greenhouse:vestwell:8108241003,A,test,yes,other,vestwell,Data Scientist,https://job-boards.greenhouse.io/vestwell/jobs/8108241003,5891
+greenhouse:voyagertechnologiesinc:4506412009,A,test,yes,other,voyager-technologies,Machine Learning Engineer,https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4506412009,10807
+lever:brillio-2:d7d9bed8-4770-439a-b6ae-e5fb0c815c04,A,test,no,other,brillio,Forward Deployed Engineer - R01572128,https://jobs.lever.co/brillio-2/d7d9bed8-4770-439a-b6ae-e5fb0c815c04,4113
+lever:datalabusa:4bc04d86-bef3-40c8-a410-b0d0c41a683d,A,test,yes,other,datalab-usa,Programmer Analyst - (entry-level data analyst/data scientist) Marketing Analytics,https://jobs.lever.co/datalabusa/4bc04d86-bef3-40c8-a410-b0d0c41a683d,3184
+lever:economicmodeling:ac72eba1-48f4-46e5-b0c6-93b6780b2618,A,test,no,other,lightcast,Associate Applied ML Scientist - 1087,https://jobs.lever.co/economicmodeling/ac72eba1-48f4-46e5-b0c6-93b6780b2618,3800
+greenhouse:charterup:5466377008,B,dev,no,other,charterup,Data Analyst,https://job-boards.greenhouse.io/charterup/jobs/5466377008,6483
+greenhouse:figureai:4590702006,B,dev,no,other,figure,Data Quality Analyst,https://job-boards.greenhouse.io/figureai/jobs/4590702006,2065
+greenhouse:innodatainc:4266629009,B,dev,no,other,innodata,AI Quality Analyst -  Flexible Hours,https://job-boards.greenhouse.io/innodatainc/jobs/4266629009,4540
+greenhouse:sitimecorporation:4511829009,B,dev,no,other,sitime,Data Analyst,https://job-boards.greenhouse.io/sitimecorporation/jobs/4511829009,5901
+greenhouse:vestwell:8108684003,B,dev,no,other,vestwell,Data Analyst,https://job-boards.greenhouse.io/vestwell/jobs/8108684003,6093
+lever:planettechnologies:38ff5246-4074-4e57-ae32-07b8d7802fe5,B,dev,no,other,planet-technologies,Data Analyst,https://jobs.lever.co/planettechnologies/38ff5246-4074-4e57-ae32-07b8d7802fe5,3569
+lever:verisinsights:c6f7e462-a24e-408f-a143-8768c7e3a748,B,dev,no,other,veris-insights,Research Analyst (Product Launchpad Program - June 2027),https://jobs.lever.co/verisinsights/c6f7e462-a24e-408f-a143-8768c7e3a748,11320
+greenhouse:drweng:8189760,B,test,no,other,drw,"Data Analyst, Exploration",https://job-boards.greenhouse.io/drweng/jobs/8189760,4207
+greenhouse:grahamcapitalmanagement:4058503005,B,test,no,other,graham-capital-management,Quantitative Research Analyst,https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4058503005?gh_jid=4058503005,6170
+greenhouse:intersystems:7804516003,B,test,no,other,intersystems,Application Analyst,https://job-boards.greenhouse.io/intersystems/jobs/7804516003,7029
+greenhouse:janestreet:8347286002,B,test,yes,other,jane-street,Fundamental Research Analyst,https://www.janestreet.com/join-jane-street/apply/8347286002?gh_jid=8347286002,2115
+greenhouse:lgelectronics:5412208008,B,test,yes,other,lg-electronics,Business Data Analyst,https://job-boards.greenhouse.io/lgelectronics/jobs/5412208008,8406
+greenhouse:mediaalpha:8653984002,B,test,no,other,mediaalpha,Data Analyst II,https://job-boards.greenhouse.io/mediaalpha/jobs/8653984002,5059
+greenhouse:recidiviz:4657637006,B,test,yes,other,recidiviz,Data Analyst,https://job-boards.greenhouse.io/recidiviz/jobs/4657637006,8916
+greenhouse:stripe:8189909,B,test,no,other,stripe,"Data Analyst, SF",https://stripe.com/jobs/search?gh_jid=8189909,2971
+greenhouse:wilsonelser:5406594008,B,test,yes,other,wilson-elser,Data Analyst,https://job-boards.greenhouse.io/wilsonelser/jobs/5406594008,5706
+lever:bis:ce37713b-9922-4a73-999a-f0b8e544540b,B,test,no,other,bis-safety-software,Junior Data Analyst,https://jobs.lever.co/bis/ce37713b-9922-4a73-999a-f0b8e544540b,4135
+lever:economicmodeling:33baa88b-3388-4402-9a5c-b00914351277,B,test,no,other,lightcast,Economic Research Analyst / Junior Data Scientist - 1089,https://jobs.lever.co/economicmodeling/33baa88b-3388-4402-9a5c-b00914351277,3276
+lever:erg:26fdd838-c4ba-4538-825c-c16b36d18fe1,B,test,no,other,erg,Entry-Level Occupational Safety and Health Data Analyst,https://jobs.lever.co/erg/26fdd838-c4ba-4538-825c-c16b36d18fe1,5712
+lever:redhorsecorp:e73268a2-c4d6-4d3c-b6b3-5be7fa7ef4cc,B,test,yes,other,redhorse-corporation,Mid Level Data Analyst,https://jobs.lever.co/redhorsecorp/e73268a2-c4d6-4d3c-b6b3-5be7fa7ef4cc,6355
+greenhouse:authenticinsurance:4114318009,C,dev,no,other,authentic,New Grad Software Engineer,https://job-boards.greenhouse.io/authenticinsurance/jobs/4114318009,3158
+greenhouse:castelioncorporation:4386832009,C,dev,no,other,castelion,Flight Software Engineer (All Levels),https://job-boards.greenhouse.io/castelioncorporation/jobs/4386832009,5750
+greenhouse:constantcontact:8212432,C,dev,no,other,constant-contact,"Software Engineering Development Program - Hybrid from Waltham, MA",https://job-boards.greenhouse.io/constantcontact/jobs/8212432,6868
+greenhouse:figma:5691911004,C,dev,no,other,figma,Software Engineer - Full Stack,https://boards.greenhouse.io/figma/jobs/5691911004?gh_jid=5691911004,8231
+greenhouse:lovelytics:4248583009,C,dev,no,other,lovelytics,Data Engineers (All levels) - Future Prospect,https://job-boards.greenhouse.io/lovelytics/jobs/4248583009,1758
+greenhouse:rvohealth:4753567005,C,dev,no,other,rvo-health,"Software Engineer, Red Platform",https://job-boards.greenhouse.io/rvohealth/jobs/4753567005,5978
+greenhouse:alarmcom:8900284002,C,test,yes,other,alarm-com,Software Engineer,https://job-boards.greenhouse.io/alarmcom/jobs/8900284002,7746
+greenhouse:brex:8864170002,C,test,no,other,brex,Brex Rotational Program,https://www.brex.com/careers/8864170002?gh_jid=8864170002,5263
+greenhouse:dvtrading:4744268005,C,test,no,other,dv-trading,Quantitative Software Engineer (DV Commodities),https://job-boards.greenhouse.io/dvtrading/jobs/4744268005,4097
+greenhouse:fiveringsllc:5349839008,C,test,yes,other,five-rings-capital,Campus Full Time 2027 - Software Developer,https://job-boards.greenhouse.io/fiveringsllc/jobs/5349839008,1434
+greenhouse:freeformfuturecorp:7770777003,C,test,no,other,freeform,Software Engineer (Embedded),https://job-boards.greenhouse.io/freeformfuturecorp/jobs/7770777003,5272
+greenhouse:nimblerobotics:4136334009,C,test,no,other,nimble-robotics,"Software Engineer, Robotics Fleet Optimization ",https://job-boards.greenhouse.io/nimblerobotics/jobs/4136334009,7397
+greenhouse:planetscale:4389100009,C,test,yes,other,planetscale,Software Engineer - Internal Tools,https://job-boards.greenhouse.io/planetscale/jobs/4389100009,4800
+greenhouse:relativity:8892460002,C,test,no,other,relativity-space,Software Development Engineer in Test I,https://boards.greenhouse.io/relativity/jobs/8892460002?gh_jid=8892460002,6639
+greenhouse:robinhood:5616144,C,test,no,other,robinhood,"Software Developer, Data Engineering",https://boards.greenhouse.io/robinhood/jobs/5616144?t=gh_src=&gh_jid=5616144,5710
+greenhouse:sirenopt:4452002009,C,test,no,other,sirenopt,Software Engineer (Early Career) – C++ & Systems,https://job-boards.greenhouse.io/sirenopt/jobs/4452002009,6819
+greenhouse:star-catcher:4438607009,C,test,no,other,star-catcher,Software Engineer,https://job-boards.greenhouse.io/star-catcher/jobs/4438607009,4096
+lever:matchgroup:32b18f00-af1a-4067-ad7d-9cba43711d2e,C,test,yes,other,match-group,"Software Engineer, Android",https://jobs.lever.co/matchgroup/32b18f00-af1a-4067-ad7d-9cba43711d2e,5620
+lever:redhorsecorp:011a33b4-6c60-4b2c-bd2d-0417b8520b83,C,test,no,other,redhorse-corporation,Mid Level Cloud Software Engineer,https://jobs.lever.co/redhorsecorp/011a33b4-6c60-4b2c-bd2d-0417b8520b83,6031
+lever:shyftlabs:54431330-e0f8-4993-9cb6-97e219e1120b,C,test,yes,other,shyftlabs,Technical Data Engineer -Databricks,https://jobs.lever.co/shyftlabs/54431330-e0f8-4993-9cb6-97e219e1120b,2822

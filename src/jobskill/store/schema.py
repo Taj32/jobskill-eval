@@ -46,6 +46,9 @@ SCHEMA_STATEMENTS = [
     """CREATE TABLE IF NOT EXISTS gold_labels (
         posting_id VARCHAR, skill_id INTEGER, requirement VARCHAR, annotator_pass INTEGER,
         labeled_at TIMESTAMP)""",
+    """CREATE TABLE IF NOT EXISTS gold_sample (
+        posting_id VARCHAR PRIMARY KEY, track VARCHAR, split VARCHAR, relabel BOOLEAN,
+        employer_type VARCHAR, company_id VARCHAR, title VARCHAR, url VARCHAR, n_chars INTEGER)""",
     """CREATE TABLE IF NOT EXISTS eval_runs (
         run_id VARCHAR PRIMARY KEY, extractor VARCHAR, model VARCHAR, prompt_version VARCHAR,
         split VARCHAR, config_json VARCHAR, metrics_json VARCHAR, cost_usd DOUBLE,
@@ -56,6 +59,7 @@ SCHEMA_STATEMENTS = [
 
 # Columns added to tables that S1 already created (applied only if missing; see db._add_missing_columns)
 ADDED_COLUMNS = {
+    "gold_labels": {"canonical": "VARCHAR", "surface": "VARCHAR", "split": "VARCHAR", "is_new": "BOOLEAN"},
     "skill_mentions": {"canonical": "VARCHAR", "category": "VARCHAR", "canonical_guess": "VARCHAR",
                        "reject_reason": "VARCHAR"},
 }

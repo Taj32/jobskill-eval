@@ -35,6 +35,12 @@ Kept for the README / data statement. Each line: what changed, why, how to rever
 | 2026-11-24 | S3: in-word hyphens count as spaces in dictionary keys ("event-driven" == "event driven") | same rule as the evidence guard | `norm_key` |
 | 2026-11-24 | S3: `apply-aliases` applies a reviewed CSV to `config/skills.yaml` (validated before writing) | review in a spreadsheet instead of editing YAML | edit the YAML by hand |
 | 2026-11-24 | S3: truth-file additions for umbrella skills are proposed, not assumed | an unlisted skill counts as 0 (spec), which made `llms` Track A's top "gap" despite RAG/LLM-evaluation experience | `truth_additions_DRAFT.json` |
+| 2026-11-24 | S4: soft skills are not labeled in the gold set (spec: labeled, scored separately) | not extracted either (S3 decision); saves labeling time | add them to the guidelines and `extract_soft_skills: true` |
+| 2026-11-24 | S4: the gold sample is drawn once from MAIN-stratum postings, seeded, stratified by employer type, max 2 per company per track, stubs (<800 chars) excluded; frozen once labeling starts | no extractor output is used to choose postings; company cap stops one employer dominating | `config/gold.yaml` (before labeling only) |
+| 2026-11-24 | S4: Track B's gold postings come from the 35 main postings (no manual postings) | no time for manual ingest; B gold is therefore most of B's corpus | add manual postings, redraw before labeling |
+| 2026-11-24 | S4: labels live in an append-only JSONL log, loaded into DuckDB by `gold-load` | the labeler must work while extraction holds the database; log is auditable | n/a |
+| 2026-11-24 | S4: `sample.csv` and `labels.jsonl` are committed; `sample_texts.json` (third-party text) is not | provenance via IDs + URLs without redistributing posting text | `.gitignore` |
+| 2026-11-24 | S4: the labeler queues the re-label set first, then dev, then other test | starts the 5-day agreement clock as early as possible | n/a |
 
 ## Known limitations of the US-wide geography rule
 - A bare city that exists in both countries can be misread: "Dublin, CA/OH" and "Vancouver, WA" are

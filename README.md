@@ -4,7 +4,7 @@ Evaluated LLM skill-extraction pipeline over public ATS job postings: finds the 
 between three resumes (A: MLE/DS/AI, B: Health Data Analyst, C: SWE/DE) and current entry-level
 postings, and measures how trustworthy the extraction is. Spec: `docs/SPEC.md`.
 
-**Status: Session 3 of 8 (skill extraction + preliminary gaps).**
+**Status: Session 4 of 8 (gold set: sampler, guidelines, labeler).**
 
 ## Hard rules
 No LinkedIn / Indeed / Glassdoor. Public ATS APIs (Greenhouse, Lever, Ashby), seed lists for
@@ -186,6 +186,29 @@ python -m jobskill.cli gaps                      # unmatched share drops; repeat
 **The truth file limits the gap list.** `have` comes only from `data/reference/truth_file.json`, and a skill missing
 there counts as 0. Umbrella skills (llms, machine learning, ci/cd, rest apis...) that your specific skills clearly
 imply must be listed too, or they show up as false gaps. `truth_additions_DRAFT.json` proposes entries; verify them.
+
+## S4: gold set (you label; about 4-5 minutes per posting)
+```powershell
+python -m pip install -e ".[ui]"                 # adds streamlit (the labeler only; CI does not need it)
+python -m jobskill.cli gold-sample                # draws the 60 postings ONCE (seeded); frozen after the first label
+streamlit run src/jobskill/gold/app.py            # the labeler (reads local files only, never the database)
+python -m jobskill.cli gold-status                # progress + when pass 2 (kappa) opens
+python -m jobskill.cli gold-load                  # completed labels -> DuckDB (sample + gold_labels)
+python -m jobskill.cli gold-new-skills            # gold skills the dictionary lacks -> reports/gold_new_skills.csv
+```
+- **Read `data/gold/GUIDELINES.md` first** (5 minutes). Soft skills are not labeled; implied skills are not labeled.
+- **Order is built into the labeler:** pass 1 shows the 15 re-label postings first (so the 5-day agreement clock starts
+  now), then the 20 dev postings, then the rest of test. S4 is done when those 35 are labeled.
+- **Test postings are labeled from blank.** Dev postings have a "Prefill from E0" button (never LLM output).
+- **Pass 2** (S5) shows only the 15 re-label postings, hides your pass-1 labels, and warns if less than 5 days passed.
+- Labels are an append-only log (`data/gold/labels.jsonl`): safe if the app or PC dies mid-session; commit it.
+  `data/gold/sample_texts.json` is the third-party text you label from (gitignored): back it up, since your gold
+  labels only make sense against exactly those texts.
+- Unknown skills you type are saved as new skills (🆕). `gold-new-skills` lists them in the same format as
+  `apply-aliases` takes, so the dictionary learns them.
+- **Dictionary catch-up (optional, in parallel):** `gaps` now fills a `suggested` column in
+  `reports/unmatched_surfaces.csv` (high-confidence only: a known skill plus filler words, or a near-typo).
+  `python -m jobskill.cli apply-aliases --accept-suggestions --dry-run` shows what it would add; drop `--dry-run` to apply.
 
 ## Layout
 `config/` yaml settings and the company list (names only) - `src/jobskill/` code -

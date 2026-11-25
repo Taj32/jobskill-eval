@@ -344,3 +344,31 @@ def update_evidence(conn: duckdb.DuckDBPyConnection, changes: list[tuple[bool, s
     if changes:
         conn.executemany("UPDATE skill_mentions SET evidence_ok = ?, reject_reason = ? WHERE rowid = ?",
                          [[ok, reason, rid] for ok, reason, rid in changes])
+
+
+# ---------------- S4: gold set ----------------
+def gold_candidates(conn: duckdb.DuckDBPyConnection, snapshot_date: str) -> list[dict]:
+    """One row per (posting, track) of MAIN-stratum kept postings, with text. No extractor output involved."""
+    rows = conn.execute(
+        """SELECT p.posting_id, p.track, p.company_id, c.employer_type, p.title, p.url, p.text_clean
+           FROM postings_kept p JOIN companies c ON c.company_id = p.company_id
+           WHERE p.snapshot_date = ? AND p.stratum = 'main' AND p.text_clean IS NOT NULL
+           ORDER BY p.posting_id, p.track""", [snapshot_date]).fetchall()
+    keys = ("posting_id", "track", "company_id", "employer_type", "title", "url", "text")
+    return [dict(zip(keys, r, strict=True)) for r in rows]
+
+
+def load_gold(conn: duckdb.DuckDBPyConnection, sample: list[dict], labels: list[dict]) -> None:
+    """Full reload of gold_sample and gold_labels (the JSONL log is the source of truth)."""
+    conn.execute("DELETE FROM gold_sample")
+    conn.executemany(
+        "INSERT INTO gold_sample VALUES (?,?,?,?,?,?,?,?,?)",
+        [[r["posting_id"], r["track"], r["split"], r["relabel"], r["employer_type"], r["company_id"], r["title"],
+          r["url"], r["n_chars"]] for r in sample])
+    conn.execute("DELETE FROM gold_labels")
+    conn.executemany(
+        """INSERT INTO gold_labels (posting_id, skill_id, requirement, annotator_pass, labeled_at, canonical,
+           surface, split, is_new) VALUES (?,?,?,?,?,?,?,?,?)""",
+        [[r["posting_id"], r["skill_id"], r["requirement"], r["annotator_pass"],
+          datetime.fromisoformat(r["labeled_at"]).replace(tzinfo=None), r["canonical"], r["surface"], r["split"],
+          r["is_new"]] for r in labels])
