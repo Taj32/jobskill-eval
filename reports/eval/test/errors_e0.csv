@@ -1,0 +1,41 @@
+kind,skill,postings
+missed,new:data analysis,12
+missed,c,5
+missed,new:automation,4
+missed,new:report,4
+missed,new:word,4
+missed,new:bachelor s degree in computer science,3
+missed,r,3
+missed,new:data product,3
+missed,new:full stack development,2
+missed,new:process improvement,2
+missed,new:risk management,2
+missed,new:exploratory data analysis,2
+missed,new:data management,2
+missed,new:future,2
+missed,unit testing,2
+missed,new:deployment,2
+missed,new:quantitative analysis,2
+missed,new:accounting,2
+missed,new:strategic planning,2
+missed,data quality,2
+over_extracted,machine learning,11
+over_extracted,databases,9
+over_extracted,system design,9
+over_extracted,data science,9
+over_extracted,optimization,9
+over_extracted,clarity,6
+over_extracted,data engineering,6
+over_extracted,unit testing,6
+over_extracted,statistics,5
+over_extracted,data structures and algorithms,5
+over_extracted,llms,5
+over_extracted,data visualization,4
+over_extracted,data pipelines,3
+over_extracted,cloud computing,3
+over_extracted,business intelligence,3
+over_extracted,rest apis,3
+over_extracted,fairness / bias evaluation,3
+over_extracted,sql,2
+over_extracted,looker,2
+over_extracted,time series,2

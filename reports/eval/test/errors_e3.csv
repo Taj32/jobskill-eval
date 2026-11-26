@@ -1,0 +1,41 @@
+kind,skill,postings
+missed,new:data analysis,11
+missed,unit testing,7
+missed,statistics,7
+missed,machine learning,6
+missed,data visualization,6
+missed,data pipelines,5
+missed,data structures and algorithms,5
+missed,data quality,5
+missed,data warehousing,5
+missed,deep learning,4
+missed,object-oriented programming,4
+missed,sql,4
+missed,new:report,4
+missed,llms,4
+missed,ai agents,3
+missed,time series,3
+missed,data modeling,3
+missed,design patterns,3
+missed,new:bachelor s degree in computer science,3
+missed,new:automation,3
+over_extracted,looker,2
+over_extracted,llms,2
+over_extracted,.net,1
+over_extracted,new:web and mobile application development,1
+over_extracted,new:prompting skill,1
+over_extracted,python,1
+over_extracted,javascript,1
+over_extracted,sql,1
+over_extracted,new:retool,1
+over_extracted,salesforce,1
+over_extracted,new:hex,1
+over_extracted,new:plotly/dash,1
+over_extracted,new:modern machine learning,1
+over_extracted,ai agents,1
+over_extracted,new:trading software,1
+over_extracted,new:distributed system,1
+over_extracted,new:industrial automation system,1
+over_extracted,new:summarization,1
+over_extracted,new:pitch shifting,1
+over_extracted,new:speed modification,1

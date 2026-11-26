@@ -1,0 +1,1372 @@
+{
+ "results": {
+  "e0": {
+   "extractor": "e0",
+   "version": "keyword/e0_8edc13d6",
+   "metrics": {
+    "tp": 362,
+    "fp": 147,
+    "fn": 673,
+    "n_gold": 1035,
+    "n_pred": 509,
+    "micro_precision": 0.7111984282907662,
+    "micro_recall": 0.3497584541062802,
+    "micro_f1": 0.4689119170984456,
+    "macro_f1": 0.7995440580201537,
+    "requirement_accuracy": 0.6215469613259669,
+    "unsupported_rate": 0.2888015717092338,
+    "by_category": {
+     "cloud": {
+      "tp": 15,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571
+     },
+     "data_infra": {
+      "tp": 58,
+      "fp": 29,
+      "fn": 3,
+      "precision": 0.6666666666666666,
+      "recall": 0.9508196721311475,
+      "f1": 0.7837837837837838
+     },
+     "domain_standard": {
+      "tp": 3,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.23076923076923078,
+      "recall": 1.0,
+      "f1": 0.375
+     },
+     "framework": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9166666666666666,
+      "recall": 1.0,
+      "f1": 0.9565217391304348
+     },
+     "language": {
+      "tp": 62,
+      "fp": 6,
+      "fn": 12,
+      "precision": 0.9117647058823529,
+      "recall": 0.8378378378378378,
+      "f1": 0.8732394366197183
+     },
+     "library": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 76,
+      "fp": 53,
+      "fn": 5,
+      "precision": 0.5891472868217055,
+      "recall": 0.9382716049382716,
+      "f1": 0.7238095238095238
+     },
+     "tool": {
+      "tp": 117,
+      "fp": 43,
+      "fn": 6,
+      "precision": 0.73125,
+      "recall": 0.9512195121951219,
+      "f1": 0.8268551236749117
+     },
+     "unmapped": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 647,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.6422594142259415,
+      0.768370607028754
+     ],
+     "micro_recall": [
+      0.2947019867549669,
+      0.4052547770700637
+     ],
+     "micro_f1": [
+      0.4069591527987897,
+      0.5284552845528455
+     ],
+     "macro_f1": [
+      0.7429471925589938,
+      0.860654879294801
+     ],
+     "requirement_accuracy": [
+      0.5342019543973942,
+      0.6961538461538461
+     ],
+     "unsupported_rate": [
+      0.23181049069373938,
+      0.3580246913580247
+     ]
+    },
+    "n_postings": 40
+   },
+   "errors": {
+    "most_missed": [
+     [
+      "new:data analysis",
+      12
+     ],
+     [
+      "c",
+      5
+     ],
+     [
+      "new:automation",
+      4
+     ],
+     [
+      "new:report",
+      4
+     ],
+     [
+      "new:word",
+      4
+     ],
+     [
+      "new:bachelor s degree in computer science",
+      3
+     ],
+     [
+      "r",
+      3
+     ],
+     [
+      "new:data product",
+      3
+     ],
+     [
+      "new:full stack development",
+      2
+     ],
+     [
+      "new:process improvement",
+      2
+     ],
+     [
+      "new:risk management",
+      2
+     ],
+     [
+      "new:exploratory data analysis",
+      2
+     ],
+     [
+      "new:data management",
+      2
+     ],
+     [
+      "new:future",
+      2
+     ],
+     [
+      "unit testing",
+      2
+     ],
+     [
+      "new:deployment",
+      2
+     ],
+     [
+      "new:quantitative analysis",
+      2
+     ],
+     [
+      "new:accounting",
+      2
+     ],
+     [
+      "new:strategic planning",
+      2
+     ],
+     [
+      "data quality",
+      2
+     ]
+    ],
+    "most_over_extracted": [
+     [
+      "machine learning",
+      11
+     ],
+     [
+      "databases",
+      9
+     ],
+     [
+      "system design",
+      9
+     ],
+     [
+      "data science",
+      9
+     ],
+     [
+      "optimization",
+      9
+     ],
+     [
+      "clarity",
+      6
+     ],
+     [
+      "data engineering",
+      6
+     ],
+     [
+      "unit testing",
+      6
+     ],
+     [
+      "statistics",
+      5
+     ],
+     [
+      "data structures and algorithms",
+      5
+     ],
+     [
+      "llms",
+      5
+     ],
+     [
+      "data visualization",
+      4
+     ],
+     [
+      "data pipelines",
+      3
+     ],
+     [
+      "cloud computing",
+      3
+     ],
+     [
+      "business intelligence",
+      3
+     ],
+     [
+      "rest apis",
+      3
+     ],
+     [
+      "fairness / bias evaluation",
+      3
+     ],
+     [
+      "sql",
+      2
+     ],
+     [
+      "looker",
+      2
+     ],
+     [
+      "time series",
+      2
+     ]
+    ]
+   },
+   "evidence": null,
+   "cost_latency": {
+    "n": 40,
+    "latency_s_per_1000": 66.90975999999864,
+    "hosted_equivalent_usd_per_1000": 0.0,
+    "tokens_in_per_posting": 0.0,
+    "tokens_out_per_posting": 0.0
+   },
+   "closed": {
+    "tp": 362,
+    "fp": 147,
+    "fn": 26,
+    "n_gold": 388,
+    "n_pred": 509,
+    "micro_precision": 0.7111984282907662,
+    "micro_recall": 0.9329896907216495,
+    "micro_f1": 0.8071348940914158,
+    "macro_f1": 0.7995440580201537,
+    "requirement_accuracy": 0.6215469613259669,
+    "unsupported_rate": 0.2888015717092338,
+    "by_category": {
+     "cloud": {
+      "tp": 15,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571
+     },
+     "data_infra": {
+      "tp": 58,
+      "fp": 29,
+      "fn": 3,
+      "precision": 0.6666666666666666,
+      "recall": 0.9508196721311475,
+      "f1": 0.7837837837837838
+     },
+     "domain_standard": {
+      "tp": 3,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.23076923076923078,
+      "recall": 1.0,
+      "f1": 0.375
+     },
+     "framework": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9166666666666666,
+      "recall": 1.0,
+      "f1": 0.9565217391304348
+     },
+     "language": {
+      "tp": 62,
+      "fp": 6,
+      "fn": 12,
+      "precision": 0.9117647058823529,
+      "recall": 0.8378378378378378,
+      "f1": 0.8732394366197183
+     },
+     "library": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 76,
+      "fp": 53,
+      "fn": 5,
+      "precision": 0.5891472868217055,
+      "recall": 0.9382716049382716,
+      "f1": 0.7238095238095238
+     },
+     "tool": {
+      "tp": 117,
+      "fp": 43,
+      "fn": 6,
+      "precision": 0.73125,
+      "recall": 0.9512195121951219,
+      "f1": 0.8268551236749117
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.6422594142259415,
+      0.768370607028754
+     ],
+     "micro_recall": [
+      0.8973684210526316,
+      0.9576271186440678
+     ],
+     "micro_f1": [
+      0.7515923566878981,
+      0.8483245149911817
+     ],
+     "macro_f1": [
+      0.7429471925589938,
+      0.860654879294801
+     ],
+     "requirement_accuracy": [
+      0.5342019543973942,
+      0.6961538461538461
+     ],
+     "unsupported_rate": [
+      0.23181049069373938,
+      0.3580246913580247
+     ]
+    },
+    "n_postings": 40
+   },
+   "empty_postings": [],
+   "req_confusion": {
+    "required": {
+     "preferred": 25,
+     "unspecified": 27,
+     "required": 106
+    },
+    "preferred": {
+     "required": 38,
+     "preferred": 88,
+     "unspecified": 12
+    },
+    "unspecified": {
+     "required": 26,
+     "preferred": 9,
+     "unspecified": 31
+    }
+   }
+  },
+  "e2": {
+   "extractor": "e2",
+   "version": "ollama:gpt-oss:20b / e2_v2",
+   "metrics": {
+    "tp": 367,
+    "fp": 59,
+    "fn": 668,
+    "n_gold": 1035,
+    "n_pred": 426,
+    "micro_precision": 0.8615023474178404,
+    "micro_recall": 0.3545893719806763,
+    "micro_f1": 0.5023956194387406,
+    "macro_f1": 0.8486864161891132,
+    "requirement_accuracy": 0.7329700272479565,
+    "unsupported_rate": 0.13849765258215962,
+    "by_category": {
+     "cloud": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8666666666666667,
+      "f1": 0.9285714285714286
+     },
+     "data_infra": {
+      "tp": 33,
+      "fp": 3,
+      "fn": 28,
+      "precision": 0.9166666666666666,
+      "recall": 0.5409836065573771,
+      "f1": 0.6804123711340206
+     },
+     "domain_standard": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "framework": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9166666666666666,
+      "recall": 1.0,
+      "f1": 0.9565217391304348
+     },
+     "language": {
+      "tp": 66,
+      "fp": 3,
+      "fn": 8,
+      "precision": 0.9565217391304348,
+      "recall": 0.8918918918918919,
+      "f1": 0.9230769230769231
+     },
+     "library": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 34,
+      "fp": 3,
+      "fn": 47,
+      "precision": 0.918918918918919,
+      "recall": 0.41975308641975306,
+      "f1": 0.576271186440678
+     },
+     "tool": {
+      "tp": 75,
+      "fp": 9,
+      "fn": 48,
+      "precision": 0.8928571428571429,
+      "recall": 0.6097560975609756,
+      "f1": 0.7246376811594203
+     },
+     "unmapped": {
+      "tp": 112,
+      "fp": 40,
+      "fn": 535,
+      "precision": 0.7368421052631579,
+      "recall": 0.1731066460587326,
+      "f1": 0.28035043804755944
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.7975903614457831,
+      0.9142156862745098
+     ],
+     "micro_recall": [
+      0.29933269780743565,
+      0.4075091575091575
+     ],
+     "micro_f1": [
+      0.44144144144144143,
+      0.5573272589217919
+     ],
+     "macro_f1": [
+      0.7942004338043314,
+      0.8766442020021189
+     ],
+     "requirement_accuracy": [
+      0.631578947368421,
+      0.8213058419243986
+     ],
+     "unsupported_rate": [
+      0.08760683760683763,
+      0.2036199095022625
+     ]
+    },
+    "n_postings": 40
+   },
+   "errors": {
+    "most_missed": [
+     [
+      "new:data analysis",
+      11
+     ],
+     [
+      "unit testing",
+      8
+     ],
+     [
+      "data pipelines",
+      8
+     ],
+     [
+      "data visualization",
+      7
+     ],
+     [
+      "llms",
+      6
+     ],
+     [
+      "machine learning",
+      6
+     ],
+     [
+      "data quality",
+      6
+     ],
+     [
+      "statistics",
+      6
+     ],
+     [
+      "data structures and algorithms",
+      5
+     ],
+     [
+      "data warehousing",
+      5
+     ],
+     [
+      "new:automation",
+      4
+     ],
+     [
+      "object-oriented programming",
+      4
+     ],
+     [
+      "new:report",
+      4
+     ],
+     [
+      "ai agents",
+      3
+     ],
+     [
+      "deep learning",
+      3
+     ],
+     [
+      "design patterns",
+      3
+     ],
+     [
+      "new:bachelor s degree in computer science",
+      3
+     ],
+     [
+      "sql",
+      3
+     ],
+     [
+      "ci/cd",
+      3
+     ],
+     [
+      "new:data product",
+      3
+     ]
+    ],
+    "most_over_extracted": [
+     [
+      "looker",
+      2
+     ],
+     [
+      "llms",
+      2
+     ],
+     [
+      ".net",
+      1
+     ],
+     [
+      "new:web and mobile application development",
+      1
+     ],
+     [
+      "new:prompting skill",
+      1
+     ],
+     [
+      "python",
+      1
+     ],
+     [
+      "javascript",
+      1
+     ],
+     [
+      "sql",
+      1
+     ],
+     [
+      "new:retool",
+      1
+     ],
+     [
+      "salesforce",
+      1
+     ],
+     [
+      "new:hex",
+      1
+     ],
+     [
+      "new:entropy and mutual information",
+      1
+     ],
+     [
+      "new:large scale noisy heterogeneous or partially observed data",
+      1
+     ],
+     [
+      "new:modern machine learning",
+      1
+     ],
+     [
+      "ai agents",
+      1
+     ],
+     [
+      "new:high speed data acquisition software",
+      1
+     ],
+     [
+      "new:high speed data acquisition and real time closed loop control system",
+      1
+     ],
+     [
+      "new:industrial automation system",
+      1
+     ],
+     [
+      "new:ai models or algorithm",
+      1
+     ],
+     [
+      "new:machine learning model",
+      1
+     ]
+    ]
+   },
+   "evidence": {
+    "failed": 25,
+    "total": 457,
+    "rate": 0.05470459518599562
+   },
+   "cost_latency": {
+    "n": 40,
+    "latency_s_per_1000": 8434.819792500275,
+    "hosted_equivalent_usd_per_1000": 0.376655625,
+    "tokens_in_per_posting": 1873.475,
+    "tokens_out_per_posting": 787.15
+   },
+   "closed": {
+    "tp": 255,
+    "fp": 19,
+    "fn": 133,
+    "n_gold": 388,
+    "n_pred": 274,
+    "micro_precision": 0.9306569343065694,
+    "micro_recall": 0.6572164948453608,
+    "micro_f1": 0.770392749244713,
+    "macro_f1": 0.8486864161891132,
+    "requirement_accuracy": 0.7176470588235294,
+    "unsupported_rate": 0.06934306569343063,
+    "by_category": {
+     "cloud": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8666666666666667,
+      "f1": 0.9285714285714286
+     },
+     "data_infra": {
+      "tp": 33,
+      "fp": 3,
+      "fn": 28,
+      "precision": 0.9166666666666666,
+      "recall": 0.5409836065573771,
+      "f1": 0.6804123711340206
+     },
+     "domain_standard": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "framework": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9166666666666666,
+      "recall": 1.0,
+      "f1": 0.9565217391304348
+     },
+     "language": {
+      "tp": 66,
+      "fp": 3,
+      "fn": 8,
+      "precision": 0.9565217391304348,
+      "recall": 0.8918918918918919,
+      "f1": 0.9230769230769231
+     },
+     "library": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 34,
+      "fp": 3,
+      "fn": 47,
+      "precision": 0.918918918918919,
+      "recall": 0.41975308641975306,
+      "f1": 0.576271186440678
+     },
+     "tool": {
+      "tp": 75,
+      "fp": 9,
+      "fn": 48,
+      "precision": 0.8928571428571429,
+      "recall": 0.6097560975609756,
+      "f1": 0.7246376811594203
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.8697318007662835,
+      0.975177304964539
+     ],
+     "micro_recall": [
+      0.6022408963585434,
+      0.7094017094017094
+     ],
+     "micro_f1": [
+      0.7217537942664418,
+      0.8118518518518518
+     ],
+     "macro_f1": [
+      0.7942004338043314,
+      0.8766442020021189
+     ],
+     "requirement_accuracy": [
+      0.6130653266331658,
+      0.8064516129032258
+     ],
+     "unsupported_rate": [
+      0.024861878453038666,
+      0.13100436681222705
+     ]
+    },
+    "n_postings": 40
+   },
+   "empty_postings": [
+    "greenhouse:grahamcapitalmanagement:4058503005"
+   ],
+   "req_confusion": {
+    "required": {
+     "preferred": 9,
+     "required": 103,
+     "unspecified": 16
+    },
+    "preferred": {
+     "preferred": 154,
+     "required": 28,
+     "unspecified": 11
+    },
+    "unspecified": {
+     "preferred": 7,
+     "required": 27,
+     "unspecified": 12
+    }
+   }
+  },
+  "e3": {
+   "extractor": "e3",
+   "version": "ollama:gpt-oss:20b / e2_v2+e3_v1+k3+ollama",
+   "metrics": {
+    "tp": 361,
+    "fp": 50,
+    "fn": 674,
+    "n_gold": 1035,
+    "n_pred": 411,
+    "micro_precision": 0.878345498783455,
+    "micro_recall": 0.34879227053140094,
+    "micro_f1": 0.49930843706777317,
+    "macro_f1": 0.7997829167470447,
+    "requirement_accuracy": 0.7451523545706371,
+    "unsupported_rate": 0.12165450121654497,
+    "by_category": {
+     "cloud": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104
+     },
+     "data_infra": {
+      "tp": 32,
+      "fp": 2,
+      "fn": 29,
+      "precision": 0.9411764705882353,
+      "recall": 0.5245901639344263,
+      "f1": 0.6736842105263158
+     },
+     "domain_standard": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+     },
+     "framework": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.8888888888888888,
+      "recall": 0.7272727272727273,
+      "f1": 0.8
+     },
+     "language": {
+      "tp": 63,
+      "fp": 3,
+      "fn": 11,
+      "precision": 0.9545454545454546,
+      "recall": 0.8513513513513513,
+      "f1": 0.9
+     },
+     "library": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.9743589743589743
+     },
+     "ml_method": {
+      "tp": 29,
+      "fp": 3,
+      "fn": 52,
+      "precision": 0.90625,
+      "recall": 0.35802469135802467,
+      "f1": 0.5132743362831859
+     },
+     "tool": {
+      "tp": 81,
+      "fp": 6,
+      "fn": 42,
+      "precision": 0.9310344827586207,
+      "recall": 0.6585365853658537,
+      "f1": 0.7714285714285715
+     },
+     "unmapped": {
+      "tp": 113,
+      "fp": 35,
+      "fn": 534,
+      "precision": 0.7635135135135135,
+      "recall": 0.17465224111282843,
+      "f1": 0.2842767295597484
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.8043478260869565,
+      0.9376443418013857
+     ],
+     "micro_recall": [
+      0.3037249283667622,
+      0.39138755980861245
+     ],
+     "micro_f1": [
+      0.4444444444444444,
+      0.5481798715203426
+     ],
+     "macro_f1": [
+      0.6860890753919205,
+      0.8535500515854971
+     ],
+     "requirement_accuracy": [
+      0.6456456456456456,
+      0.8283378746594006
+     ],
+     "unsupported_rate": [
+      0.06301369863013695,
+      0.19570405727923623
+     ]
+    },
+    "n_postings": 40
+   },
+   "errors": {
+    "most_missed": [
+     [
+      "new:data analysis",
+      11
+     ],
+     [
+      "unit testing",
+      7
+     ],
+     [
+      "statistics",
+      7
+     ],
+     [
+      "machine learning",
+      6
+     ],
+     [
+      "data visualization",
+      6
+     ],
+     [
+      "data pipelines",
+      5
+     ],
+     [
+      "data structures and algorithms",
+      5
+     ],
+     [
+      "data quality",
+      5
+     ],
+     [
+      "data warehousing",
+      5
+     ],
+     [
+      "deep learning",
+      4
+     ],
+     [
+      "object-oriented programming",
+      4
+     ],
+     [
+      "sql",
+      4
+     ],
+     [
+      "new:report",
+      4
+     ],
+     [
+      "llms",
+      4
+     ],
+     [
+      "ai agents",
+      3
+     ],
+     [
+      "time series",
+      3
+     ],
+     [
+      "data modeling",
+      3
+     ],
+     [
+      "design patterns",
+      3
+     ],
+     [
+      "new:bachelor s degree in computer science",
+      3
+     ],
+     [
+      "new:automation",
+      3
+     ]
+    ],
+    "most_over_extracted": [
+     [
+      "looker",
+      2
+     ],
+     [
+      "llms",
+      2
+     ],
+     [
+      ".net",
+      1
+     ],
+     [
+      "new:web and mobile application development",
+      1
+     ],
+     [
+      "new:prompting skill",
+      1
+     ],
+     [
+      "python",
+      1
+     ],
+     [
+      "javascript",
+      1
+     ],
+     [
+      "sql",
+      1
+     ],
+     [
+      "new:retool",
+      1
+     ],
+     [
+      "salesforce",
+      1
+     ],
+     [
+      "new:hex",
+      1
+     ],
+     [
+      "new:plotly/dash",
+      1
+     ],
+     [
+      "new:modern machine learning",
+      1
+     ],
+     [
+      "ai agents",
+      1
+     ],
+     [
+      "new:trading software",
+      1
+     ],
+     [
+      "new:distributed system",
+      1
+     ],
+     [
+      "new:industrial automation system",
+      1
+     ],
+     [
+      "new:summarization",
+      1
+     ],
+     [
+      "new:pitch shifting",
+      1
+     ],
+     [
+      "new:speed modification",
+      1
+     ]
+    ]
+   },
+   "evidence": {
+    "failed": 39,
+    "total": 457,
+    "rate": 0.08533916849015317
+   },
+   "cost_latency": {
+    "n": 40,
+    "latency_s_per_1000": 8051.570185000037,
+    "hosted_equivalent_usd_per_1000": 0.620536875,
+    "tokens_in_per_posting": 5771.325,
+    "tokens_out_per_posting": 625.625
+   },
+   "closed": {
+    "tp": 248,
+    "fp": 15,
+    "fn": 140,
+    "n_gold": 388,
+    "n_pred": 263,
+    "micro_precision": 0.9429657794676806,
+    "micro_recall": 0.6391752577319587,
+    "micro_f1": 0.7619047619047619,
+    "macro_f1": 0.7997829167470447,
+    "requirement_accuracy": 0.7459677419354839,
+    "unsupported_rate": 0.057034220532319435,
+    "by_category": {
+     "cloud": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104
+     },
+     "data_infra": {
+      "tp": 32,
+      "fp": 2,
+      "fn": 29,
+      "precision": 0.9411764705882353,
+      "recall": 0.5245901639344263,
+      "f1": 0.6736842105263158
+     },
+     "domain_standard": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+     },
+     "framework": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.8888888888888888,
+      "recall": 0.7272727272727273,
+      "f1": 0.8
+     },
+     "language": {
+      "tp": 63,
+      "fp": 3,
+      "fn": 11,
+      "precision": 0.9545454545454546,
+      "recall": 0.8513513513513513,
+      "f1": 0.9
+     },
+     "library": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.9743589743589743
+     },
+     "ml_method": {
+      "tp": 29,
+      "fp": 3,
+      "fn": 52,
+      "precision": 0.90625,
+      "recall": 0.35802469135802467,
+      "f1": 0.5132743362831859
+     },
+     "tool": {
+      "tp": 81,
+      "fp": 6,
+      "fn": 42,
+      "precision": 0.9310344827586207,
+      "recall": 0.6585365853658537,
+      "f1": 0.7714285714285715
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.8844444444444445,
+      0.9850746268656716
+     ],
+     "micro_recall": [
+      0.5741935483870968,
+      0.7009646302250804
+     ],
+     "micro_f1": [
+      0.7057057057057057,
+      0.8123167155425219
+     ],
+     "macro_f1": [
+      0.6860890753919205,
+      0.8535500515854971
+     ],
+     "requirement_accuracy": [
+      0.6462264150943396,
+      0.83125
+     ],
+     "unsupported_rate": [
+      0.014925373134328401,
+      0.11570247933884292
+     ]
+    },
+    "n_postings": 40
+   },
+   "empty_postings": [],
+   "req_confusion": {
+    "required": {
+     "preferred": 5,
+     "required": 119,
+     "unspecified": 4
+    },
+    "preferred": {
+     "preferred": 141,
+     "required": 27,
+     "unspecified": 4
+    },
+    "unspecified": {
+     "preferred": 9,
+     "required": 43,
+     "unspecified": 9
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "e0": {
+   "spearman": 0.734770720169263,
+   "jaccard_top_n": 0.5384615384615384,
+   "entering": [
+    "clarity",
+    "data engineering",
+    "databases",
+    "epic",
+    "optimization",
+    "reinforcement learning",
+    "system design",
+    "typescript",
+    "workflow automation"
+   ],
+   "exiting": [
+    "a/b testing",
+    "bash",
+    "c",
+    "c#",
+    "kafka",
+    "matlab",
+    "r",
+    "tensorflow",
+    "time series"
+   ],
+   "n_gold_top": 30,
+   "n_ext_top": 30,
+   "spearman_ci95": [
+    0.6373461281311006,
+    0.766323414541555
+   ],
+   "jaccard_ci95": [
+    0.42857142857142855,
+    0.6666666666666666
+   ]
+  },
+  "e2": {
+   "spearman": 0.7412690112861494,
+   "jaccard_top_n": 0.5384615384615384,
+   "entering": [
+    "azure",
+    "bigquery",
+    "google cloud",
+    "llm apis",
+    "looker",
+    "networking",
+    "prompt engineering",
+    "rust",
+    "workflow automation"
+   ],
+   "exiting": [
+    "a/b testing",
+    "data quality",
+    "data structures and algorithms",
+    "data warehousing",
+    "design patterns",
+    "nosql",
+    "pyspark",
+    "statistics",
+    "time series"
+   ],
+   "n_gold_top": 30,
+   "n_ext_top": 30,
+   "spearman_ci95": [
+    0.6215637758997012,
+    0.781260082520711
+   ],
+   "jaccard_ci95": [
+    0.36363636363636365,
+    0.6666666666666666
+   ]
+  },
+  "e3": {
+   "spearman": 0.6833716767997122,
+   "jaccard_top_n": 0.5384615384615384,
+   "entering": [
+    "azure",
+    "computer vision",
+    "llm apis",
+    "looker",
+    "networking",
+    "numpy",
+    "rust",
+    "scikit-learn",
+    "terraform"
+   ],
+   "exiting": [
+    "a/b testing",
+    "bash",
+    "data quality",
+    "data structures and algorithms",
+    "data warehousing",
+    "design patterns",
+    "nosql",
+    "statistics",
+    "time series"
+   ],
+   "n_gold_top": 30,
+   "n_ext_top": 30,
+   "spearman_ci95": [
+    0.543899505350568,
+    0.7560561499793466
+   ],
+   "jaccard_ci95": [
+    0.36363636363636365,
+    0.6216216216216216
+   ]
+  }
+ }
+}
