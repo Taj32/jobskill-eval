@@ -1,14 +1,24 @@
-# Thin wrappers; the real logic is in tasks.py so Windows users can skip make entirely.
-.PHONY: setup test lint format ci report
+# Convenience targets (Windows users: use `python tasks.py <setup|test|lint|ci>` instead; it does the same)
+PY ?= python
+
+.PHONY: setup test lint ci report dashboard space
+
 setup:
-	python tasks.py setup
+	$(PY) -m pip install -e ".[dev,ui]"
+
 test:
-	python tasks.py test
+	$(PY) -m pytest -q
+
 lint:
-	python tasks.py lint
-format:
-	python tasks.py format
-ci:
-	python tasks.py ci
+	$(PY) -m ruff check src tests tasks.py
+
+ci: lint test
+
 report:
-	python tasks.py report
+	$(PY) -m jobskill.cli build-report
+
+dashboard:
+	streamlit run src/jobskill/dashboard/app.py
+
+space:
+	$(PY) -m jobskill.cli build-space

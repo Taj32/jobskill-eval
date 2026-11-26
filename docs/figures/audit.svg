@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="228" viewBox="0 0 780 228" role="img" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title>Why the audited mistakes were wrong</title>
+<desc>30 of the 59 false positives from the language model, judged by hand</desc>
+<rect width="780" height="228" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Why the audited mistakes were wrong</text>
+<text x="16" y="46" font-size="12" fill="#59636e" text-anchor="start">30 of the 59 false positives from the language model, judged by hand</text>
+<rect x="16" y="70" width="598.4" height="38" fill="#0072B2"><title>Posting names it; my labels missed it: 24 (80%)</title></rect>
+<text x="315.2" y="94" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">80%</text>
+<rect x="614.4" y="70" width="74.8" height="38" fill="#56B4E9"><title>Wording or mapping mismatch: 3 (10%)</title></rect>
+<text x="651.8" y="94" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">10%</text>
+<rect x="689.2" y="70" width="49.9" height="38" fill="#E69F00"><title>Named, but not a skill: 2 (7%)</title></rect>
+<text x="714.1" y="94" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">7%</text>
+<rect x="739.1" y="70" width="24.9" height="38" fill="#D55E00"><title>Not in the posting at all: 1 (3%)</title></rect>
+<rect x="16" y="133" width="13" height="13" fill="#0072B2" rx="2"></rect>
+<text x="36" y="144" font-size="12" fill="#1f2328" text-anchor="start">Posting names it; my labels missed it: 24 (80%)</text>
+<rect x="390" y="133" width="13" height="13" fill="#56B4E9" rx="2"></rect>
+<text x="410" y="144" font-size="12" fill="#1f2328" text-anchor="start">Wording or mapping mismatch: 3 (10%)</text>
+<rect x="16" y="157" width="13" height="13" fill="#E69F00" rx="2"></rect>
+<text x="36" y="168" font-size="12" fill="#1f2328" text-anchor="start">Named, but not a skill: 2 (7%)</text>
+<rect x="390" y="157" width="13" height="13" fill="#D55E00" rx="2"></rect>
+<text x="410" y="168" font-size="12" fill="#1f2328" text-anchor="start">Not in the posting at all: 1 (3%)</text>
+<text x="16" y="216" font-size="11" fill="#59636e" text-anchor="start">1 of 30 was a fabrication that got past the quote check: about 0.5% of all predictions (at most 2.3% with 95% confidence).</text>
+</svg>

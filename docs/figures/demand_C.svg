@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="506" viewBox="0 0 820 506" role="img" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title>Role family C: the skills employers ask for most</title>
+<desc>SWE / Data Engineer, 349 postings. Bars show 95% margins of error.</desc>
+<rect width="820" height="506" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Role family C: the skills employers ask for most</text>
+<text x="16" y="46" font-size="12" fill="#59636e" text-anchor="start">SWE / Data Engineer, 349 postings. Bars show 95% margins of error.</text>
+<line x1="98.8" y1="64" x2="98.8" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="98.8" y="476" font-size="11" fill="#59636e" text-anchor="middle">0</text>
+<line x1="299.2" y1="64" x2="299.2" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="299.2" y="476" font-size="11" fill="#59636e" text-anchor="middle">20</text>
+<line x1="499.6" y1="64" x2="499.6" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="499.6" y="476" font-size="11" fill="#59636e" text-anchor="middle">40</text>
+<line x1="700" y1="64" x2="700" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="700" y="476" font-size="11" fill="#59636e" text-anchor="middle">60</text>
+<text x="399.4" y="498" font-size="12" fill="#59636e" text-anchor="middle">demand (weighted % of postings)</text>
+<text x="88.8" y="87" font-size="12" fill="#1f2328" text-anchor="end">python</text>
+<rect x="98.8" y="74" width="506.3" height="18" fill="#0072B2" rx="2"><title>python: 50.5 (95% CI 45.9 to 55.5)</title></rect>
+<line x1="558.4" y1="83" x2="655.3" y2="83" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="558.4" y1="79" x2="558.4" y2="87" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="655.3" y1="79" x2="655.3" y2="87" stroke="#1f2328" stroke-width="1.4"/>
+<text x="663.3" y="87" font-size="11" fill="#59636e" text-anchor="start">50.5</text>
+<text x="88.8" y="113" font-size="12" fill="#1f2328" text-anchor="end">c++</text>
+<rect x="98.8" y="100" width="291.9" height="18" fill="#0072B2" rx="2"><title>c++: 29.1 (95% CI 24.5 to 33.4)</title></rect>
+<line x1="344.1" y1="109" x2="433.3" y2="109" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="344.1" y1="105" x2="344.1" y2="113" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="433.3" y1="105" x2="433.3" y2="113" stroke="#1f2328" stroke-width="1.4"/>
+<text x="441.3" y="113" font-size="11" fill="#59636e" text-anchor="start">29.1</text>
+<text x="88.8" y="139" font-size="12" fill="#1f2328" text-anchor="end">aws</text>
+<rect x="98.8" y="126" width="215.6" height="18" fill="#0072B2" rx="2"><title>aws: 21.5 (95% CI 17.7 to 25.6)</title></rect>
+<line x1="276.6" y1="135" x2="354.8" y2="135" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="276.6" y1="131" x2="276.6" y2="139" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="354.8" y1="131" x2="354.8" y2="139" stroke="#1f2328" stroke-width="1.4"/>
+<text x="362.8" y="139" font-size="11" fill="#59636e" text-anchor="start">21.5</text>
+<text x="88.8" y="165" font-size="12" fill="#1f2328" text-anchor="end">typescript</text>
+<rect x="98.8" y="152" width="183.2" height="18" fill="#0072B2" rx="2"><title>typescript: 18.3 (95% CI 14.5 to 22.0)</title></rect>
+<line x1="243.9" y1="161" x2="319.6" y2="161" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="243.9" y1="157" x2="243.9" y2="165" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="319.6" y1="157" x2="319.6" y2="165" stroke="#1f2328" stroke-width="1.4"/>
+<text x="327.6" y="165" font-size="11" fill="#59636e" text-anchor="start">18.3</text>
+<text x="88.8" y="191" font-size="12" fill="#1f2328" text-anchor="end">go</text>
+<rect x="98.8" y="178" width="178" height="18" fill="#0072B2" rx="2"><title>go: 17.8 (95% CI 13.8 to 21.8)</title></rect>
+<line x1="236.6" y1="187" x2="316.8" y2="187" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="236.6" y1="183" x2="236.6" y2="191" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="316.8" y1="183" x2="316.8" y2="191" stroke="#1f2328" stroke-width="1.4"/>
+<text x="324.8" y="191" font-size="11" fill="#59636e" text-anchor="start">17.8</text>
+<text x="88.8" y="217" font-size="12" fill="#1f2328" text-anchor="end">java</text>
+<rect x="98.8" y="204" width="174" height="18" fill="#0072B2" rx="2"><title>java: 17.4 (95% CI 13.7 to 21.1)</title></rect>
+<line x1="236.1" y1="213" x2="309.8" y2="213" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="236.1" y1="209" x2="236.1" y2="217" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="309.8" y1="209" x2="309.8" y2="217" stroke="#1f2328" stroke-width="1.4"/>
+<text x="317.8" y="217" font-size="11" fill="#59636e" text-anchor="start">17.4</text>
+<text x="88.8" y="243" font-size="12" fill="#1f2328" text-anchor="end">javascript</text>
+<rect x="98.8" y="230" width="159.4" height="18" fill="#0072B2" rx="2"><title>javascript: 15.9 (95% CI 12.4 to 19.8)</title></rect>
+<line x1="222.7" y1="239" x2="296.9" y2="239" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="222.7" y1="235" x2="222.7" y2="243" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="296.9" y1="235" x2="296.9" y2="243" stroke="#1f2328" stroke-width="1.4"/>
+<text x="304.9" y="243" font-size="11" fill="#59636e" text-anchor="start">15.9</text>
+<text x="88.8" y="269" font-size="12" fill="#1f2328" text-anchor="end">linux</text>
+<rect x="98.8" y="256" width="157.4" height="18" fill="#0072B2" rx="2"><title>linux: 15.7 (95% CI 12.3 to 19.3)</title></rect>
+<line x1="222.4" y1="265" x2="292" y2="265" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="222.4" y1="261" x2="222.4" y2="269" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="292" y1="261" x2="292" y2="269" stroke="#1f2328" stroke-width="1.4"/>
+<text x="300" y="269" font-size="11" fill="#59636e" text-anchor="start">15.7</text>
+<text x="88.8" y="295" font-size="12" fill="#1f2328" text-anchor="end">react</text>
+<rect x="98.8" y="282" width="152.5" height="18" fill="#0072B2" rx="2"><title>react: 15.2 (95% CI 12.1 to 18.9)</title></rect>
+<line x1="220.3" y1="291" x2="288.3" y2="291" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="220.3" y1="287" x2="220.3" y2="295" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="288.3" y1="287" x2="288.3" y2="295" stroke="#1f2328" stroke-width="1.4"/>
+<text x="296.3" y="295" font-size="11" fill="#59636e" text-anchor="start">15.2</text>
+<text x="88.8" y="321" font-size="12" fill="#1f2328" text-anchor="end">kubernetes</text>
+<rect x="98.8" y="308" width="150.2" height="18" fill="#0072B2" rx="2"><title>kubernetes: 15.0 (95% CI 11.8 to 18.4)</title></rect>
+<line x1="216.9" y1="317" x2="283.2" y2="317" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="216.9" y1="313" x2="216.9" y2="321" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="283.2" y1="313" x2="283.2" y2="321" stroke="#1f2328" stroke-width="1.4"/>
+<text x="291.2" y="321" font-size="11" fill="#59636e" text-anchor="start">15.0</text>
+<text x="88.8" y="347" font-size="12" fill="#1f2328" text-anchor="end">git</text>
+<rect x="98.8" y="334" width="136.5" height="18" fill="#0072B2" rx="2"><title>git: 13.6 (95% CI 10.3 to 16.9)</title></rect>
+<line x1="201.7" y1="343" x2="268.6" y2="343" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="201.7" y1="339" x2="201.7" y2="347" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="268.6" y1="339" x2="268.6" y2="347" stroke="#1f2328" stroke-width="1.4"/>
+<text x="276.6" y="347" font-size="11" fill="#59636e" text-anchor="start">13.6</text>
+<text x="88.8" y="373" font-size="12" fill="#1f2328" text-anchor="end">docker</text>
+<rect x="98.8" y="360" width="119.8" height="18" fill="#0072B2" rx="2"><title>docker: 12.0 (95% CI 9.2 to 15.2)</title></rect>
+<line x1="190.7" y1="369" x2="251.4" y2="369" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="190.7" y1="365" x2="190.7" y2="373" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="251.4" y1="365" x2="251.4" y2="373" stroke="#1f2328" stroke-width="1.4"/>
+<text x="259.4" y="373" font-size="11" fill="#59636e" text-anchor="start">12.0</text>
+<text x="88.8" y="399" font-size="12" fill="#1f2328" text-anchor="end">sql</text>
+<rect x="98.8" y="386" width="113.5" height="18" fill="#0072B2" rx="2"><title>sql: 11.3 (95% CI 8.3 to 14.6)</title></rect>
+<line x1="182" y1="395" x2="244.7" y2="395" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="182" y1="391" x2="182" y2="399" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="244.7" y1="391" x2="244.7" y2="399" stroke="#1f2328" stroke-width="1.4"/>
+<text x="252.7" y="399" font-size="11" fill="#59636e" text-anchor="start">11.3</text>
+<text x="88.8" y="425" font-size="12" fill="#1f2328" text-anchor="end">ci/cd</text>
+<rect x="98.8" y="412" width="109.8" height="18" fill="#0072B2" rx="2"><title>ci/cd: 11.0 (95% CI 8.1 to 13.7)</title></rect>
+<line x1="180.4" y1="421" x2="236.3" y2="421" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="180.4" y1="417" x2="180.4" y2="425" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="236.3" y1="417" x2="236.3" y2="425" stroke="#1f2328" stroke-width="1.4"/>
+<text x="244.3" y="425" font-size="11" fill="#59636e" text-anchor="start">11.0</text>
+<text x="88.8" y="451" font-size="12" fill="#1f2328" text-anchor="end">rest apis</text>
+<rect x="98.8" y="438" width="109.5" height="18" fill="#0072B2" rx="2"><title>rest apis: 10.9 (95% CI 8.0 to 13.9)</title></rect>
+<line x1="178.5" y1="447" x2="238.4" y2="447" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="178.5" y1="443" x2="178.5" y2="451" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="238.4" y1="443" x2="238.4" y2="451" stroke="#1f2328" stroke-width="1.4"/>
+<text x="246.4" y="451" font-size="11" fill="#59636e" text-anchor="start">10.9</text>
+<line x1="98.8" y1="64" x2="98.8" y2="460" stroke="#1f2328" stroke-width="1"/>
+</svg>

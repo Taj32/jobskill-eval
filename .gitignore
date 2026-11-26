@@ -22,3 +22,7 @@ data/manual/*
 !data/manual/.gitkeep
 # gold labeling texts are third-party posting text: keep local (sample.csv and labels.jsonl ARE tracked)
 data/gold/sample_texts.json
+# S8: the private dashboard bundle carries my own skill ratings; the Space folder is a deploy copy of tracked code
+dashboard_data_private/
+space/
+data/mlflow.db

@@ -521,3 +521,19 @@ def export_skills_long_parquet(conn: duckdb.DuckDBPyConnection, rows: list[tuple
     conn.execute(f"COPY skills_long_tmp TO '{_sql_path(path)}' (FORMAT PARQUET)")
     conn.execute("DROP TABLE skills_long_tmp")
     return len(rows)
+
+
+# ---------------- S8: counts for the report ----------------
+def funnel_counts(conn: duckdb.DuckDBPyConnection, snapshot_date: str) -> list[tuple]:
+    """(track, stage that dropped the row or 'kept', stratum, count) for every candidate row of the snapshot."""
+    rows = conn.execute(
+        """SELECT track, COALESCE(stage_dropped, 'kept'), COALESCE(stratum, ''), COUNT(*) FROM postings
+           WHERE snapshot_date = ? GROUP BY 1, 2, 3 ORDER BY 1, 2, 3""", [snapshot_date]).fetchall()
+    return [tuple(r) for r in rows]
+
+
+def corpus_counts(conn: duckdb.DuckDBPyConnection, snapshot_date: str) -> dict:
+    raw, companies = conn.execute(
+        "SELECT COUNT(DISTINCT posting_id), COUNT(DISTINCT company_id) FROM postings_raw WHERE snapshot_date = ?",
+        [snapshot_date]).fetchone()
+    return {"raw_postings": int(raw), "companies": int(companies)}

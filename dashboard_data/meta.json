@@ -1,0 +1,462 @@
+{
+ "generated": "2026-11-25",
+ "snapshot_date": "2026-11-25",
+ "source": "e2 / ollama:gpt-oss:20b / e2_v2",
+ "tracks": {
+  "A": {
+   "clusters": {
+    "k": 5,
+    "names": {
+     "C1": "C1: sql, python",
+     "C2": "C2: typescript, python",
+     "C3": "C3: jax, tensorflow, pytorch",
+     "C4": "C4: pytorch, python",
+     "C5": "C5: c++, llms, python"
+    },
+    "silhouettes": {
+     "3": 0.06735503640070438,
+     "4": 0.0715736841771696,
+     "5": 0.08041805073413379,
+     "6": 0.07562865584992948
+    },
+    "sizes": {
+     "C1": 47,
+     "C2": 46,
+     "C3": 35,
+     "C4": 29,
+     "C5": 24
+    },
+    "weak": true
+   },
+   "coverage": 0.6141092877685671,
+   "n_healthcare": 13,
+   "n_postings": 181,
+   "n_selected": 181,
+   "name": "MLE / DS / AI Engineer",
+   "sensitivity": {
+    "fragile": [],
+    "results": [
+     {
+      "entering": [
+       "a/b testing",
+       "big data",
+       "cloud computing",
+       "computer vision",
+       "data engineering",
+       "data quality",
+       "data structures and algorithms",
+       "databases",
+       "generative models",
+       "optimization",
+       "time series",
+       "workflow automation"
+      ],
+      "exiting": [
+       "azure",
+       "cuda",
+       "dbt",
+       "go",
+       "javascript",
+       "llm apis",
+       "power bi",
+       "r",
+       "ros",
+       "scala",
+       "scikit-learn",
+       "vector databases"
+      ],
+      "jaccard": 0.42857142857142855,
+      "n_postings": 181,
+      "spearman": 0.7006674133068103,
+      "variant": "E0 keyword extractor instead of E2"
+     },
+     {
+      "entering": [
+       "a/b testing",
+       "cloud computing",
+       "data engineering",
+       "data quality",
+       "data structures and algorithms",
+       "databases",
+       "generative models",
+       "optimization",
+       "time series",
+       "workflow automation"
+      ],
+      "exiting": [
+       "azure",
+       "cuda",
+       "dbt",
+       "google cloud",
+       "javascript",
+       "power bi",
+       "ros",
+       "scala",
+       "scikit-learn",
+       "vector databases"
+      ],
+      "jaccard": 0.5,
+      "n_postings": 181,
+      "spearman": 0.7885378965386479,
+      "variant": "E2 + E0 union"
+     },
+     {
+      "entering": [
+       "ray"
+      ],
+      "exiting": [
+       "vector databases"
+      ],
+      "jaccard": 0.9354838709677419,
+      "n_postings": 181,
+      "spearman": 0.9826847557210324,
+      "variant": "equal requirement weights (all 1.0)"
+     },
+     {
+      "entering": [
+       "prompt engineering",
+       "sagemaker"
+      ],
+      "exiting": [
+       "cuda",
+       "vector databases"
+      ],
+      "jaccard": 0.875,
+      "n_postings": 181,
+      "spearman": 0.9273953131042938,
+      "variant": "required skills only"
+     },
+     {
+      "entering": [],
+      "exiting": [],
+      "jaccard": 1.0,
+      "n_postings": 181,
+      "spearman": 1.0,
+      "variant": "no company boost"
+     }
+    ],
+    "robust": [
+     "aws",
+     "c++",
+     "tensorflow",
+     "jax",
+     "typescript",
+     "ai agents",
+     "kubernetes",
+     "rust",
+     "robotics",
+     "reinforcement learning"
+    ]
+   },
+   "source": "e2 / ollama:gpt-oss:20b / e2_v2"
+  },
+  "B": {
+   "clusters": {
+    "k": 6,
+    "names": {
+     "C1": "C1: tableau, power bi, r",
+     "C2": "C2: microsoft office, excel, power bi",
+     "C3": "C3: c++, r, python",
+     "C4": "C4: google cloud, bigquery, jupyter",
+     "C5": "C5: analyst, quality, data",
+     "C6": "C6: analyst, data, sf"
+    },
+    "silhouettes": {
+     "3": 0.1073533200513445,
+     "4": 0.07906821483779561,
+     "5": 0.09492024084032616,
+     "6": 0.13456310150766412
+    },
+    "sizes": {
+     "C1": 16,
+     "C2": 6,
+     "C3": 6,
+     "C4": 4,
+     "C5": 3,
+     "C6": 1
+    },
+    "weak": true
+   },
+   "coverage": 0.6141092877685671,
+   "n_healthcare": 5,
+   "n_postings": 36,
+   "n_selected": 36,
+   "name": "Data Analyst (health-flavoured titles included; domain no longer required)",
+   "sensitivity": {
+    "fragile": [
+     "r"
+    ],
+    "results": [
+     {
+      "entering": [
+       "clarity",
+       "cloud computing",
+       "cpt",
+       "data engineering",
+       "data quality",
+       "databases",
+       "epic",
+       "optimization",
+       "software security",
+       "typescript"
+      ],
+      "exiting": [
+       "airflow",
+       "azure",
+       "bash",
+       "causal inference",
+       "clickhouse",
+       "ehr data",
+       "linux",
+       "pyspark",
+       "r",
+       "salesforce"
+      ],
+      "jaccard": 0.5,
+      "n_postings": 36,
+      "spearman": 0.5543449806198356,
+      "variant": "E0 keyword extractor instead of E2"
+     },
+     {
+      "entering": [
+       "clarity",
+       "cloud computing",
+       "cpt",
+       "data engineering",
+       "data quality",
+       "databases",
+       "epic",
+       "optimization",
+       "software security",
+       "typescript"
+      ],
+      "exiting": [
+       "airflow",
+       "azure",
+       "bash",
+       "causal inference",
+       "clickhouse",
+       "ehr data",
+       "linux",
+       "pyspark",
+       "salesforce",
+       "spark"
+      ],
+      "jaccard": 0.5,
+      "n_postings": 36,
+      "spearman": 0.6491908863360452,
+      "variant": "E2 + E0 union"
+     },
+     {
+      "entering": [
+       "go",
+       "grafana"
+      ],
+      "exiting": [
+       "ehr data",
+       "pyspark"
+      ],
+      "jaccard": 0.875,
+      "n_postings": 36,
+      "spearman": 0.9653440479449107,
+      "variant": "equal requirement weights (all 1.0)"
+     },
+     {
+      "entering": [
+       "numpy"
+      ],
+      "exiting": [
+       "airflow",
+       "bash",
+       "causal inference",
+       "clickhouse",
+       "data warehousing",
+       "linux",
+       "salesforce",
+       "time series"
+      ],
+      "jaccard": 0.7096774193548387,
+      "n_postings": 36,
+      "spearman": 0.8782357623743539,
+      "variant": "required skills only"
+     },
+     {
+      "entering": [],
+      "exiting": [],
+      "jaccard": 1.0,
+      "n_postings": 36,
+      "spearman": 1.0,
+      "variant": "no company boost"
+     }
+    ],
+    "robust": [
+     "excel",
+     "power bi",
+     "looker",
+     "microsoft office",
+     "aws",
+     "bigquery",
+     "redshift",
+     "snowflake",
+     "c++"
+    ]
+   },
+   "source": "e2 / ollama:gpt-oss:20b / e2_v2"
+  },
+  "C": {
+   "clusters": {
+    "k": 5,
+    "names": {
+     "C1": "C1: linux, c++, python",
+     "C2": "C2: react, javascript, typescript",
+     "C3": "C3: kubernetes, aws, go",
+     "C4": "C4: spark, sql, python",
+     "C5": "C5: engineer, software, developer"
+    },
+    "silhouettes": {
+     "3": 0.052980142042395456,
+     "4": 0.053882367982571316,
+     "5": 0.05520034089004203,
+     "6": 0.05388295405589683
+    },
+    "sizes": {
+     "C1": 107,
+     "C2": 88,
+     "C3": 74,
+     "C4": 43,
+     "C5": 37
+    },
+    "weak": true
+   },
+   "coverage": 0.6141092877685671,
+   "n_healthcare": 11,
+   "n_postings": 349,
+   "n_selected": 349,
+   "name": "SWE / Data Engineer",
+   "sensitivity": {
+    "fragile": [
+     "go",
+     "c"
+    ],
+    "results": [
+     {
+      "entering": [
+       "agile",
+       "ai agents",
+       "cloud computing",
+       "code review",
+       "data engineering",
+       "data quality",
+       "data structures and algorithms",
+       "databases",
+       "optimization",
+       "software security",
+       "statistics",
+       "system design"
+      ],
+      "exiting": [
+       "airflow",
+       "angular",
+       "azure",
+       "c",
+       "c#",
+       "databricks",
+       "go",
+       "grpc",
+       "mongodb",
+       "mysql",
+       "snowflake",
+       "vue"
+      ],
+      "jaccard": 0.42857142857142855,
+      "n_postings": 349,
+      "spearman": 0.8227357973296577,
+      "variant": "E0 keyword extractor instead of E2"
+     },
+     {
+      "entering": [
+       "agile",
+       "ai agents",
+       "cloud computing",
+       "code review",
+       "data engineering",
+       "data structures and algorithms",
+       "databases",
+       "optimization",
+       "system design"
+      ],
+      "exiting": [
+       "airflow",
+       "angular",
+       "azure",
+       "c#",
+       "databricks",
+       "google cloud",
+       "grpc",
+       "mysql",
+       "vue"
+      ],
+      "jaccard": 0.5384615384615384,
+      "n_postings": 349,
+      "spearman": 0.8745323416208106,
+      "variant": "E2 + E0 union"
+     },
+     {
+      "entering": [
+       "elasticsearch"
+      ],
+      "exiting": [
+       "grpc"
+      ],
+      "jaccard": 0.9354838709677419,
+      "n_postings": 349,
+      "spearman": 0.9902315853469629,
+      "variant": "equal requirement weights (all 1.0)"
+     },
+     {
+      "entering": [
+       "dbt",
+       "llm apis",
+       "ruby on rails"
+      ],
+      "exiting": [
+       "airflow",
+       "azure",
+       "google cloud"
+      ],
+      "jaccard": 0.8181818181818182,
+      "n_postings": 349,
+      "spearman": 0.9541049637628758,
+      "variant": "required skills only"
+     },
+     {
+      "entering": [],
+      "exiting": [],
+      "jaccard": 1.0,
+      "n_postings": 349,
+      "spearman": 0.9997839323036869,
+      "variant": "no company boost"
+     }
+    ],
+    "robust": [
+     "c++",
+     "aws",
+     "typescript",
+     "linux",
+     "kubernetes",
+     "rust",
+     "javascript",
+     "kafka"
+    ]
+   },
+   "source": "e2 / ollama:gpt-oss:20b / e2_v2"
+  }
+ },
+ "mapped_share": 0.6141092877685671,
+ "dictionary_skills": 295,
+ "corpus": {
+  "raw_postings": 27440,
+  "companies": 332
+ },
+ "private": false
+}

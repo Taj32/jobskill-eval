@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="506" viewBox="0 0 820 506" role="img" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title>Role family A: the biggest skill gaps</title>
+<desc>MLE / DS / AI Engineer, 181 postings. Demand discounted by what I already have.</desc>
+<rect width="820" height="506" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Role family A: the biggest skill gaps</text>
+<text x="16" y="46" font-size="12" fill="#59636e" text-anchor="start">MLE / DS / AI Engineer, 181 postings. Demand discounted by what I already have.</text>
+<line x1="176.2" y1="64" x2="176.2" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="176.2" y="476" font-size="11" fill="#59636e" text-anchor="middle">0</text>
+<line x1="307.2" y1="64" x2="307.2" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="307.2" y="476" font-size="11" fill="#59636e" text-anchor="middle">5</text>
+<line x1="438.1" y1="64" x2="438.1" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="438.1" y="476" font-size="11" fill="#59636e" text-anchor="middle">10</text>
+<line x1="569.1" y1="64" x2="569.1" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="569.1" y="476" font-size="11" fill="#59636e" text-anchor="middle">15</text>
+<line x1="700" y1="64" x2="700" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="700" y="476" font-size="11" fill="#59636e" text-anchor="middle">20</text>
+<text x="438.1" y="498" font-size="12" fill="#59636e" text-anchor="middle">gap (weighted % of postings)</text>
+<text x="166.2" y="87" font-size="12" fill="#1f2328" text-anchor="end">aws</text>
+<rect x="176.2" y="74" width="330" height="18" fill="#0072B2" rx="2"><title>aws: 12.6 (95% CI 8.3 to 16.9)</title></rect>
+<line x1="393.3" y1="83" x2="619.1" y2="83" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="393.3" y1="79" x2="393.3" y2="87" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="619.1" y1="79" x2="619.1" y2="87" stroke="#1f2328" stroke-width="1.4"/>
+<text x="627.1" y="87" font-size="11" fill="#59636e" text-anchor="start">12.6</text>
+<text x="166.2" y="113" font-size="12" fill="#1f2328" text-anchor="end">c++</text>
+<rect x="176.2" y="100" width="328.8" height="18" fill="#E69F00" rx="2"><title>c++: 12.6 (95% CI 8.7 to 16.6)</title></rect>
+<line x1="404.1" y1="109" x2="611.3" y2="109" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="404.1" y1="105" x2="404.1" y2="113" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="611.3" y1="105" x2="611.3" y2="113" stroke="#1f2328" stroke-width="1.4"/>
+<text x="619.3" y="113" font-size="11" fill="#59636e" text-anchor="start">12.6   have 0.5</text>
+<text x="166.2" y="139" font-size="12" fill="#1f2328" text-anchor="end">tensorflow</text>
+<rect x="176.2" y="126" width="242" height="18" fill="#E69F00" rx="2"><title>tensorflow: 9.2 (95% CI 5.8 to 13.1)</title></rect>
+<line x1="328.1" y1="135" x2="520.2" y2="135" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="328.1" y1="131" x2="328.1" y2="139" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="520.2" y1="131" x2="520.2" y2="139" stroke="#1f2328" stroke-width="1.4"/>
+<text x="528.2" y="139" font-size="11" fill="#59636e" text-anchor="start">9.2   have 0.5</text>
+<text x="166.2" y="165" font-size="12" fill="#1f2328" text-anchor="end">jax</text>
+<rect x="176.2" y="152" width="231.5" height="18" fill="#0072B2" rx="2"><title>jax: 8.8 (95% CI 5.2 to 13.0)</title></rect>
+<line x1="313.7" y1="161" x2="516.2" y2="161" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="313.7" y1="157" x2="313.7" y2="165" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="516.2" y1="157" x2="516.2" y2="165" stroke="#1f2328" stroke-width="1.4"/>
+<text x="524.2" y="165" font-size="11" fill="#59636e" text-anchor="start">8.8</text>
+<text x="166.2" y="191" font-size="12" fill="#1f2328" text-anchor="end">typescript</text>
+<rect x="176.2" y="178" width="231.5" height="18" fill="#0072B2" rx="2"><title>typescript: 8.8 (95% CI 5.0 to 13.3)</title></rect>
+<line x1="306.4" y1="187" x2="523.5" y2="187" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="306.4" y1="183" x2="306.4" y2="191" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="523.5" y1="183" x2="523.5" y2="191" stroke="#1f2328" stroke-width="1.4"/>
+<text x="531.5" y="191" font-size="11" fill="#59636e" text-anchor="start">8.8</text>
+<text x="166.2" y="217" font-size="12" fill="#1f2328" text-anchor="end">ai agents</text>
+<rect x="176.2" y="204" width="204.1" height="18" fill="#E69F00" rx="2"><title>ai agents: 7.8 (95% CI 4.9 to 10.9)</title></rect>
+<line x1="304.3" y1="213" x2="461.6" y2="213" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="304.3" y1="209" x2="304.3" y2="217" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="461.6" y1="209" x2="461.6" y2="217" stroke="#1f2328" stroke-width="1.4"/>
+<text x="469.6" y="217" font-size="11" fill="#59636e" text-anchor="start">7.8   have 0.5</text>
+<text x="166.2" y="243" font-size="12" fill="#1f2328" text-anchor="end">kubernetes</text>
+<rect x="176.2" y="230" width="151.9" height="18" fill="#0072B2" rx="2"><title>kubernetes: 5.8 (95% CI 3.0 to 9.1)</title></rect>
+<line x1="255.9" y1="239" x2="415.1" y2="239" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="255.9" y1="235" x2="255.9" y2="243" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="415.1" y1="235" x2="415.1" y2="243" stroke="#1f2328" stroke-width="1.4"/>
+<text x="423.1" y="243" font-size="11" fill="#59636e" text-anchor="start">5.8</text>
+<text x="166.2" y="269" font-size="12" fill="#1f2328" text-anchor="end">rust</text>
+<rect x="176.2" y="256" width="151.9" height="18" fill="#0072B2" rx="2"><title>rust: 5.8 (95% CI 2.8 to 9.4)</title></rect>
+<line x1="248.5" y1="265" x2="422.1" y2="265" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="248.5" y1="261" x2="248.5" y2="269" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="422.1" y1="261" x2="422.1" y2="269" stroke="#1f2328" stroke-width="1.4"/>
+<text x="430.1" y="269" font-size="11" fill="#59636e" text-anchor="start">5.8</text>
+<text x="166.2" y="295" font-size="12" fill="#1f2328" text-anchor="end">reinforcement learning</text>
+<rect x="176.2" y="282" width="149" height="18" fill="#0072B2" rx="2"><title>reinforcement learning: 5.7 (95% CI 2.5 to 9.2)</title></rect>
+<line x1="241.5" y1="291" x2="416.4" y2="291" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="241.5" y1="287" x2="241.5" y2="295" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="416.4" y1="287" x2="416.4" y2="295" stroke="#1f2328" stroke-width="1.4"/>
+<text x="424.4" y="295" font-size="11" fill="#59636e" text-anchor="start">5.7</text>
+<text x="166.2" y="321" font-size="12" fill="#1f2328" text-anchor="end">robotics</text>
+<rect x="176.2" y="308" width="149" height="18" fill="#0072B2" rx="2"><title>robotics: 5.7 (95% CI 2.9 to 9.1)</title></rect>
+<line x1="253" y1="317" x2="415.1" y2="317" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="253" y1="313" x2="253" y2="321" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="415.1" y1="313" x2="415.1" y2="321" stroke="#1f2328" stroke-width="1.4"/>
+<text x="423.1" y="321" font-size="11" fill="#59636e" text-anchor="start">5.7</text>
+<text x="166.2" y="347" font-size="12" fill="#1f2328" text-anchor="end">go</text>
+<rect x="176.2" y="334" width="130.2" height="18" fill="#0072B2" rx="2"><title>go: 5.0 (95% CI 2.2 to 8.3)</title></rect>
+<line x1="234.1" y1="343" x2="393.3" y2="343" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="234.1" y1="339" x2="234.1" y2="347" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="393.3" y1="339" x2="393.3" y2="347" stroke="#1f2328" stroke-width="1.4"/>
+<text x="401.3" y="347" font-size="11" fill="#59636e" text-anchor="start">5.0</text>
+<text x="166.2" y="373" font-size="12" fill="#1f2328" text-anchor="end">snowflake</text>
+<rect x="176.2" y="360" width="127.3" height="18" fill="#0072B2" rx="2"><title>snowflake: 4.9 (95% CI 2.4 to 7.6)</title></rect>
+<line x1="238.6" y1="369" x2="374.5" y2="369" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="238.6" y1="365" x2="238.6" y2="373" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="374.5" y1="365" x2="374.5" y2="373" stroke="#1f2328" stroke-width="1.4"/>
+<text x="382.5" y="373" font-size="11" fill="#59636e" text-anchor="start">4.9</text>
+<text x="166.2" y="399" font-size="12" fill="#1f2328" text-anchor="end">r</text>
+<rect x="176.2" y="386" width="120.2" height="18" fill="#0072B2" rx="2"><title>r: 4.6 (95% CI 1.8 to 7.7)</title></rect>
+<line x1="223.9" y1="395" x2="378.7" y2="395" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="223.9" y1="391" x2="223.9" y2="399" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="378.7" y1="391" x2="378.7" y2="399" stroke="#1f2328" stroke-width="1.4"/>
+<text x="386.7" y="399" font-size="11" fill="#59636e" text-anchor="start">4.6</text>
+<text x="166.2" y="425" font-size="12" fill="#1f2328" text-anchor="end">ai coding assistants</text>
+<rect x="176.2" y="412" width="115.8" height="18" fill="#0072B2" rx="2"><title>ai coding assistants: 4.4 (95% CI 1.7 to 7.5)</title></rect>
+<line x1="219.7" y1="421" x2="371.6" y2="421" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="219.7" y1="417" x2="219.7" y2="425" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="371.6" y1="417" x2="371.6" y2="425" stroke="#1f2328" stroke-width="1.4"/>
+<text x="379.6" y="425" font-size="11" fill="#59636e" text-anchor="start">4.4</text>
+<text x="166.2" y="451" font-size="12" fill="#1f2328" text-anchor="end">llm apis</text>
+<rect x="176.2" y="438" width="108.4" height="18" fill="#0072B2" rx="2"><title>llm apis: 4.1 (95% CI 1.7 to 6.9)</title></rect>
+<line x1="219.7" y1="447" x2="357.2" y2="447" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="219.7" y1="443" x2="219.7" y2="451" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="357.2" y1="443" x2="357.2" y2="451" stroke="#1f2328" stroke-width="1.4"/>
+<text x="365.2" y="451" font-size="11" fill="#59636e" text-anchor="start">4.1</text>
+<line x1="176.2" y1="64" x2="176.2" y2="460" stroke="#1f2328" stroke-width="1"/>
+<rect x="732.2" y="54" width="12" height="12" fill="#009E73" rx="2"></rect>
+<text x="750.2" y="64" font-size="11" fill="#59636e" text-anchor="start">strong</text>
+<rect x="620.3" y="54" width="12" height="12" fill="#E69F00" rx="2"></rect>
+<text x="638.3" y="64" font-size="11" fill="#59636e" text-anchor="start">partly have it</text>
+<rect x="515.2" y="54" width="12" height="12" fill="#0072B2" rx="2"></rect>
+<text x="533.2" y="64" font-size="11" fill="#59636e" text-anchor="start">don't have it</text>
+</svg>

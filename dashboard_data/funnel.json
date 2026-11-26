@@ -1,0 +1,98 @@
+{
+ "stages": [
+  "date",
+  "geo",
+  "title_include",
+  "title_exclude",
+  "yoe",
+  "healthcare",
+  "dedupe"
+ ],
+ "tracks": {
+  "A": {
+   "total": 27440,
+   "dropped": {
+    "date": 3369,
+    "geo": 5811,
+    "title_include": 17539,
+    "title_exclude": 396,
+    "yoe": 0,
+    "healthcare": 0,
+    "dedupe": 17
+   },
+   "kept": {
+    "internship": 55,
+    "main": 181,
+    "stretch": 72
+   },
+   "remaining": {
+    "date": 24071,
+    "geo": 18260,
+    "title_include": 721,
+    "title_exclude": 325,
+    "yoe": 325,
+    "healthcare": 325,
+    "dedupe": 308
+   },
+   "kept_total": 308
+  },
+  "B": {
+   "total": 27440,
+   "dropped": {
+    "date": 3369,
+    "geo": 5811,
+    "title_include": 18189,
+    "title_exclude": 16,
+    "yoe": 0,
+    "healthcare": 0,
+    "dedupe": 3
+   },
+   "kept": {
+    "internship": 6,
+    "main": 36,
+    "stretch": 10
+   },
+   "remaining": {
+    "date": 24071,
+    "geo": 18260,
+    "title_include": 71,
+    "title_exclude": 55,
+    "yoe": 55,
+    "healthcare": 55,
+    "dedupe": 52
+   },
+   "kept_total": 52
+  },
+  "C": {
+   "total": 27440,
+   "dropped": {
+    "date": 3369,
+    "geo": 5811,
+    "title_include": 16375,
+    "title_exclude": 1157,
+    "yoe": 0,
+    "healthcare": 0,
+    "dedupe": 43
+   },
+   "kept": {
+    "internship": 109,
+    "main": 349,
+    "stretch": 227
+   },
+   "remaining": {
+    "date": 24071,
+    "geo": 18260,
+    "title_include": 1885,
+    "title_exclude": 728,
+    "yoe": 728,
+    "healthcare": 728,
+    "dedupe": 685
+   },
+   "kept_total": 685
+  }
+ },
+ "corpus": {
+  "raw_postings": 27440,
+  "companies": 332
+ }
+}

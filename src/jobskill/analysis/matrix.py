@@ -169,6 +169,13 @@ def group_demand(inp: MatrixInput, cfg: dict, groups: dict[str, str], prefix: st
     return out, sizes
 
 
+def required_only_demand(inp: MatrixInput, pids: list[str] | None = None) -> dict[str, float]:
+    """Demand % counting ONLY postings that list the skill as required (preferred and unspecified count zero)."""
+    num, total = _aggregate(inp, {"required": 1.0, "preferred": 0.0, "unspecified": 0.0},
+                            list(inp.posting_ids if pids is None else pids))
+    return {skill: 100 * v / total for skill, v in num.items() if v > 0} if total else {}
+
+
 def attach_groups(rows: list[MatrixRow], *group_tables: dict[str, dict[str, float]]) -> list[str]:
     """Copy group demand onto the rows; returns the sorted list of group columns used."""
     cols: set[str] = set()

@@ -774,8 +774,14 @@ def cmd_gold_kappa(args, settings: Settings) -> int:
               f"| raw agreement {pa:.1%}" if pa is not None else "")
         print(f"  requirement kappa {kr:.3f} ({describe(kr)}) on {r['shared_pairs']} shared pairs"
               if kr is not None else f"  requirement kappa undefined ({r['shared_pairs']} shared pairs)")
+    import json
+
     out = settings.data_dir.parent / "reports" / "gold_disagreements.csv"
     out.parent.mkdir(exist_ok=True)
+    kappa_json = {"relabel_postings_done": len(both), "revision": rev,
+                  "headline": {k: v for k, v in results["pass-1 at first done (human only) vs pass 2"].items() if k != "disagreements"},
+                  "secondary": {k: v for k, v in results["pass-1 final (after edits) vs pass 2"].items() if k != "disagreements"}}
+    (out.parent / "gold_kappa.json").write_text(json.dumps(kappa_json, indent=1, default=str), encoding="utf-8")
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["posting_id", "skill", "in_pass1_first_done", "in_pass2", "req_pass1", "req_pass2"])
@@ -1283,13 +1289,13 @@ def _group_skills(mentions: list[dict], pids: set[str], dictionary, exclude: set
 
 def cmd_final_gaps(args, settings: Settings) -> int:
     from jobskill.analysis import cluster as cl
-    from jobskill.analysis.matrix import (attach_groups, base_rows, bootstrap, group_demand, prepare, write_matrix_csv,
-                                          write_meta)
+    from jobskill.analysis.matrix import (attach_groups, base_rows, bootstrap, group_demand, prepare,
+                                          required_only_demand, write_matrix_csv, write_meta)
     from jobskill.analysis.report import render_clusters_md, render_matrix_md
     from jobskill.analysis.sensitivity import build_variants, render_sensitivity_md, run_variants
     from jobskill.extract.e0 import E0Extractor
     from jobskill.extract.resolve import resolve_mentions
-    from jobskill.gap import PostingMeta
+    from jobskill.gap import HEALTHCARE_TYPES, PostingMeta
     from jobskill.process.pipeline import load_pipeline_config
     from jobskill.store import db
 
@@ -1338,7 +1344,11 @@ def cmd_final_gaps(args, settings: Settings) -> int:
         by_cluster, _ = group_demand(inp, cfg, res.assign, "cluster")
         geo = {p["posting_id"]: p["geo_bucket"] or "unplaced" for p in posts}
         by_geo, _ = group_demand(inp, cfg, geo, "geo", min_size=args.min_geo)
-        cols = attach_groups(rows, by_cluster, by_geo)
+        seg = {p["posting_id"]: "healthcare" if (p["employer_type"] in HEALTHCARE_TYPES or p["healthcare_flag"]) else "other"
+               for p in posts}
+        by_seg, _ = group_demand(inp, cfg, seg, "seg", min_size=5)
+        by_required = {skill: {"req:required_only": v} for skill, v in required_only_demand(inp).items()}
+        cols = attach_groups(rows, by_cluster, by_geo, by_seg, by_required)
         write_matrix_csv(exports / f"gap_matrix_{track}.csv", rows, cols)
         cluster_gaps = {c: base_rows(inp, truth, cfg, [p for p, cc in res.assign.items() if cc == c]) for c in res.sizes}
         (reports / f"gap_matrix_{track}.md").write_text(
@@ -1354,10 +1364,16 @@ def cmd_final_gaps(args, settings: Settings) -> int:
             report = run_variants(build_variants(metas, mentions, e0_mentions, dictionary, cfg), truth, top_n)
             (reports / f"sensitivity_{track}.md").write_text(render_sensitivity_md(track, tcfg.name, report), encoding="utf-8")
             robust = f"robust top-10: {len(report['robust'])}/10"
+            sens_info = {"robust": report["robust"], "fragile": report["fragile"], "results": report["results"]}
         else:
             robust = "sensitivity skipped"
+            sens_info = {}
         all_rows[track] = rows
-        meta[track] = {"n_postings": len(posts), "n_selected": n_selected, "coverage": coverage, "source": source}
+        meta[track] = {"name": tcfg.name, "n_postings": len(posts), "n_selected": n_selected, "coverage": coverage,
+                       "source": source, "n_healthcare": sum(1 for v in seg.values() if v == "healthcare"),
+                       "clusters": {"k": res.k, "weak": res.weak, "silhouettes": {str(k): v for k, v in res.silhouettes.items()},
+                                    "names": {c: cl.cluster_name(res, c) for c in res.sizes}, "sizes": res.sizes},
+                       "sensitivity": sens_info}
         for m in mentions:
             if m["posting_id"] in pids and m["canonical"] in dictionary.entries:
                 long_rows.append((m["posting_id"], track, m["canonical"], dictionary.category(m["canonical"]), "skill",
@@ -1443,6 +1459,125 @@ def cmd_real_hires(args, settings: Settings) -> int:
         wish = [r["skill"] for r in table if r["flag"] == "wish-list"][:5]
         hidden = [r["skill"] for r in table if r["flag"] == "hidden signal"][:5]
         print(f"Track {track}: {summ['n']} profiles | wish-list: {', '.join(wish) or '-'} | hidden signals: {', '.join(hidden) or '-'}")
+    return 0
+
+
+def cmd_build_report(args, settings: Settings) -> int:
+    import json
+    from datetime import date
+
+    import yaml
+
+    from jobskill.analysis.matrix import read_meta
+    from jobskill.dashboard import bundle as bd
+    from jobskill.dashboard import core as dcore
+    from jobskill.dashboard import docs as ddocs
+    from jobskill.dashboard import figures as dfigs
+    from jobskill.dashboard import summary as dsum
+    from jobskill.eval.audit import read_audit
+    from jobskill.process.pipeline import STAGES
+    from jobskill.store import db
+
+    root = settings.data_dir.parent
+    exports, reports = root / "exports", root / "reports"
+    gap_meta = read_meta(exports / "gap_meta.json")
+    sources = {p.stem.removeprefix("gap_matrix_"): p for p in sorted(exports.glob("gap_matrix_*.csv"))}
+    if not gap_meta or not sources:
+        print("no exports/gap_matrix_*.csv or gap_meta.json yet: run `final-gaps` first")
+        return 1
+    conn = db.connect(settings.db_path)
+    # ---- evaluation (optional pieces are skipped with a note) ----
+    ev_dir = reports / "eval" / "test"
+    metrics = json.loads((ev_dir / "eval_metrics.json").read_text(encoding="utf-8")) if (ev_dir / "eval_metrics.json").exists() else {}
+    audit_path = ev_dir / "hallucination_audit_e2.csv"
+    audit_rows = read_audit(audit_path) if audit_path.exists() else None
+    kappa_path = reports / "gold_kappa.json"
+    kappa = json.loads(kappa_path.read_text(encoding="utf-8")) if kappa_path.exists() else None
+    if not metrics:
+        print("note: no reports/eval/test/eval_metrics.json, so the Eval tab will be empty (run `eval-score --split test`)")
+    eval_json = bd.eval_bundle(metrics, audit_rows, kappa)
+    # ---- posting explorer: hand labels vs the E2 reader on the test postings ----
+    explorer: dict = {}
+    try:
+        cfg, dictionary, sample, _labels, gold, texts = _eval_context(settings, "test")
+        got = _eval_predictions(conn, "e2", sorted(gold), texts, dictionary, None, None) if gold else None
+        if got:
+            sets, meta_q = got[0], got[1]
+            info = {r["posting_id"]: {"title": r["title"], "company": r["company_id"], "track": r["track"], "url": r["url"]}
+                    for r in sample if r["split"] == "test"}
+            verdicts = {(r["posting_id"], r["skill"]): r["verdict"] for r in (audit_rows or []) if r.get("verdict")}
+            explorer = bd.explorer_bundle({p: info[p] for p in gold if p in info}, gold, sets, meta_q, verdicts)
+    except ConfigError as exc:
+        print(f"note: posting explorer skipped ({exc})")
+    if not explorer:
+        print("note: no explorer data (needs the gold labels and E2 extractions on this machine)")
+    # ---- funnel, projects, meta ----
+    corpus = db.corpus_counts(conn, settings.snapshot_date)
+    funnel = bd.funnel_bundle(db.funnel_counts(conn, settings.snapshot_date), STAGES, corpus)
+    raw_projects = (yaml.safe_load((settings.config_dir / "projects.yaml").read_text(encoding="utf-8")) or {}).get("projects", [])
+    meta = {"generated": date.today().isoformat(), "snapshot_date": settings.snapshot_date,
+            "source": next((m["source"] for m in gap_meta.values() if m.get("source")), ""), "tracks": gap_meta,
+            "mapped_share": next((m["coverage"] for m in gap_meta.values() if m.get("coverage") is not None), None),
+            "dictionary_skills": len(_dictionary(settings).entries), "corpus": corpus}
+    # ---- write both bundles (the public one is safe to deploy), then the docs ----
+    loaded = {}
+    for name, private in (("dashboard_data", False), ("dashboard_data_private", True)):
+        out = root / name
+        bd.write_bundle_dir(out, meta, eval_json, explorer, bd.projects_bundle(raw_projects), funnel, sources, private)
+        b = dcore.load_bundle(out)
+        texts_out = {"summary.md": dsum.build_summary(b, image_prefix=None, public=not private),
+                     "model_card.md": ddocs.model_card(b), "data_statement.md": ddocs.data_statement(b)}
+        for fname, text in texts_out.items():
+            (out / fname).write_text(text, encoding="utf-8")
+        loaded[private] = dcore.load_bundle(out)
+    docs_b = loaded[False] if args.public_docs else loaded[True]
+    docs_dir = root / "docs"
+    (docs_dir / "figures").mkdir(parents=True, exist_ok=True)
+    figs = dfigs.figure_set(docs_b, public=args.public_docs)
+    for old in (docs_dir / "figures").glob("*.svg"):
+        old.unlink()
+    for name, svg in figs.items():
+        (docs_dir / "figures" / name).write_text(svg, encoding="utf-8")
+    (docs_dir / "SUMMARY.md").write_text(dsum.build_summary(docs_b, image_prefix="figures/", public=args.public_docs), encoding="utf-8")
+    (docs_dir / "MODEL_CARD.md").write_text(ddocs.model_card(docs_b), encoding="utf-8")
+    (docs_dir / "DATA_STATEMENT.md").write_text(ddocs.data_statement(docs_b), encoding="utf-8")
+    print("dashboard_data/ (PUBLIC, safe to deploy) and dashboard_data_private/ (my ratings; gitignored) written")
+    print(f"docs/SUMMARY.md, docs/MODEL_CARD.md, docs/DATA_STATEMENT.md and {len(figs)} figures in docs/figures/ "
+          f"({'public' if args.public_docs else 'author'} view)")
+    print("run the dashboard:  streamlit run src/jobskill/dashboard/app.py")
+    return 0
+
+
+def cmd_build_space(args, settings: Settings) -> int:
+    import shutil
+
+    root = settings.data_dir.parent
+    pub = root / "dashboard_data"
+    if not (pub / "meta.json").exists():
+        print("no dashboard_data/ yet: run `build-report` first")
+        return 1
+    import json
+
+    if json.loads((pub / "meta.json").read_text(encoding="utf-8")).get("private"):
+        print("dashboard_data/ is marked private; refusing to build a Space from it")
+        return 1
+    out = Path(args.out) if args.out else root / "space"
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    src = Path(__file__).resolve().parent / "dashboard"
+    for name in ("app.py", "core.py", "charts.py", "summary.py", "figures.py"):
+        shutil.copy(src / name, out / name)
+    shutil.copytree(pub, out / "dashboard_data")
+    (out / "requirements.txt").write_text("streamlit>=1.30\n", encoding="utf-8")
+    (out / "README.md").write_text(
+        "---\ntitle: JobSkillEval\nemoji: 📊\ncolorFrom: blue\ncolorTo: green\nsdk: streamlit\napp_file: app.py\npinned: false\n---\n\n"
+        "# JobSkillEval dashboard\n\nWhich skills do entry-level tech and health-data postings ask for, and what is missing from "
+        "*your* skill set? Enter your own skills in the sidebar. Built from public job postings; see the project repository for the "
+        "pipeline, the evaluation of the AI reader, and the decisions log.\n", encoding="utf-8")
+    print(f"Space folder written to {out}")
+    print("deploy: create a Streamlit Space on huggingface.co, then")
+    print(f"  git clone https://huggingface.co/spaces/<you>/<space-name> ; copy the contents of {out} into it ; git add . ; git commit ; git push")
     return 0
 
 
@@ -1600,6 +1735,12 @@ def build_parser() -> argparse.ArgumentParser:
     rh = sub.add_parser("real-hires", help="compare hand-collected hire profiles with posting demand (optional)")
     rh.add_argument("--hires", help="default: data/manual/real_hires.csv")
     rh.set_defaults(fn=cmd_real_hires)
+    br = sub.add_parser("build-report", help="build the dashboard bundles, figures, plain-English summary, model card and data statement")
+    br.add_argument("--public-docs", action="store_true", help="make docs/ public too (no personal gap lists or project ranking)")
+    br.set_defaults(fn=cmd_build_report)
+    bs = sub.add_parser("build-space", help="copy the dashboard and the PUBLIC bundle into a Hugging Face Space folder")
+    bs.add_argument("--out", help="default: space/")
+    bs.set_defaults(fn=cmd_build_space)
     sub.add_parser("gold-load", help="load sample + completed labels into DuckDB").set_defaults(fn=cmd_gold_load)
     gns = sub.add_parser("gold-new-skills", help="gold skills missing from the dictionary, as an apply-aliases CSV")
     gns.add_argument("--split", choices=["dev", "test", "all"], default="dev",

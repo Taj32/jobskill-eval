@@ -110,3 +110,18 @@ def test_empty_and_tiny_inputs_do_not_crash():
     rows = base_rows(one, {}, CFG)
     bootstrap(one, rows, {}, CFG, n_boot=10)                                       # one posting: nothing to resample
     assert rows[0].demand_lo is None and rows[0].rank_stability is None
+
+
+def test_required_only_demand_counts_only_required_mentions_and_matches_a_hand_calculation():
+    from jobskill.analysis.matrix import required_only_demand
+    metas = [PostingMeta(f"p{i}") for i in range(4)]
+    mentions = [{"posting_id": "p0", "canonical": "python", "requirement": "required"},
+                {"posting_id": "p1", "canonical": "python", "requirement": "required"},
+                {"posting_id": "p2", "canonical": "python", "requirement": "preferred"},
+                {"posting_id": "p0", "canonical": "sql", "requirement": "preferred"},
+                {"posting_id": "p3", "canonical": "aws", "requirement": "unspecified"}]
+    inp = prepare(metas, mentions, D, CFG)
+    got = required_only_demand(inp)
+    assert got == {"python": pytest.approx(50.0)}                       # 2 of 4 postings require it; the rest count zero
+    assert required_only_demand(inp, ["p0"]) == {"python": pytest.approx(100.0)}
+    assert required_only_demand(prepare([], [], D, CFG)) == {}

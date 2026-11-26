@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="506" viewBox="0 0 820 506" role="img" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title>Role family B: the skills employers ask for most</title>
+<desc>Data Analyst (health-flavoured titles included; domain no longer required), 36 postings. Bars show 95% margins of error.</desc>
+<rect width="820" height="506" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Role family B: the skills employers ask for most</text>
+<text x="16" y="46" font-size="12" fill="#59636e" text-anchor="start">Data Analyst (health-flavoured titles included; domain no longer required), 36 postings. Bars show 95% margins of error.</text>
+<line x1="128.8" y1="64" x2="128.8" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="128.8" y="476" font-size="11" fill="#59636e" text-anchor="middle">0</text>
+<line x1="271.6" y1="64" x2="271.6" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="271.6" y="476" font-size="11" fill="#59636e" text-anchor="middle">20</text>
+<line x1="414.4" y1="64" x2="414.4" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="414.4" y="476" font-size="11" fill="#59636e" text-anchor="middle">40</text>
+<line x1="557.2" y1="64" x2="557.2" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="557.2" y="476" font-size="11" fill="#59636e" text-anchor="middle">60</text>
+<line x1="700" y1="64" x2="700" y2="460" stroke="#d8dee4" stroke-width="1"/>
+<text x="700" y="476" font-size="11" fill="#59636e" text-anchor="middle">80</text>
+<text x="414.4" y="498" font-size="12" fill="#59636e" text-anchor="middle">demand (weighted % of postings)</text>
+<text x="118.8" y="87" font-size="12" fill="#1f2328" text-anchor="end">python</text>
+<rect x="128.8" y="74" width="368.9" height="18" fill="#0072B2" rx="2"><title>python: 51.7 (95% CI 37.8 to 66.4)</title></rect>
+<line x1="398.5" y1="83" x2="602.8" y2="83" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="398.5" y1="79" x2="398.5" y2="87" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="602.8" y1="79" x2="602.8" y2="87" stroke="#1f2328" stroke-width="1.4"/>
+<text x="610.8" y="87" font-size="11" fill="#59636e" text-anchor="start">51.7</text>
+<text x="118.8" y="113" font-size="12" fill="#1f2328" text-anchor="end">sql</text>
+<rect x="128.8" y="100" width="368.9" height="18" fill="#0072B2" rx="2"><title>sql: 51.7 (95% CI 35.8 to 69.4)</title></rect>
+<line x1="384.6" y1="109" x2="624.6" y2="109" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="384.6" y1="105" x2="384.6" y2="113" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="624.6" y1="105" x2="624.6" y2="113" stroke="#1f2328" stroke-width="1.4"/>
+<text x="632.6" y="113" font-size="11" fill="#59636e" text-anchor="start">51.7</text>
+<text x="118.8" y="139" font-size="12" fill="#1f2328" text-anchor="end">tableau</text>
+<rect x="128.8" y="126" width="194.4" height="18" fill="#0072B2" rx="2"><title>tableau: 27.2 (95% CI 15.0 to 41.7)</title></rect>
+<line x1="235.9" y1="135" x2="426.3" y2="135" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="235.9" y1="131" x2="235.9" y2="139" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="426.3" y1="131" x2="426.3" y2="139" stroke="#1f2328" stroke-width="1.4"/>
+<text x="434.3" y="139" font-size="11" fill="#59636e" text-anchor="start">27.2</text>
+<text x="118.8" y="165" font-size="12" fill="#1f2328" text-anchor="end">excel</text>
+<rect x="128.8" y="152" width="166.6" height="18" fill="#0072B2" rx="2"><title>excel: 23.3 (95% CI 11.7 to 36.7)</title></rect>
+<line x1="212.1" y1="161" x2="390.6" y2="161" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="212.1" y1="157" x2="212.1" y2="165" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="390.6" y1="157" x2="390.6" y2="165" stroke="#1f2328" stroke-width="1.4"/>
+<text x="398.6" y="165" font-size="11" fill="#59636e" text-anchor="start">23.3</text>
+<text x="118.8" y="191" font-size="12" fill="#1f2328" text-anchor="end">power bi</text>
+<rect x="128.8" y="178" width="164.6" height="18" fill="#0072B2" rx="2"><title>power bi: 23.1 (95% CI 11.4 to 36.9)</title></rect>
+<line x1="210.1" y1="187" x2="392.6" y2="187" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="210.1" y1="183" x2="210.1" y2="191" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="392.6" y1="183" x2="392.6" y2="191" stroke="#1f2328" stroke-width="1.4"/>
+<text x="400.6" y="191" font-size="11" fill="#59636e" text-anchor="start">23.1</text>
+<text x="118.8" y="217" font-size="12" fill="#1f2328" text-anchor="end">looker</text>
+<rect x="128.8" y="204" width="148.7" height="18" fill="#0072B2" rx="2"><title>looker: 20.8 (95% CI 9.7 to 34.7)</title></rect>
+<line x1="198.2" y1="213" x2="376.7" y2="213" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="198.2" y1="209" x2="198.2" y2="217" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="376.7" y1="209" x2="376.7" y2="217" stroke="#1f2328" stroke-width="1.4"/>
+<text x="384.7" y="217" font-size="11" fill="#59636e" text-anchor="start">20.8</text>
+<text x="118.8" y="243" font-size="12" fill="#1f2328" text-anchor="end">r</text>
+<rect x="128.8" y="230" width="148.7" height="18" fill="#0072B2" rx="2"><title>r: 20.8 (95% CI 8.3 to 33.3)</title></rect>
+<line x1="188.3" y1="239" x2="366.8" y2="239" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="188.3" y1="235" x2="188.3" y2="243" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="366.8" y1="235" x2="366.8" y2="243" stroke="#1f2328" stroke-width="1.4"/>
+<text x="374.8" y="243" font-size="11" fill="#59636e" text-anchor="start">20.8</text>
+<text x="118.8" y="269" font-size="12" fill="#1f2328" text-anchor="end">pandas</text>
+<rect x="128.8" y="256" width="109.1" height="18" fill="#0072B2" rx="2"><title>pandas: 15.3 (95% CI 5.6 to 27.8)</title></rect>
+<line x1="168.5" y1="265" x2="327.1" y2="265" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="168.5" y1="261" x2="168.5" y2="269" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="327.1" y1="261" x2="327.1" y2="269" stroke="#1f2328" stroke-width="1.4"/>
+<text x="335.1" y="269" font-size="11" fill="#59636e" text-anchor="start">15.3</text>
+<text x="118.8" y="295" font-size="12" fill="#1f2328" text-anchor="end">microsoft office</text>
+<rect x="128.8" y="282" width="105.1" height="18" fill="#0072B2" rx="2"><title>microsoft office: 14.7 (95% CI 5.6 to 25.8)</title></rect>
+<line x1="168.5" y1="291" x2="313.2" y2="291" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="168.5" y1="287" x2="168.5" y2="295" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="313.2" y1="287" x2="313.2" y2="295" stroke="#1f2328" stroke-width="1.4"/>
+<text x="321.2" y="295" font-size="11" fill="#59636e" text-anchor="start">14.7</text>
+<text x="118.8" y="321" font-size="12" fill="#1f2328" text-anchor="end">aws</text>
+<rect x="128.8" y="308" width="79.3" height="18" fill="#0072B2" rx="2"><title>aws: 11.1 (95% CI 4.2 to 20.8)</title></rect>
+<line x1="158.6" y1="317" x2="277.5" y2="317" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="158.6" y1="313" x2="158.6" y2="321" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="277.5" y1="313" x2="277.5" y2="321" stroke="#1f2328" stroke-width="1.4"/>
+<text x="285.5" y="321" font-size="11" fill="#59636e" text-anchor="start">11.1</text>
+<text x="118.8" y="347" font-size="12" fill="#1f2328" text-anchor="end">bigquery</text>
+<rect x="128.8" y="334" width="79.3" height="18" fill="#0072B2" rx="2"><title>bigquery: 11.1 (95% CI 2.8 to 20.8)</title></rect>
+<line x1="148.6" y1="343" x2="277.5" y2="343" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="148.6" y1="339" x2="148.6" y2="347" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="277.5" y1="339" x2="277.5" y2="347" stroke="#1f2328" stroke-width="1.4"/>
+<text x="285.5" y="347" font-size="11" fill="#59636e" text-anchor="start">11.1</text>
+<text x="118.8" y="373" font-size="12" fill="#1f2328" text-anchor="end">google cloud</text>
+<rect x="128.8" y="360" width="79.3" height="18" fill="#0072B2" rx="2"><title>google cloud: 11.1 (95% CI 2.8 to 20.8)</title></rect>
+<line x1="148.6" y1="369" x2="277.5" y2="369" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="148.6" y1="365" x2="148.6" y2="373" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="277.5" y1="365" x2="277.5" y2="373" stroke="#1f2328" stroke-width="1.4"/>
+<text x="285.5" y="373" font-size="11" fill="#59636e" text-anchor="start">11.1</text>
+<text x="118.8" y="399" font-size="12" fill="#1f2328" text-anchor="end">c++</text>
+<rect x="128.8" y="386" width="59.5" height="18" fill="#0072B2" rx="2"><title>c++: 8.3 (95% CI 0.0 to 19.4)</title></rect>
+<line x1="128.8" y1="395" x2="267.6" y2="395" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="128.8" y1="391" x2="128.8" y2="399" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="267.6" y1="391" x2="267.6" y2="399" stroke="#1f2328" stroke-width="1.4"/>
+<text x="275.6" y="399" font-size="11" fill="#59636e" text-anchor="start">8.3</text>
+<text x="118.8" y="425" font-size="12" fill="#1f2328" text-anchor="end">jupyter</text>
+<rect x="128.8" y="412" width="59.5" height="18" fill="#0072B2" rx="2"><title>jupyter: 8.3 (95% CI 1.4 to 18.1)</title></rect>
+<line x1="138.7" y1="421" x2="257.7" y2="421" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="138.7" y1="417" x2="138.7" y2="425" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="257.7" y1="417" x2="257.7" y2="425" stroke="#1f2328" stroke-width="1.4"/>
+<text x="265.7" y="425" font-size="11" fill="#59636e" text-anchor="start">8.3</text>
+<text x="118.8" y="451" font-size="12" fill="#1f2328" text-anchor="end">statistics</text>
+<rect x="128.8" y="438" width="59.5" height="18" fill="#0072B2" rx="2"><title>statistics: 8.3 (95% CI 1.4 to 16.7)</title></rect>
+<line x1="138.7" y1="447" x2="247.8" y2="447" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="138.7" y1="443" x2="138.7" y2="451" stroke="#1f2328" stroke-width="1.4"/>
+<line x1="247.8" y1="443" x2="247.8" y2="451" stroke="#1f2328" stroke-width="1.4"/>
+<text x="255.8" y="451" font-size="11" fill="#59636e" text-anchor="start">8.3</text>
+<line x1="128.8" y1="64" x2="128.8" y2="460" stroke="#1f2328" stroke-width="1"/>
+</svg>

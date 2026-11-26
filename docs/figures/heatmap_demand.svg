@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="421.1" height="440" viewBox="0 0 421.1 440" role="img" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title>Which skills matter in which role family</title>
+<desc>Weighted % of postings asking for each skill (darker = more)</desc>
+<rect width="421.1" height="440" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Which skills matter in which role family</text>
+<text x="16" y="46" font-size="12" fill="#59636e" text-anchor="start">Weighted % of postings asking for each skill (darker = more)</text>
+<text x="127.7" y="68" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">Role family A</text>
+<text x="219.7" y="68" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">Role family B</text>
+<text x="311.7" y="68" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">Role family C</text>
+<text x="71.7" y="95" font-size="12" fill="#1f2328" text-anchor="end">python</text>
+<rect x="82.7" y="79" width="90" height="24" fill="#0072b2"><title>python / Role family A: 75</title></rect>
+<text x="127.7" y="95" font-size="11" fill="#ffffff" text-anchor="middle">75</text>
+<rect x="174.7" y="79" width="90" height="24" fill="#4f9eca"><title>python / Role family B: 52</title></rect>
+<text x="219.7" y="95" font-size="11" fill="#ffffff" text-anchor="middle">52</text>
+<rect x="266.7" y="79" width="90" height="24" fill="#53a0cb"><title>python / Role family C: 51</title></rect>
+<text x="311.7" y="95" font-size="11" fill="#ffffff" text-anchor="middle">51</text>
+<text x="71.7" y="121" font-size="12" fill="#1f2328" text-anchor="end">sql</text>
+<rect x="82.7" y="105" width="90" height="24" fill="#b8d8ea"><title>sql / Role family A: 21</title></rect>
+<text x="127.7" y="121" font-size="11" fill="#1f2328" text-anchor="middle">21</text>
+<rect x="174.7" y="105" width="90" height="24" fill="#4f9eca"><title>sql / Role family B: 52</title></rect>
+<text x="219.7" y="121" font-size="11" fill="#ffffff" text-anchor="middle">52</text>
+<rect x="266.7" y="105" width="90" height="24" fill="#d8eaf3"><title>sql / Role family C: 11</title></rect>
+<text x="311.7" y="121" font-size="11" fill="#1f2328" text-anchor="middle">11</text>
+<text x="71.7" y="147" font-size="12" fill="#1f2328" text-anchor="end">c++</text>
+<rect x="82.7" y="131" width="90" height="24" fill="#c6dfee"><title>c++ / Role family A: 17</title></rect>
+<text x="127.7" y="147" font-size="11" fill="#1f2328" text-anchor="middle">17</text>
+<rect x="174.7" y="131" width="90" height="24" fill="#e3eff6"><title>c++ / Role family B: 8</title></rect>
+<text x="219.7" y="147" font-size="11" fill="#1f2328" text-anchor="middle">8</text>
+<rect x="266.7" y="131" width="90" height="24" fill="#9cc8e1"><title>c++ / Role family C: 29</title></rect>
+<text x="311.7" y="147" font-size="11" fill="#1f2328" text-anchor="middle">29</text>
+<text x="71.7" y="173" font-size="12" fill="#1f2328" text-anchor="end">pytorch</text>
+<rect x="82.7" y="157" width="90" height="24" fill="#a0cbe2"><title>pytorch / Role family A: 28</title></rect>
+<text x="127.7" y="173" font-size="11" fill="#1f2328" text-anchor="middle">28</text>
+<rect x="174.7" y="157" width="90" height="24" fill="#f6f8fa"></rect>
+<rect x="266.7" y="157" width="90" height="24" fill="#f6fafc"><title>pytorch / Role family C: 3</title></rect>
+<text x="311.7" y="173" font-size="11" fill="#1f2328" text-anchor="middle">3</text>
+<text x="71.7" y="199" font-size="12" fill="#1f2328" text-anchor="end">tableau</text>
+<rect x="82.7" y="183" width="90" height="24" fill="#eff6fa"><title>tableau / Role family A: 5</title></rect>
+<text x="127.7" y="199" font-size="11" fill="#1f2328" text-anchor="middle">5</text>
+<rect x="174.7" y="183" width="90" height="24" fill="#a2cce3"><title>tableau / Role family B: 27</title></rect>
+<text x="219.7" y="199" font-size="11" fill="#1f2328" text-anchor="middle">27</text>
+<rect x="266.7" y="183" width="90" height="24" fill="#fdfefe"><title>tableau / Role family C: 1</title></rect>
+<text x="311.7" y="199" font-size="11" fill="#1f2328" text-anchor="middle">1</text>
+<text x="71.7" y="225" font-size="12" fill="#1f2328" text-anchor="end">excel</text>
+<rect x="82.7" y="209" width="90" height="24" fill="#fdfefe"><title>excel / Role family A: 1</title></rect>
+<text x="127.7" y="225" font-size="11" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="174.7" y="209" width="90" height="24" fill="#b0d3e7"><title>excel / Role family B: 23</title></rect>
+<text x="219.7" y="225" font-size="11" fill="#1f2328" text-anchor="middle">23</text>
+<rect x="266.7" y="209" width="90" height="24" fill="#fefeff"><title>excel / Role family C: 0</title></rect>
+<text x="311.7" y="225" font-size="11" fill="#1f2328" text-anchor="middle">0</text>
+<text x="71.7" y="251" font-size="12" fill="#1f2328" text-anchor="end">power bi</text>
+<rect x="82.7" y="235" width="90" height="24" fill="#f4f9fc"><title>power bi / Role family A: 3</title></rect>
+<text x="127.7" y="251" font-size="11" fill="#1f2328" text-anchor="middle">3</text>
+<rect x="174.7" y="235" width="90" height="24" fill="#b0d4e7"><title>power bi / Role family B: 23</title></rect>
+<text x="219.7" y="251" font-size="11" fill="#1f2328" text-anchor="middle">23</text>
+<rect x="266.7" y="235" width="90" height="24" fill="#fdfefe"><title>power bi / Role family C: 1</title></rect>
+<text x="311.7" y="251" font-size="11" fill="#1f2328" text-anchor="middle">1</text>
+<text x="71.7" y="277" font-size="12" fill="#1f2328" text-anchor="end">aws</text>
+<rect x="82.7" y="261" width="90" height="24" fill="#d4e7f2"><title>aws / Role family A: 13</title></rect>
+<text x="127.7" y="277" font-size="11" fill="#1f2328" text-anchor="middle">13</text>
+<rect x="174.7" y="261" width="90" height="24" fill="#d9eaf4"><title>aws / Role family B: 11</title></rect>
+<text x="219.7" y="277" font-size="11" fill="#1f2328" text-anchor="middle">11</text>
+<rect x="266.7" y="261" width="90" height="24" fill="#b6d6e9"><title>aws / Role family C: 22</title></rect>
+<text x="311.7" y="277" font-size="11" fill="#1f2328" text-anchor="middle">22</text>
+<text x="71.7" y="303" font-size="12" fill="#1f2328" text-anchor="end">looker</text>
+<rect x="82.7" y="287" width="90" height="24" fill="#fafcfe"><title>looker / Role family A: 1</title></rect>
+<text x="127.7" y="303" font-size="11" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="174.7" y="287" width="90" height="24" fill="#b8d8ea"><title>looker / Role family B: 21</title></rect>
+<text x="219.7" y="303" font-size="11" fill="#1f2328" text-anchor="middle">21</text>
+<rect x="266.7" y="287" width="90" height="24" fill="#fdfefe"><title>looker / Role family C: 1</title></rect>
+<text x="311.7" y="303" font-size="11" fill="#1f2328" text-anchor="middle">1</text>
+<text x="71.7" y="329" font-size="12" fill="#1f2328" text-anchor="end">typescript</text>
+<rect x="82.7" y="313" width="90" height="24" fill="#e1eef6"><title>typescript / Role family A: 9</title></rect>
+<text x="127.7" y="329" font-size="11" fill="#1f2328" text-anchor="middle">9</text>
+<rect x="174.7" y="313" width="90" height="24" fill="#f6f8fa"></rect>
+<rect x="266.7" y="313" width="90" height="24" fill="#c1ddec"><title>typescript / Role family C: 18</title></rect>
+<text x="311.7" y="329" font-size="11" fill="#1f2328" text-anchor="middle">18</text>
+<text x="71.7" y="355" font-size="12" fill="#1f2328" text-anchor="end">go</text>
+<rect x="82.7" y="339" width="90" height="24" fill="#eef6fa"><title>go / Role family A: 5</title></rect>
+<text x="127.7" y="355" font-size="11" fill="#1f2328" text-anchor="middle">5</text>
+<rect x="174.7" y="339" width="90" height="24" fill="#fcfdfe"><title>go / Role family B: 1</title></rect>
+<text x="219.7" y="355" font-size="11" fill="#1f2328" text-anchor="middle">1</text>
+<rect x="266.7" y="339" width="90" height="24" fill="#c2deed"><title>go / Role family C: 18</title></rect>
+<text x="311.7" y="355" font-size="11" fill="#1f2328" text-anchor="middle">18</text>
+<text x="71.7" y="381" font-size="12" fill="#1f2328" text-anchor="end">java</text>
+<rect x="82.7" y="365" width="90" height="24" fill="#e8f3f8"><title>java / Role family A: 7</title></rect>
+<text x="127.7" y="381" font-size="11" fill="#1f2328" text-anchor="middle">7</text>
+<rect x="174.7" y="365" width="90" height="24" fill="#f6f8fa"></rect>
+<rect x="266.7" y="365" width="90" height="24" fill="#c4deed"><title>java / Role family C: 17</title></rect>
+<text x="311.7" y="381" font-size="11" fill="#1f2328" text-anchor="middle">17</text>
+<text x="71.7" y="407" font-size="12" fill="#1f2328" text-anchor="end">llms</text>
+<rect x="82.7" y="391" width="90" height="24" fill="#c6dfee"><title>llms / Role family A: 17</title></rect>
+<text x="127.7" y="407" font-size="11" fill="#1f2328" text-anchor="middle">17</text>
+<rect x="174.7" y="391" width="90" height="24" fill="#f3f8fb"><title>llms / Role family B: 4</title></rect>
+<text x="219.7" y="407" font-size="11" fill="#1f2328" text-anchor="middle">4</text>
+<rect x="266.7" y="391" width="90" height="24" fill="#f3f8fb"><title>llms / Role family C: 4</title></rect>
+<text x="311.7" y="407" font-size="11" fill="#1f2328" text-anchor="middle">4</text>
+</svg>

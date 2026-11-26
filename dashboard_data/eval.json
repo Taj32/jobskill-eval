@@ -1,0 +1,615 @@
+{
+ "split": "test",
+ "extractors": {
+  "e0": {
+   "label": "E0 keyword search",
+   "version": "keyword/e0_8edc13d6",
+   "open": {
+    "precision": 0.7111984282907662,
+    "recall": 0.3497584541062802,
+    "f1": 0.4689119170984456,
+    "macro_f1": 0.7995440580201537,
+    "req_acc": 0.6215469613259669,
+    "n_gold": 1035,
+    "n_pred": 509,
+    "tp": 362,
+    "fp": 147,
+    "fn": 673,
+    "ci": {
+     "precision": [
+      0.6422594142259415,
+      0.768370607028754
+     ],
+     "recall": [
+      0.2947019867549669,
+      0.4052547770700637
+     ],
+     "f1": [
+      0.4069591527987897,
+      0.5284552845528455
+     ],
+     "req_acc": [
+      0.5342019543973942,
+      0.6961538461538461
+     ]
+    }
+   },
+   "closed": {
+    "precision": 0.7111984282907662,
+    "recall": 0.9329896907216495,
+    "f1": 0.8071348940914158,
+    "macro_f1": 0.7995440580201537,
+    "req_acc": 0.6215469613259669,
+    "n_gold": 388,
+    "n_pred": 509,
+    "tp": 362,
+    "fp": 147,
+    "fn": 26,
+    "ci": {
+     "precision": [
+      0.6422594142259415,
+      0.768370607028754
+     ],
+     "recall": [
+      0.8973684210526316,
+      0.9576271186440678
+     ],
+     "f1": [
+      0.7515923566878981,
+      0.8483245149911817
+     ],
+     "req_acc": [
+      0.5342019543973942,
+      0.6961538461538461
+     ]
+    }
+   },
+   "evidence_fail": null,
+   "evidence_items": null,
+   "unsupported": 0.2888015717092338,
+   "latency_s_per_1000": 66.61287999995693,
+   "usd_per_1000": 0.0,
+   "tokens_in": 0.0,
+   "most_missed": [
+    [
+     "new:data analysis",
+     12
+    ],
+    [
+     "c",
+     5
+    ],
+    [
+     "new:automation",
+     4
+    ],
+    [
+     "new:report",
+     4
+    ],
+    [
+     "new:word",
+     4
+    ],
+    [
+     "new:bachelor s degree in computer science",
+     3
+    ],
+    [
+     "r",
+     3
+    ],
+    [
+     "new:data product",
+     3
+    ],
+    [
+     "new:full stack development",
+     2
+    ],
+    [
+     "new:process improvement",
+     2
+    ]
+   ],
+   "most_over_extracted": [
+    [
+     "machine learning",
+     11
+    ],
+    [
+     "databases",
+     9
+    ],
+    [
+     "system design",
+     9
+    ],
+    [
+     "data science",
+     9
+    ],
+    [
+     "optimization",
+     9
+    ],
+    [
+     "clarity",
+     6
+    ],
+    [
+     "data engineering",
+     6
+    ],
+    [
+     "unit testing",
+     6
+    ],
+    [
+     "statistics",
+     5
+    ],
+    [
+     "data structures and algorithms",
+     5
+    ]
+   ],
+   "req_confusion": {
+    "required": {
+     "preferred": 25,
+     "unspecified": 27,
+     "required": 106
+    },
+    "preferred": {
+     "required": 38,
+     "preferred": 88,
+     "unspecified": 12
+    },
+    "unspecified": {
+     "required": 26,
+     "preferred": 9,
+     "unspecified": 31
+    }
+   }
+  },
+  "e2": {
+   "label": "E2 language model (zero-shot)",
+   "version": "ollama:gpt-oss:20b / e2_v2",
+   "open": {
+    "precision": 0.8615023474178404,
+    "recall": 0.3545893719806763,
+    "f1": 0.5023956194387406,
+    "macro_f1": 0.8486864161891132,
+    "req_acc": 0.7329700272479565,
+    "n_gold": 1035,
+    "n_pred": 426,
+    "tp": 367,
+    "fp": 59,
+    "fn": 668,
+    "ci": {
+     "precision": [
+      0.7975903614457831,
+      0.9142156862745098
+     ],
+     "recall": [
+      0.29933269780743565,
+      0.4075091575091575
+     ],
+     "f1": [
+      0.44144144144144143,
+      0.5573272589217919
+     ],
+     "req_acc": [
+      0.631578947368421,
+      0.8213058419243986
+     ]
+    }
+   },
+   "closed": {
+    "precision": 0.9306569343065694,
+    "recall": 0.6572164948453608,
+    "f1": 0.770392749244713,
+    "macro_f1": 0.8486864161891132,
+    "req_acc": 0.7176470588235294,
+    "n_gold": 388,
+    "n_pred": 274,
+    "tp": 255,
+    "fp": 19,
+    "fn": 133,
+    "ci": {
+     "precision": [
+      0.8697318007662835,
+      0.975177304964539
+     ],
+     "recall": [
+      0.6022408963585434,
+      0.7094017094017094
+     ],
+     "f1": [
+      0.7217537942664418,
+      0.8118518518518518
+     ],
+     "req_acc": [
+      0.6130653266331658,
+      0.8064516129032258
+     ]
+    }
+   },
+   "evidence_fail": 0.05470459518599562,
+   "evidence_items": 457,
+   "unsupported": 0.13849765258215962,
+   "latency_s_per_1000": 8434.819792500275,
+   "usd_per_1000": 0.376655625,
+   "tokens_in": 1873.475,
+   "most_missed": [
+    [
+     "new:data analysis",
+     11
+    ],
+    [
+     "unit testing",
+     8
+    ],
+    [
+     "data pipelines",
+     8
+    ],
+    [
+     "data visualization",
+     7
+    ],
+    [
+     "llms",
+     6
+    ],
+    [
+     "machine learning",
+     6
+    ],
+    [
+     "data quality",
+     6
+    ],
+    [
+     "statistics",
+     6
+    ],
+    [
+     "data structures and algorithms",
+     5
+    ],
+    [
+     "data warehousing",
+     5
+    ]
+   ],
+   "most_over_extracted": [
+    [
+     "looker",
+     2
+    ],
+    [
+     "llms",
+     2
+    ],
+    [
+     ".net",
+     1
+    ],
+    [
+     "new:web and mobile application development",
+     1
+    ],
+    [
+     "new:prompting skill",
+     1
+    ],
+    [
+     "python",
+     1
+    ],
+    [
+     "javascript",
+     1
+    ],
+    [
+     "sql",
+     1
+    ],
+    [
+     "new:retool",
+     1
+    ],
+    [
+     "salesforce",
+     1
+    ]
+   ],
+   "req_confusion": {
+    "required": {
+     "preferred": 9,
+     "required": 103,
+     "unspecified": 16
+    },
+    "preferred": {
+     "preferred": 154,
+     "required": 28,
+     "unspecified": 11
+    },
+    "unspecified": {
+     "preferred": 7,
+     "required": 27,
+     "unspecified": 12
+    }
+   }
+  },
+  "e3": {
+   "label": "E3 language model (few-shot)",
+   "version": "ollama:gpt-oss:20b / e2_v2+e3_v1+k3+ollama",
+   "open": {
+    "precision": 0.878345498783455,
+    "recall": 0.34879227053140094,
+    "f1": 0.49930843706777317,
+    "macro_f1": 0.7997829167470447,
+    "req_acc": 0.7451523545706371,
+    "n_gold": 1035,
+    "n_pred": 411,
+    "tp": 361,
+    "fp": 50,
+    "fn": 674,
+    "ci": {
+     "precision": [
+      0.8043478260869565,
+      0.9376443418013857
+     ],
+     "recall": [
+      0.3037249283667622,
+      0.39138755980861245
+     ],
+     "f1": [
+      0.4444444444444444,
+      0.5481798715203426
+     ],
+     "req_acc": [
+      0.6456456456456456,
+      0.8283378746594006
+     ]
+    }
+   },
+   "closed": {
+    "precision": 0.9429657794676806,
+    "recall": 0.6391752577319587,
+    "f1": 0.7619047619047619,
+    "macro_f1": 0.7997829167470447,
+    "req_acc": 0.7459677419354839,
+    "n_gold": 388,
+    "n_pred": 263,
+    "tp": 248,
+    "fp": 15,
+    "fn": 140,
+    "ci": {
+     "precision": [
+      0.8844444444444445,
+      0.9850746268656716
+     ],
+     "recall": [
+      0.5741935483870968,
+      0.7009646302250804
+     ],
+     "f1": [
+      0.7057057057057057,
+      0.8123167155425219
+     ],
+     "req_acc": [
+      0.6462264150943396,
+      0.83125
+     ]
+    }
+   },
+   "evidence_fail": 0.08533916849015317,
+   "evidence_items": 457,
+   "unsupported": 0.12165450121654497,
+   "latency_s_per_1000": 8051.570185000037,
+   "usd_per_1000": 0.620536875,
+   "tokens_in": 5771.325,
+   "most_missed": [
+    [
+     "new:data analysis",
+     11
+    ],
+    [
+     "unit testing",
+     7
+    ],
+    [
+     "statistics",
+     7
+    ],
+    [
+     "machine learning",
+     6
+    ],
+    [
+     "data visualization",
+     6
+    ],
+    [
+     "data pipelines",
+     5
+    ],
+    [
+     "data structures and algorithms",
+     5
+    ],
+    [
+     "data quality",
+     5
+    ],
+    [
+     "data warehousing",
+     5
+    ],
+    [
+     "deep learning",
+     4
+    ]
+   ],
+   "most_over_extracted": [
+    [
+     "looker",
+     2
+    ],
+    [
+     "llms",
+     2
+    ],
+    [
+     ".net",
+     1
+    ],
+    [
+     "new:web and mobile application development",
+     1
+    ],
+    [
+     "new:prompting skill",
+     1
+    ],
+    [
+     "python",
+     1
+    ],
+    [
+     "javascript",
+     1
+    ],
+    [
+     "sql",
+     1
+    ],
+    [
+     "new:retool",
+     1
+    ],
+    [
+     "salesforce",
+     1
+    ]
+   ],
+   "req_confusion": {
+    "required": {
+     "preferred": 5,
+     "required": 119,
+     "unspecified": 4
+    },
+    "preferred": {
+     "preferred": 141,
+     "required": 27,
+     "unspecified": 4
+    },
+    "unspecified": {
+     "preferred": 9,
+     "required": 43,
+     "unspecified": 9
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "e0": {
+   "spearman": 0.734770720169263,
+   "jaccard": 0.5384615384615384,
+   "spearman_ci": [
+    0.6373461281311006,
+    0.766323414541555
+   ],
+   "jaccard_ci": [
+    0.42857142857142855,
+    0.6666666666666666
+   ]
+  },
+  "e2": {
+   "spearman": 0.7412690112861494,
+   "jaccard": 0.5384615384615384,
+   "spearman_ci": [
+    0.6215637758997012,
+    0.781260082520711
+   ],
+   "jaccard_ci": [
+    0.36363636363636365,
+    0.6666666666666666
+   ]
+  },
+  "e3": {
+   "spearman": 0.6833716767997122,
+   "jaccard": 0.5384615384615384,
+   "spearman_ci": [
+    0.543899505350568,
+    0.7560561499793466
+   ],
+   "jaccard_ci": [
+    0.36363636363636365,
+    0.6216216216216216
+   ]
+  }
+ },
+ "audit": {
+  "extractor": "e2",
+  "sampled": 30,
+  "judged": 30,
+  "false_positives_total": 59,
+  "true_positives": 367,
+  "counts": {
+   "gold_miss": 24,
+   "normalization_error": 3,
+   "not_a_skill": 2,
+   "truly_absent": 1
+  },
+  "shares": {
+   "gold_miss": 0.8,
+   "normalization_error": 0.1,
+   "not_a_skill": 0.06666666666666667,
+   "truly_absent": 0.03333333333333333
+  },
+  "ci": {
+   "gold_miss": [
+    0.6269395261897256,
+    0.9049502189759876
+   ],
+   "normalization_error": [
+    0.03459925995971615,
+    0.25621441315266624
+   ],
+   "not_a_skill": [
+    0.01847663532769335,
+    0.21323817721072091
+   ],
+   "truly_absent": [
+    0.0059084379948573795,
+    0.16670751396958874
+   ]
+  },
+  "labels": {
+   "gold_miss": "Posting names it; my labels missed it",
+   "normalization_error": "Wording or mapping mismatch",
+   "not_a_skill": "Named, but not a skill",
+   "truly_absent": "Not in the posting at all"
+  },
+  "supported_share": 0.9,
+  "supported_ci": [
+   0.7437855868473339,
+   0.9654007400402839
+  ],
+  "precision_measured": 0.8615023474178404,
+  "precision_if_supported_correct": 0.9861502347417841,
+  "fabrication_share_of_all_predictions": 0.004616588419405321,
+  "fabrication_ci_of_all_predictions": [
+   0.0008183047927149891,
+   0.02308859935259562
+  ]
+ },
+ "kappa": null,
+ "n_postings": 40,
+ "n_gold_pairs": 1035,
+ "gold_in_dictionary": 0.3748792270531401
+}

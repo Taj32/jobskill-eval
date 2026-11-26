@@ -65,3 +65,15 @@ def test_bad_snapshot_dates_are_refused_before_any_sql_runs(tmp_path):
     conn = seeded()
     with pytest.raises(ValueError):
         db.export_postings_parquet(conn, "2026-11-24'; DROP TABLE postings; --", tmp_path / "x.parquet")
+
+
+def test_funnel_and_corpus_counts_for_the_report():
+    conn = seeded()
+    conn.execute("INSERT INTO postings_raw (posting_id, snapshot_date, company_id) VALUES ('p1', DATE '2026-11-24', 'c1'), "
+                 "('p2', DATE '2026-11-24', 'c2'), ('p9', DATE '2026-11-24', 'c2'), ('old', DATE '2026-01-01', 'c3')")
+    counts = db.funnel_counts(conn, "2026-11-24")
+    by = {(t, stage, stratum): n for t, stage, stratum, n in counts}
+    assert by[("A", "kept", "main")] == 3 and by[("A", "kept", "stretch")] == 1 and by[("A", "title", "main")] == 1
+    assert sum(by.values()) == 5 and db.funnel_counts(conn, "1999-01-01") == []
+    assert db.corpus_counts(conn, "2026-11-24") == {"raw_postings": 3, "companies": 2}
+    assert db.corpus_counts(conn, "1999-01-01") == {"raw_postings": 0, "companies": 0}
