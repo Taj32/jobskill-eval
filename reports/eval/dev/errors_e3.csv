@@ -1,0 +1,41 @@
+kind,skill,postings
+missed,new:data analysis,5
+missed,data visualization,4
+missed,code review,3
+missed,data quality,3
+missed,new:data labeling,3
+missed,new:software engineering,2
+missed,new:evaluation framework,2
+missed,new:tool,2
+missed,new:reliability,2
+missed,new:debugging,2
+missed,new:report,2
+missed,new:computer science,2
+missed,new:reporting,2
+missed,new:required python,1
+missed,new:function calling,1
+missed,new:structured output,1
+missed,prompt engineering,1
+missed,new:retrieval augmented workflow,1
+missed,new:evaluation criteria,1
+missed,new:test harnesse,1
+over_extracted,python,1
+over_extracted,new:protein language model,1
+over_extracted,new:microscopy dataset,1
+over_extracted,new:gnc,1
+over_extracted,new:fpga,1
+over_extracted,new:hil,1
+over_extracted,new:simulation,1
+over_extracted,agile,1
+over_extracted,new:web application,1
+over_extracted,openai api,1
+over_extracted,llm apis,1
+over_extracted,new:evaluation framework,1
+over_extracted,new:gpu cluster,1
+over_extracted,new:petabytes of data,1
+over_extracted,new:data strategy,1
+over_extracted,new:cloud migration,1
+over_extracted,new:modernization,1
+over_extracted,new:large ml model,1
+over_extracted,dynamodb,1
+over_extracted,new:widesurf,1

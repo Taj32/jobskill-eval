@@ -387,6 +387,13 @@ def cmd_build_dictionary(args, settings: Settings) -> int:
     print("by category:", ", ".join(f"{k} {v}" for k, v in sorted(cats.items())))
     if len(ids) < 300:
         print("note: spec target is 300-500 skills; grow it from reports/unmatched_surfaces.csv")
+    from jobskill.extract.dictionary_edit import junk_aliases
+
+    junk = junk_aliases(dictionary)
+    if junk:
+        print(f"WARNING: {len(junk)} alias(es) are made only of generic words and will create false matches. Remove each:")
+        for alias, canon in junk:
+            print(f'  python -m jobskill.cli remove-alias "{alias}"      (currently maps to {canon})')
     truth = db.load_truth_have(conn)
     missing = sorted(t for t in truth if t not in dictionary.entries)
     if missing:
@@ -624,9 +631,11 @@ def cmd_apply_aliases(args, settings: Settings) -> int:
     print(f"{'(dry run) ' if args.dry_run else ''}{len(res['aliases_added'])} aliases added, "
           f"{len(res['created'])} new skills ({', '.join(res['created'][:12])}{'...' if len(res['created']) > 12 else ''}), "
           f"{res['skipped_blank']} rows left blank; dictionary now {res['total_skills']} skills")
-    if args.dry_run:
-        for surface, target in res["aliases_added"][:40]:
-            print(f"   {surface!r} -> {target}")
+    for surface, target in res["aliases_added"][:40]:
+        print(f"   {surface!r} -> {target}")
+    if res["rejected_junk"]:
+        print(f"refused {len(res['rejected_junk'])} junk alias(es) made only of generic words: "
+              + ", ".join(repr(a) for a, _ in res["rejected_junk"][:8]))
     if res["from_suggestions"]:
         print(f"{res['from_suggestions']} rows came from the `suggested` column")
     if not args.dry_run:
@@ -702,6 +711,13 @@ def cmd_gold_status(args, settings: Settings) -> int:
              and not labels.get((r["posting_id"], p))]
     if empty:
         print(f"note: {len(empty)} postings were marked done with ZERO skills: {empty[:5]}")
+    from jobskill.gold.labels import revision_summary
+
+    rev = revision_summary(store.events(), 1)
+    if rev["postings_with_changes"] or rev["reopen_events"]:
+        print(f"revisions after first 'done' (pass 1): {rev['postings_with_changes']} postings, +{rev['skills_added']} "
+              f"added, -{rev['skills_removed']} removed, {rev['requirement_changed']} level changes, "
+              f"{rev['reopen_events']} reopen events")
     ready = [(r["posting_id"], done[(r["posting_id"], 1)]) for r in sample if r["relabel"] and (r["posting_id"], 1) in done]
     if ready:
         gap = timedelta(days=cfg["min_days_between_passes"])
@@ -712,6 +728,61 @@ def cmd_gold_status(args, settings: Settings) -> int:
               f"{first.astimezone().strftime('%Y-%m-%d %H:%M')} to {last.astimezone().strftime('%Y-%m-%d %H:%M')}")
         young = [pid for pid, ts in ready if (days_since(ts, datetime.now(UTC)) or 0) < cfg["min_days_between_passes"]]
         print(f"  still too recent for pass 2: {len(young)}")
+    return 0
+
+
+def cmd_gold_kappa(args, settings: Settings) -> int:
+    import csv
+
+    from jobskill.gold.agreement import agreement, canonical_sets, describe
+    from jobskill.gold.labels import LabelStore, replay_events, revision_summary, snapshot_at_first_done
+    from jobskill.gold.sample import read_sample_csv
+
+    gp = _gold_paths(settings)
+    if not gp["sample"].exists():
+        print("no sample yet: run `gold-sample`")
+        return 1
+    dictionary = _dictionary(settings)
+    sample = read_sample_csv(gp["sample"])
+    relabel = {r["posting_id"] for r in sample if r["relabel"]}
+    events = LabelStore(gp["labels"]).events()
+    final, done = replay_events(events)
+    first = snapshot_at_first_done(events)
+    both = sorted(pid for pid in relabel if (pid, 1) in done and (pid, 2) in done)
+    print(f"re-label postings finished in BOTH passes: {len(both)} of {len(relabel)}")
+    rev = revision_summary(events, 1)
+    print(f"pass-1 revisions after the first 'done' (e.g. after an external cross-check): {rev['postings_with_changes']} "
+          f"postings changed, +{rev['skills_added']} skills added, -{rev['skills_removed']} removed, "
+          f"{rev['requirement_changed']} requirement changes, {rev['reopen_events']} reopen events")
+    if not both:
+        print("pass 2 is not done for any re-label posting yet (see `gold-status` for when it opens)")
+        return 0
+
+    def sets(src: dict, p: int) -> dict:
+        return {pid: canonical_sets(src[(pid, p)], dictionary) for pid in both if (pid, p) in src}
+
+    pass2 = sets(final, 2)
+    results = {"pass-1 at first done (human only) vs pass 2": agreement(sets(first, 1), pass2),
+               "pass-1 final (after edits) vs pass 2": agreement(sets(final, 1), pass2)}
+    for name, r in results.items():
+        ci = r["kappa_presence_ci95"]
+        kp, kr = r["kappa_presence"], r["kappa_requirement"]
+        print(f"\n{name}: {r['postings']} postings, {r['pairs']} (posting, skill) pairs")
+        pa = r["percent_agreement_presence"]
+        print(f"  presence    kappa {kp:.3f} ({describe(kp)})" if kp is not None else "  presence kappa undefined",
+              f"| 95% CI {ci[0]:.2f}-{ci[1]:.2f}" if ci else "",
+              f"| raw agreement {pa:.1%}" if pa is not None else "")
+        print(f"  requirement kappa {kr:.3f} ({describe(kr)}) on {r['shared_pairs']} shared pairs"
+              if kr is not None else f"  requirement kappa undefined ({r['shared_pairs']} shared pairs)")
+    out = settings.data_dir.parent / "reports" / "gold_disagreements.csv"
+    out.parent.mkdir(exist_ok=True)
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["posting_id", "skill", "in_pass1_first_done", "in_pass2", "req_pass1", "req_pass2"])
+        for d in results["pass-1 at first done (human only) vs pass 2"]["disagreements"]:
+            w.writerow([d["posting_id"], d["skill"], d["in1"], d["in2"], d["req1"] or "", d["req2"] or ""])
+    print(f"\ndisagreements (headline comparison) -> {out}\nDo NOT edit pass-1 labels to resolve them: the gold set "
+          f"is pass 1, and agreement only measures how stable your labeling is.")
     return 0
 
 
@@ -751,8 +822,12 @@ def cmd_gold_new_skills(args, settings: Settings) -> int:
     dictionary = _dictionary(settings)
     sample = read_sample_csv(gp["sample"])
     labels, done = LabelStore(gp["labels"]).replay()
-    rows = new_skill_rows(gold_rows(labels, done, {r["posting_id"]: r for r in sample}, dictionary, {},
-                                    only_done=False), dictionary)
+    chosen = {r["posting_id"]: r for r in sample if args.split in ("all", r["split"])}
+    if args.split == "all":
+        print("WARNING: using TEST labels to grow the dictionary leaks test information into normalization.")
+    else:
+        print(f"using {args.split} labels only (test labels never feed the dictionary)")
+    rows = new_skill_rows(gold_rows(labels, done, chosen, dictionary, {}, only_done=False), dictionary)
     out = settings.data_dir.parent / "reports" / "gold_new_skills.csv"
     out.parent.mkdir(exist_ok=True)
     cols = ["surface", "postings", "mentions", "llm_canonical_guess", "category", "example_quote", "suggested",
@@ -763,6 +838,433 @@ def cmd_gold_new_skills(args, settings: Settings) -> int:
         w.writerows(rows)
     print(f"{len(rows)} gold skills are not in the dictionary -> {out}\n"
           f"fill add_to_dictionary_as, then: python -m jobskill.cli apply-aliases --csv {out}")
+    return 0
+
+
+def _eval_context(settings: Settings, split: str):
+    import json
+
+    from jobskill.eval.data import gold_sets
+    from jobskill.gold.labels import LabelStore
+    from jobskill.gold.sample import read_sample_csv
+
+    gp = _gold_paths(settings)
+    if not gp["sample"].exists():
+        raise ConfigError("no gold sample yet: run `gold-sample` and label the postings first")
+    cfg = load_yaml(settings.config_dir / "eval.yaml")
+    dictionary = _dictionary(settings)
+    sample = read_sample_csv(gp["sample"])
+    labels, done = LabelStore(gp["labels"]).replay()
+    texts = json.loads(gp["texts"].read_text(encoding="utf-8")) if gp["texts"].exists() else {}
+    gold = gold_sets(labels, done, sample, dictionary, split)
+    return cfg, dictionary, sample, labels, gold, texts
+
+
+def _eval_predictions(conn, name: str, pids: list[str], texts: dict, dictionary, override: str | None = None,
+                      prefer: str | None = None):
+    """(pred sets, meta, evidence (failed, total) | None, usage | None, version label, runtime_s | None, model, pv)."""
+    import time
+
+    from jobskill.eval.data import e0_sets, evidence_failure, mentions_to_sets
+    from jobskill.store import db
+
+    if name == "e0":
+        t0 = time.perf_counter()
+        sets, meta = e0_sets({p: texts[p]["text"] for p in pids}, dictionary)
+        return sets, meta, None, None, f"keyword/e0_{dictionary.digest}", time.perf_counter() - t0, "keyword", f"e0_{dictionary.digest}"
+    from jobskill.eval.runner import pick_version
+
+    chosen = pick_version(db.versions_covering(conn, name, pids), override, prefer)
+    if chosen is None:
+        return None
+    model, pv, covered = chosen
+    if covered < len(pids):
+        missing = sorted(set(pids) - db.covered_ids(conn, name, model, pv, pids))
+        print(f"  WARNING {name.upper()}: only {covered} of {len(pids)} postings have extractions for {model} / {pv}; "
+              f"missing (counted as predicting nothing): {', '.join(missing[:6])}")
+    mentions = db.load_eval_mentions(conn, name, model, pv, pids)
+    sets, meta = mentions_to_sets(mentions, dictionary, pids)
+    return (sets, meta, evidence_failure(mentions, pids), db.extraction_usage(conn, name, model, pv, pids),
+            f"{model} / {pv}", None, model, pv)
+
+
+def cmd_eval_e3(args, settings: Settings) -> int:
+    import os
+
+    from jobskill.eval.data import gold_surfaces
+    from jobskill.eval.fewshot import EmbeddingRetriever, OllamaEmbedder, TfidfRetriever, build_examples, fewshot_note
+    from jobskill.extract.e2 import build_prompt
+    from jobskill.extract.run import PostingInput, run_e2
+    from jobskill.llm.client import GroqClient, LlmError, OllamaClient
+    from jobskill.store import db
+
+    split = args.split
+    conn = db.connect(settings.db_path)
+    if split == "test":
+        if not args.confirm_final:
+            print("E3 on the TEST split must be run once per FINAL configuration. Tune k / retriever / prompt on --split dev.")
+            print("If this configuration is final, re-run with --confirm-final.")
+            prior = db.test_run_records(conn)
+            if prior:
+                print("test-split configurations recorded so far:")
+                for e, m, p, k, t in prior:
+                    print(f"  {e} / {m} / {p} ({k} record(s), first {t})")
+            return 2
+    cfg, dictionary, sample, labels, _gold_target, texts = _eval_context(settings, split)
+    _c, _d, _s, _l, dev_gold, _t = _eval_context(settings, "dev")
+    e3 = cfg["e3"]
+    if not dev_gold or not texts:
+        print("need completed dev labels and data/gold/sample_texts.json (run gold-sample and label the postings)")
+        return 1
+    pool = {pid: {"title": texts[pid]["title"], "text": texts[pid]["text"], "gold": g,
+                  "surfaces": gold_surfaces(labels, pid, dictionary)} for pid, g in dev_gold.items()}
+    docs = {pid: p["text"] for pid, p in pool.items()}
+    llm = load_yaml(settings.config_dir / "llm.yaml")
+    try:
+        retriever = (EmbeddingRetriever(docs, OllamaEmbedder(e3["embed_model"], llm["ollama"]["host"]))
+                     if e3["retriever"] == "ollama" else TfidfRetriever(docs))
+    except LlmError as exc:
+        print(f"retriever error: {exc}\n(or set eval.yaml e3.retriever: tfidf to run without an embedding model)")
+        return 2
+    provider = args.provider or llm["provider"]
+    base_prompt, base_version = build_prompt(settings.config_dir.parent / "prompts" / f"{llm['prompt_version']}.txt",
+                                             bool(llm["extract_soft_skills"]))
+    try:
+        note = fewshot_note(e3["prompt_label"])
+    except KeyError as exc:
+        print(exc.args[0])
+        return 2
+    version = f"{base_version}+{e3['prompt_label']}+k{e3['k']}+{e3['retriever']}"
+    if provider == "ollama":
+        o = llm["ollama"]
+        client = OllamaClient(model=args.model or o["model"], host=o["host"], num_ctx=e3["num_ctx"],
+                              num_predict=o["num_predict"], temperature=llm["temperature"], timeout_s=o["timeout_s"],
+                              keep_alive=o["keep_alive"], format_mode=o["format_mode"], think=o.get("think"),
+                              seed=o.get("seed"))
+        price = {"input": 0.0, "output": 0.0}
+    else:
+        g = llm["groq"]
+        price = g["price_per_mtok"] | {"cached_input_discount": g["cached_input_discount"]}
+        try:
+            client = GroqClient(api_key=os.environ.get("GROQ_API_KEY"), model=args.model or g["model"],
+                                reasoning_effort=g["reasoning_effort"], temperature=llm["temperature"],
+                                max_completion_tokens=g["max_completion_tokens"], max_retries=llm["max_retries"],
+                                tpm_limit=200000 if args.paid else g["tpm_limit"],
+                                daily_token_budget=None if args.paid else g["daily_token_budget"])
+        except LlmError as exc:
+            print(f"config error: {exc}")
+            return 2
+    targets = [PostingInput(r["posting_id"], texts[r["posting_id"]]["title"], texts[r["posting_id"]]["text"], [r["track"]])
+               for r in sample if r["split"] == split and r["posting_id"] in texts]
+    if args.limit:
+        targets = targets[: args.limit]
+    store = db.DuckStore(conn)
+    print(f"E3 {split}: {len(targets)} postings, k={e3['k']}, retriever={e3['retriever']}, model {client.model}, "
+          f"prompt {version}. Few-shot examples come from the {len(pool)} DEV postings only.")
+    summary = run_e2(
+        store, client, dictionary, targets, base_prompt + note, version, e3["max_text_chars"], price,
+        extractor="e3", split=split,
+        examples_fn=lambda p: build_examples(p.posting_id, p.text, retriever, pool, e3["k"], e3["example_chars"],
+                                             dictionary, exclude_self=(split == "dev")))
+    print(f"run {summary.run_id}: ok {summary.n_ok}, failed {summary.n_failed}, already done {summary.n_already_done}, "
+          f"skills {summary.skills_total}, evidence failures {summary.skills_evidence_failed}, "
+          f"tokens {summary.tokens_in:,} in / {summary.tokens_out:,} out, model time {summary.latency_s:.0f}s")
+    print(f"next: python -m jobskill.cli eval-score --split {split}")
+    return 3 if summary.stopped_early else 0
+
+
+def cmd_eval_score(args, settings: Settings) -> int:
+    import csv
+    import json
+    from pathlib import Path
+
+    from jobskill.eval.audit import read_audit, summarize_audit
+    from jobskill.eval.data import closed_view, skill_category
+    from jobskill.eval.metrics import evaluate, requirement_confusion
+    from jobskill.eval.mlflow_log import log_run
+    from jobskill.eval.report import render_summary
+    from jobskill.eval.runner import build_result
+    from jobskill.eval.sensitivity import bootstrap, compare, rank_gaps
+    from jobskill.gap import PostingMeta
+    from jobskill.store import db
+
+    split = args.split
+    cfg, dictionary, sample, _labels, gold, texts = _eval_context(settings, split)
+    if not gold or not texts:
+        print(f"no completed gold labels for the {split} split (or no sample_texts.json)")
+        return 1
+    pids = sorted(gold)
+    conn = db.connect(settings.db_path)
+    llm = load_yaml(settings.config_dir / "llm.yaml")
+    price = llm["groq"]["price_per_mtok"] | {"cached_input_discount": llm["groq"]["cached_input_discount"]}
+    cat_of = lambda sk: skill_category(sk, dictionary)  # noqa: E731
+    overrides = {"e2": args.e2_version, "e3": args.e3_version}
+    results: dict = {}
+    preds: dict = {}
+    for name in [x for x in args.extractors.split(",") if x]:
+        prefer = f"+{cfg['e3']['prompt_label']}+" if name == "e3" else None
+        got = _eval_predictions(conn, name, pids, texts, dictionary, overrides.get(name), prefer)
+        if got is None:
+            print(f"  skipping {name.upper()}: no extractions cover these postings (run `eval-e3 --split {split}` for E3)")
+            continue
+        sets, meta, evidence, usage, version, runtime, model, pv = got
+        preds[name] = (sets, meta, model, pv)
+        results[name] = build_result(name, version, gold, sets, cat_of, evidence, usage, price, cfg["bootstrap"], runtime)
+        results[name]["closed"] = evaluate(closed_view(gold), closed_view(sets), cat_of, cfg["bootstrap"]["n"],
+                                           cfg["bootstrap"]["seed"])
+        results[name]["empty_postings"] = [p for p in pids if not sets.get(p)]
+        results[name]["req_confusion"] = requirement_confusion(gold, sets)
+    if not results:
+        return 1
+    # ---- downstream sensitivity ----
+    by_id = {r["posting_id"]: r for r in sample}
+    cmeta = db.company_meta(conn, sorted({by_id[p]["company_id"] for p in pids}))
+    metas = {p: PostingMeta(p, *cmeta.get(by_id[p]["company_id"], (False, "other"))) for p in pids}
+    truth = db.load_truth_have(conn)
+    gap_cfg = load_yaml(settings.config_dir / "gap.yaml")
+    sc = cfg["sensitivity"]
+    gold_rows = rank_gaps(gold, metas, truth, dictionary, gap_cfg)
+    sens = {}
+    for name, (sets, _m, _mo, _pv) in preds.items():
+        res = compare(gold_rows, rank_gaps(sets, metas, truth, dictionary, gap_cfg), sc["top_n"])
+        res.update(bootstrap(gold, sets, metas, truth, dictionary, gap_cfg, sc["top_n"], sc["n_boot"], sc["seed"]))
+        sens[name] = res
+    # ---- audit (if the verdicts were filled in) ----
+    out_dir = settings.data_dir.parent / "reports" / "eval" / split
+    out_dir.mkdir(parents=True, exist_ok=True)
+    audit = None
+    for name in results:
+        ap = out_dir / f"hallucination_audit_{name}.csv"
+        if ap.exists():
+            m = results[name]["metrics"]
+            audit = summarize_audit(read_audit(Path(ap)), m["tp"], m["fp"])
+            break
+    gold_pairs = sum(len(v) for v in gold.values())
+    known = sum(1 for v in gold.values() for sk in v if not sk.startswith("new:"))
+    notes = [
+        "n is small (a few dozen postings, 3 tracks): intervals are wide and per-category numbers are noisy.",
+        "Gold is a single annotator (agreement is reported separately by `gold-kappa`); the dev split is used only for tuning.",
+        "Soft skills are excluded from extraction, gold and scoring. Parents are not expanded: scoring is at the level named.",
+        "The E2 prompt was written after reading about 15 corpus outputs, before the gold sample existed; any overlap with test is incidental.",
+        "Latency is measured on a local GPU; the dollar figure prices the same tokens at the hosted Groq rate (local cost is $0).",
+        "Pass-1 gold labels were cross-checked against a blind LLM annotator before this evaluation (see docs/DECISIONS.md).",
+    ]
+    test_runs = db.test_run_records(conn) if split == "test" else []
+    md = render_summary(split, len(pids), gold_pairs, known / gold_pairs if gold_pairs else None, results, sens,
+                        test_runs, audit, notes)
+    (out_dir / "eval_summary.md").write_text(md, encoding="utf-8")
+    (out_dir / "eval_metrics.json").write_text(json.dumps({"results": results, "sensitivity": sens}, indent=1, default=str),
+                                               encoding="utf-8")
+    for name, r in results.items():
+        with open(out_dir / f"errors_{name}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["kind", "skill", "postings"])
+            w.writerows([["missed", s_, k] for s_, k in r["errors"]["most_missed"]])
+            w.writerows([["over_extracted", s_, k] for s_, k in r["errors"]["most_over_extracted"]])
+    from datetime import datetime
+
+    stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
+    for name, r in results.items():
+        m = r["metrics"]
+        cl = r["cost_latency"]
+        _sets, _meta, model, pv = preds[name]
+        metrics_flat = {"micro_precision": m["micro_precision"], "micro_recall": m["micro_recall"],
+                        "micro_f1": m["micro_f1"], "macro_f1": m["macro_f1"],
+                        "requirement_accuracy": m["requirement_accuracy"], "unsupported_rate": m["unsupported_rate"],
+                        "evidence_fail_rate": (r["evidence"] or {}).get("rate"),
+                        "latency_s_per_1000": cl["latency_s_per_1000"],
+                        "hosted_usd_per_1000": cl["hosted_equivalent_usd_per_1000"],
+                        "closed_micro_f1": r["closed"]["micro_f1"], "closed_micro_recall": r["closed"]["micro_recall"],
+                        "spearman_vs_gold": sens.get(name, {}).get("spearman"),
+                        "jaccard_vs_gold": sens.get(name, {}).get("jaccard_top_n")}
+        run_id = f"eval-{stamp}-{split}-{name}"
+        db.insert_eval_run(conn, run_id, name, model, pv, split, {"split": split, "n_postings": len(pids)},
+                           metrics_flat, 0.0, cl["latency_s_per_1000"] or 0.0)
+        mlf = log_run(settings.data_dir.parent, cfg["mlflow"], run_id,
+                      {"split": split, "extractor": name, "model": model, "prompt_version": pv,
+                       "n_postings": len(pids)}, metrics_flat,
+                      [out_dir / "eval_summary.md", out_dir / "eval_metrics.json"])
+        if mlf is None and name == list(results)[0]:
+            print("  (mlflow is not installed: results are in the eval_runs table and reports/eval; "
+                  "`python -m pip install mlflow` to log runs)")
+    ci = lambda r, k: r["metrics"]["ci95"].get(k)  # noqa: E731
+    print(f"\n{split} split: {len(pids)} postings, {gold_pairs} gold pairs ({known / gold_pairs:.0%} in the dictionary)")
+    for name, r in results.items():
+        print(f"  {name.upper()} version scored: {r['version']}")
+    for name, r in results.items():
+        m = r["metrics"]
+        lo, hi = ci(r, "micro_f1") or (float("nan"), float("nan"))
+        ev = r["evidence"]["rate"] if r["evidence"] else None
+        ev_txt = "-" if ev is None else f"{ev:.1%}"
+        print(f"  {name.upper():3} P {m['micro_precision'] or 0:.3f}  R {m['micro_recall'] or 0:.3f}  "
+              f"F1 {m['micro_f1'] or 0:.3f} ({lo:.2f}-{hi:.2f})  macro-F1 {m['macro_f1'] or 0:.3f}  "
+              f"req-acc {m['requirement_accuracy'] or 0:.3f}  evidence-fail {ev_txt}")
+    print("  closed vocabulary (dictionary skills only):")
+    for name, r in results.items():
+        c = r["closed"]
+        print(f"  {name.upper():3} P {c['micro_precision'] or 0:.3f}  R {c['micro_recall'] or 0:.3f}  "
+              f"F1 {c['micro_f1'] or 0:.3f}  macro-F1 {c['macro_f1'] or 0:.3f}  ({c['n_gold']} gold pairs)")
+        if r["empty_postings"]:
+            print(f"      {name.upper()} predicted ZERO skills for {len(r['empty_postings'])} posting(s): "
+                  f"{', '.join(r['empty_postings'][:4])}")
+    for name, sres in sens.items():
+        print(f"  gap ranking vs gold, {name.upper()}: Spearman {sres['spearman'] if sres['spearman'] is None else round(sres['spearman'], 3)}, "
+              f"Jaccard@{sc['top_n']} {sres['jaccard_top_n'] if sres['jaccard_top_n'] is None else round(sres['jaccard_top_n'], 3)}")
+    print(f"\nwrote {out_dir / 'eval_summary.md'}")
+    return 0
+
+
+def cmd_eval_audit_sample(args, settings: Settings) -> int:
+    from jobskill.eval.audit import audit_rows, sample_false_positives, write_audit
+    from jobskill.eval.metrics import false_positives
+    from jobskill.store import db
+
+    split = args.split
+    cfg, dictionary, sample, _labels, gold, texts = _eval_context(settings, split)
+    pids = sorted(gold)
+    conn = db.connect(settings.db_path)
+    got = _eval_predictions(conn, args.extractor, pids, texts, dictionary, None)
+    if got is None:
+        print(f"no {args.extractor.upper()} extractions cover the {split} postings")
+        return 1
+    sets, meta = got[0], got[1]
+    fps = false_positives(gold, sets)
+    chosen = sample_false_positives(fps, cfg["audit"]["n"], cfg["audit"]["seed"])
+    tracks = {r["posting_id"]: r["track"] for r in sample}
+    rows = audit_rows(chosen, sets, meta, {p: texts[p]["text"] for p in pids}, tracks)
+    out = settings.data_dir.parent / "reports" / "eval" / split / f"hallucination_audit_{args.extractor}.csv"
+    write_audit(out, rows)
+    print(f"{len(fps)} false positives for {args.extractor.upper()} on {split}; sampled {len(rows)} -> {out}")
+    print("Open it and fill `verdict` for each row with exactly one of:")
+    print("  truly_absent         the posting does not name this skill (a real hallucination)")
+    print("  gold_miss            the posting DOES name it; my gold labels missed it")
+    print("  normalization_error  it is named, but the dictionary/normalization mapped it to the wrong skill")
+    print("Then run `eval-audit-summary` (and re-run `eval-score` to put it in the report).")
+    return 0
+
+
+def cmd_eval_audit_summary(args, settings: Settings) -> int:
+    import json
+
+    from jobskill.eval.audit import read_audit, summarize_audit
+
+    out_dir = settings.data_dir.parent / "reports" / "eval" / args.split
+    mpath, apath = out_dir / "eval_metrics.json", out_dir / f"hallucination_audit_{args.extractor}.csv"
+    if not mpath.exists() or not apath.exists():
+        print("run `eval-score` and `eval-audit-sample` first")
+        return 1
+    m = json.loads(mpath.read_text(encoding="utf-8"))["results"][args.extractor]["metrics"]
+    res = summarize_audit(read_audit(apath), m["tp"], m["fp"])
+    print(f"sampled {res['sampled']}, judged {res['judged']}, unjudged {res['unjudged']}")
+    if res["invalid_verdicts"]:
+        print(f"INVALID verdict values (fix them): {sorted(set(res['invalid_verdicts']))}")
+    print("counts:", res["counts"])
+    if res["judged"]:
+        print(f"estimated true hallucination share of false positives: {res['estimated_true_hallucination_rate_of_fp']:.1%}")
+        print(f"estimated hallucination rate over ALL predictions: {res['estimated_hallucination_rate_of_all_predictions']:.1%}")
+        print(f"estimated precision if gold misses counted as correct: {res['estimated_adjusted_precision']:.3f} "
+              f"(vs {m['micro_precision']:.3f} measured; small-sample estimate)")
+    return 0
+
+
+def cmd_dictionary_diff(args, settings: Settings) -> int:
+    from jobskill.extract.dictionary_edit import diff_dictionaries
+
+    seed = Path(args.against) if args.against else settings.config_dir.parent / "tests" / "fixtures" / "skills_seed.yaml"
+    if not seed.exists():
+        print(f"no seed dictionary at {seed}")
+        return 1
+    d = diff_dictionaries(seed, settings.config_dir / "skills.yaml")
+    print(f"vs {seed.name}: +{len(d['aliases_added'])} aliases, -{len(d['aliases_removed'])} aliases, "
+          f"+{len(d['skills_added'])} skills, -{len(d['skills_removed'])} skills")
+    for canon, alias in d["aliases_added"]:
+        note = d["suspicious"].get((canon, alias))
+        print(f"  {'??' if note else '  '} {alias!r} -> {canon}" + (f"   <- SUSPICIOUS: {note}" if note else ""))
+    for canon, alias in d["aliases_removed"]:
+        print(f"   - removed {alias!r} from {canon}")
+    for name in d["skills_added"]:
+        print(f"   + new skill {name}")
+    if d["suspicious"]:
+        print("\nundo the ones that are wrong (judge each: is the left side really another name for the right side?):")
+        for (canon, alias) in sorted(d["suspicious"]):
+            print(f'  python -m jobskill.cli remove-alias "{alias}"')
+    print("\nreview every added alias, not only the flagged ones; then run build-dictionary.")
+    return 0
+
+
+def cmd_inspect_posting(args, settings: Settings) -> int:
+    import json
+
+    from jobskill.gold.labels import LabelStore
+    from jobskill.store import db
+
+    pid = args.posting
+    gp = _gold_paths(settings)
+    if gp["texts"].exists():
+        info = json.loads(gp["texts"].read_text(encoding="utf-8")).get(pid)
+        if info:
+            print(f"{pid}\n{info['title']} | {len(info['text'])} chars\n--- start of the posting ---\n"
+                  f"{info['text'][:args.chars]}\n--- end of excerpt ---")
+        labels, _ = LabelStore(gp["labels"]).replay()
+        mine = labels.get((pid, 1), {})
+        print(f"\nyour pass-1 gold labels ({len(mine)}): "
+              + ", ".join(f"{k}:{v['requirement'][0]}" for k, v in sorted(mine.items())))
+    conn = db.connect(settings.db_path)
+    rows = db.extraction_details(conn, pid)
+    if not rows:
+        print("no stored extractions for this posting")
+    for d in rows:
+        print(f"\n[{d['extractor']}] {d['model']} / {d['prompt_version']}: status {d['status']}, {d['n_mentions']} mentions, "
+              f"tokens {d['prompt_tokens']} in / {d['completion_tokens']} out, strict={d['strict_used']}, "
+              f"truncated={d['truncated']}, problems={d['problems']}")
+        print("   raw reply:", (d["raw_response"] or "")[:args.chars].replace("\n", " "))
+    return 0
+
+
+def cmd_remove_alias(args, settings: Settings) -> int:
+    from jobskill.extract.dictionary_edit import remove_alias
+
+    try:
+        canon, alias = remove_alias(settings.config_dir / "skills.yaml", args.alias, dry_run=args.dry_run)
+    except KeyError as exc:
+        print(exc.args[0])
+        return 1
+    print(f"{'(dry run) ' if args.dry_run else ''}removed alias {alias!r} from {canon!r}")
+    if not args.dry_run:
+        print("next: python -m jobskill.cli build-dictionary")
+    return 0
+
+
+def cmd_gold_lint(args, settings: Settings) -> int:
+    from jobskill.gold.labels import LabelStore
+    from jobskill.gold.lint import fix_findings, lint_labels
+    from jobskill.gold.sample import read_sample_csv
+
+    gp = _gold_paths(settings)
+    if not gp["sample"].exists():
+        print("no gold sample yet")
+        return 1
+    sample = read_sample_csv(gp["sample"])
+    labels, done = LabelStore(gp["labels"]).replay()
+    findings = lint_labels(labels, done, sample)
+    if args.fix and findings:
+        kinds = ("placeholder", "noise", "sentence") if args.include_sentences else ("placeholder", "noise")
+        removed = fix_findings(LabelStore(gp["labels"], "gold-lint-fix"), findings, kinds)
+        print(f"removed {len(removed)} label(s) through the log (annotator 'gold-lint-fix'; each posting was reopened, "
+              f"fixed and marked done again):")
+        for pid, pass_no, key in removed:
+            print(f"  pass {pass_no}  {pid}  {key!r}")
+        labels, done = LabelStore(gp["labels"]).replay()
+        findings = lint_labels(labels, done, sample)
+        print()
+    if not findings:
+        print("gold labels look clean (no placeholder text, sentences, or single characters)")
+        return 0
+    print(f"{len(findings)} suspicious label(s). Fix in the labeler: pick the posting, Reopen, click the x next to it, "
+          f"mark done again.")
+    for f in findings:
+        print(f"  {f['split']:4} pass {f['pass']}  {f['posting_id']}  {f['key']!r} ({f['requirement']}): {f['reason']}")
+    print("Decide from the label text only; do not look at extractor output while cleaning the TEST labels.")
     return 0
 
 
@@ -864,9 +1366,51 @@ def build_parser() -> argparse.ArgumentParser:
     gs.set_defaults(fn=cmd_gold_sample)
     sub.add_parser("gold-status", help="labeling progress and when the kappa re-label pass opens").set_defaults(
         fn=cmd_gold_status)
+    sub.add_parser("gold-kappa", help="agreement between pass 1 and the blind re-label pass 2").set_defaults(
+        fn=cmd_gold_kappa)
+    e3p = sub.add_parser("eval-e3", help="run the few-shot extractor (E3) on the dev or test gold postings")
+    e3p.add_argument("--split", choices=["dev", "test"], required=True)
+    e3p.add_argument("--confirm-final", action="store_true", help="required for --split test (run once per final config)")
+    e3p.add_argument("--provider", choices=["groq", "ollama"])
+    e3p.add_argument("--model")
+    e3p.add_argument("--paid", action="store_true")
+    e3p.add_argument("--limit", type=int)
+    e3p.set_defaults(fn=cmd_eval_e3)
+    es = sub.add_parser("eval-score", help="score E0/E2/E3 against the gold labels (metrics, CIs, sensitivity, report)")
+    es.add_argument("--split", choices=["dev", "test"], required=True)
+    es.add_argument("--extractors", default="e0,e2,e3")
+    es.add_argument("--e2-version", help="'model|prompt_version' (default: best coverage)")
+    es.add_argument("--e3-version", help="'model|prompt_version' (default: best coverage)")
+    es.set_defaults(fn=cmd_eval_score)
+    ea = sub.add_parser("eval-audit-sample", help="sample false positives for the manual hallucination audit")
+    ea.add_argument("--split", choices=["dev", "test"], default="test")
+    ea.add_argument("--extractor", choices=["e0", "e2", "e3"], default="e2")
+    ea.set_defaults(fn=cmd_eval_audit_sample)
+    eas = sub.add_parser("eval-audit-summary", help="summarize the filled-in hallucination audit")
+    eas.add_argument("--split", choices=["dev", "test"], default="test")
+    eas.add_argument("--extractor", choices=["e0", "e2", "e3"], default="e2")
+    eas.set_defaults(fn=cmd_eval_audit_summary)
+    ip = sub.add_parser("inspect-posting", help="show a posting, your gold labels, and every stored extraction of it")
+    ip.add_argument("--posting", required=True)
+    ip.add_argument("--chars", type=int, default=700)
+    ip.set_defaults(fn=cmd_inspect_posting)
+    dd = sub.add_parser("dictionary-diff", help="list every alias/skill added to config/skills.yaml since the shipped seed")
+    dd.add_argument("--against", help="seed yaml to compare with (default: tests/fixtures/skills_seed.yaml)")
+    dd.set_defaults(fn=cmd_dictionary_diff)
+    ra = sub.add_parser("remove-alias", help="undo a wrong alias in config/skills.yaml")
+    ra.add_argument("alias")
+    ra.add_argument("--dry-run", action="store_true")
+    ra.set_defaults(fn=cmd_remove_alias)
+    gl = sub.add_parser("gold-lint", help="flag placeholder or junk gold labels (e.g. 'none'); --fix removes them")
+    gl.add_argument("--fix", action="store_true", help="remove placeholder/noise labels through the log (close the labeler first)")
+    gl.add_argument("--include-sentences", action="store_true",
+                    help="with --fix: also remove sentence-like labels (read the list first; a long skill name would be lost)")
+    gl.set_defaults(fn=cmd_gold_lint)
     sub.add_parser("gold-load", help="load sample + completed labels into DuckDB").set_defaults(fn=cmd_gold_load)
-    sub.add_parser("gold-new-skills", help="gold skills missing from the dictionary, as an apply-aliases CSV").set_defaults(
-        fn=cmd_gold_new_skills)
+    gns = sub.add_parser("gold-new-skills", help="gold skills missing from the dictionary, as an apply-aliases CSV")
+    gns.add_argument("--split", choices=["dev", "test", "all"], default="dev",
+                     help="default dev: test labels must not shape the dictionary")
+    gns.set_defaults(fn=cmd_gold_new_skills)
     sub.add_parser("ingest-manual", help="load data/manual/*.md into the raw store").set_defaults(
         fn=cmd_ingest_manual)
     sub.add_parser("process", help="clean text, strip PII, apply filters 1-7, write funnels").set_defaults(

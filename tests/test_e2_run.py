@@ -8,7 +8,7 @@ from jobskill.extract.normalize import Dictionary
 from jobskill.extract.run import PostingInput, estimate_run, run_e0, run_e2
 from jobskill.llm.client import BudgetExhausted, LlmError, LlmResult
 
-DICT = Dictionary.load(ROOT / "config" / "skills.yaml")
+DICT = Dictionary.load(ROOT / "tests" / "fixtures" / "skills_seed.yaml")
 TEXT = ("Requirements\n- Proficiency in Python 3 and SQL.\n- Experience with PyTorch.\n"
         "Preferred\n- Familiarity with FooBarDB.\n")
 

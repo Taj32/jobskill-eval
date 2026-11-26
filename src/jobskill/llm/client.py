@@ -36,7 +36,16 @@ class LlmResult:
 class LlmClient(Protocol):
     model: str
 
-    def complete_json(self, system: str, user: str, schema: dict, schema_name: str) -> LlmResult: ...
+    def complete_json(self, system: str, user: str, schema: dict, schema_name: str,
+                      examples: list[tuple[str, str]] | None = None) -> LlmResult: ...
+
+
+def build_messages(system: str, user: str, examples: list[tuple[str, str]] | None) -> list[dict]:
+    """system, then (user, assistant) example pairs as prior turns, then the real user message."""
+    msgs = [{"role": "system", "content": system}]
+    for u, a in examples or []:
+        msgs += [{"role": "user", "content": u}, {"role": "assistant", "content": a}]
+    return msgs + [{"role": "user", "content": user}]
 
 
 class TokenPacer:
@@ -105,10 +114,10 @@ class GroqClient:
         except (TypeError, ValueError):
             return None
 
-    def _call(self, system: str, user: str, schema: dict, name: str, strict: bool):
+    def _call(self, system: str, user: str, schema: dict, name: str, strict: bool, examples=None):
         kwargs = dict(
             model=self.model,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            messages=build_messages(system, user, examples),
             response_format={"type": "json_schema",
                              "json_schema": {"name": name, "strict": strict, "schema": schema}},
             temperature=self.temperature,
@@ -119,8 +128,10 @@ class GroqClient:
         return self._sdk.chat.completions.create(**kwargs)
 
     # ---- API ----
-    def complete_json(self, system: str, user: str, schema: dict, schema_name: str) -> LlmResult:
-        estimate = estimate_tokens(len(system) + len(user)) + self.max_completion_tokens // 3
+    def complete_json(self, system: str, user: str, schema: dict, schema_name: str,
+                      examples: list[tuple[str, str]] | None = None) -> LlmResult:
+        extra = sum(len(u) + len(a) for u, a in examples or [])
+        estimate = estimate_tokens(len(system) + len(user) + extra) + self.max_completion_tokens // 3
         if self.daily_budget is not None and self.used_today + estimate > self.daily_budget:
             raise BudgetExhausted(f"daily token budget {self.daily_budget} reached "
                                   f"({self.used_today} used)")
@@ -129,7 +140,7 @@ class GroqClient:
         for attempt in range(self.max_retries + 1):
             started = time.monotonic()
             try:
-                resp = self._call(system, user, schema, schema_name, strict)
+                resp = self._call(system, user, schema, schema_name, strict, examples)
             except Exception as exc:  # classify by status code; the SDK's types are not imported
                 status, msg = self._status(exc), str(exc)
                 last = f"{type(exc).__name__}: {msg[:200]}"
@@ -196,7 +207,8 @@ class OllamaClient:
         self.num_ctx, self.num_predict, self.temperature = num_ctx, num_predict, temperature
         self.timeout_s, self.keep_alive, self.format_mode = timeout_s, keep_alive, format_mode
 
-    def complete_json(self, system: str, user: str, schema: dict, schema_name: str) -> LlmResult:
+    def complete_json(self, system: str, user: str, schema: dict, schema_name: str,
+                      examples: list[tuple[str, str]] | None = None) -> LlmResult:
         import json
         import urllib.error
         import urllib.request
@@ -210,7 +222,7 @@ class OllamaClient:
             options["seed"] = self.seed  # reproducible output (documented Ollama option)
         body = {
             "model": self._model, "stream": False, "keep_alive": self.keep_alive,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": build_messages(system, user, examples),
             "options": options,
         }
         if self.format_mode == "schema":

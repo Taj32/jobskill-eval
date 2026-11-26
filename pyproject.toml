@@ -21,6 +21,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
 ui = ["streamlit>=1.30"]
+eval = ["mlflow>=2.10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

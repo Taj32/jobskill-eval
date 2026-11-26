@@ -4,7 +4,7 @@ Evaluated LLM skill-extraction pipeline over public ATS job postings: finds the 
 between three resumes (A: MLE/DS/AI, B: Health Data Analyst, C: SWE/DE) and current entry-level
 postings, and measures how trustworthy the extraction is. Spec: `docs/SPEC.md`.
 
-**Status: Session 4 of 8 (gold set: sampler, guidelines, labeler).**
+**Status: Session 6 of 8 (evaluation: E0 / E2 / E3 against the gold set).**
 
 ## Hard rules
 No LinkedIn / Indeed / Glassdoor. Public ATS APIs (Greenhouse, Lever, Ashby), seed lists for
@@ -209,6 +209,84 @@ python -m jobskill.cli gold-new-skills            # gold skills the dictionary l
 - **Dictionary catch-up (optional, in parallel):** `gaps` now fills a `suggested` column in
   `reports/unmatched_surfaces.csv` (high-confidence only: a known skill plus filler words, or a near-typo).
   `python -m jobskill.cli apply-aliases --accept-suggestions --dry-run` shows what it would add; drop `--dry-run` to apply.
+
+## S5: agreement pass (kappa)
+All 60 postings are labeled (pass 1). Pass 2 re-labels the 15 flagged test postings at least 5 days later, blind.
+```powershell
+python -m jobskill.cli gold-status      # prints when pass 2 opens for each re-label posting
+streamlit run src/jobskill/gold/app.py  # choose "Pass 2": your pass-1 labels are hidden; do NOT use any LLM check here
+python -m jobskill.cli gold-kappa       # presence + requirement kappa, bootstrap CI, disagreement list
+python -m jobskill.cli gold-load        # loads sample + completed labels into DuckDB (gold set = pass 1)
+```
+- **The gold set is pass 1.** Pass 2 only measures how stable your labeling is; never edit pass 1 to resolve a disagreement.
+- **Two kappas are reported.** The headline compares pass 2 with pass 1 *as it stood at your first "done"* (before any
+  edits from an external cross-check); the second uses the final, corrected pass 1. The gap between them, plus the
+  revision line from `gold-status` / `gold-kappa` (skills added / removed / level-changed after the first "done"), is the
+  disclosure of how much the cross-check changed the labels.
+- Presence kappa is over the union of (posting, skill) pairs; requirement kappa is over pairs present in both passes
+  (spec s10). With n = 15 postings the bootstrap interval matters more than the point estimate.
+
+## S6: evaluation (E0 vs E2 vs E3 on the gold set)
+```powershell
+python -m pip install -e ".[eval]"                 # mlflow (optional: without it, results still go to eval_runs + reports)
+ollama pull nomic-embed-text                        # E3 retrieval embeddings (or set e3.retriever: tfidf in config/eval.yaml)
+
+# 0. dictionary catch-up, so unknown skills do not depress scores. DEV labels and corpus surfaces only:
+#    test labels must never shape the dictionary (gold-new-skills uses --split dev by default)
+python -m jobskill.cli gaps                         # refreshes reports/unmatched_surfaces.csv (corpus-wide, no gold)
+python -m jobskill.cli apply-aliases --accept-suggestions --dry-run   # then apply for real
+python -m jobskill.cli gold-new-skills              # dev gold skills -> reports/gold_new_skills.csv (fill add_to_dictionary_as)
+python -m jobskill.cli apply-aliases --csv reports/gold_new_skills.csv --accept-suggestions --dry-run
+python -m jobskill.cli apply-aliases --csv reports/gold_new_skills.csv --accept-suggestions
+python -m jobskill.cli build-dictionary
+
+# 1. baselines on DEV (no model calls: E0 runs in-process, E2 was already extracted for every main posting)
+python -m jobskill.cli eval-score --split dev --extractors e0,e2
+# 2. tune E3 on DEV only (k, retriever, prompt wording); each run is cheap (~20 postings)
+python -m jobskill.cli eval-e3 --split dev
+python -m jobskill.cli eval-score --split dev --extractors e0,e2,e3
+# 3. FINAL: E3 on TEST, once per final configuration, then score
+python -m jobskill.cli eval-e3 --split test --confirm-final
+python -m jobskill.cli eval-score --split test
+# 4. hallucination audit: 30 sampled false positives that YOU classify
+python -m jobskill.cli eval-audit-sample --extractor e2     # fill the `verdict` column in the CSV it writes
+python -m jobskill.cli eval-audit-summary --extractor e2
+python -m jobskill.cli eval-score --split test              # re-run to put the audit in eval_summary.md
+```
+Outputs land in `reports/eval/<split>/`: `eval_summary.md` (comparison table with 95% CIs, per-category F1, error
+analysis, gap-ranking sensitivity, audit, test-usage record), `eval_metrics.json`, `errors_<extractor>.csv`.
+- **Rules that keep the test numbers honest:** never tune prompts, k, or the dictionary mapping rules on test; the
+  `--confirm-final` flag and the test-usage record in the summary exist so any reuse of test is visible. Do not edit
+  test gold labels after seeing scores.
+- **Scoring conventions:** gold = pass-1 labels; soft skills excluded both sides; an unknown skill is compared as
+  `new:<text>` on both sides; presence is scored at the canonical level named (parents are not expanded); requirement
+  accuracy is measured on true positives only.
+- **Two views are reported.** The open view compares unknown skills as `new:<text>` (string match on both sides); the
+  **closed view** keeps dictionary skills only. If most gold skills are outside the dictionary, read the closed view for
+  extractor quality and the open view as a coverage-limited upper bound. The report also lists the requirement
+  confusion matrix and any posting for which an extractor predicted zero skills.
+- **E3** shows the model the 3 most similar DEV postings (by embedding similarity) with your gold labels as worked
+  examples (each skill's quote is located in the shown text; skills whose words are not there are left out).
+  If `ollama ps` shows a CPU/GPU split during E3, lower `e3.num_ctx` and `e3.example_chars` in `config/eval.yaml`.
+- **Audit your dictionary edits:** `python -m jobskill.cli dictionary-diff` lists every alias and skill added since the
+  shipped seed (`tests/fixtures/skills_seed.yaml`) and flags suspicious ones; `build-dictionary` warns about aliases
+  made only of generic words ("programming language"), and `apply-aliases` now refuses them. A junk alias is
+  dangerous because every extractor's output is mapped through the dictionary.
+- **Before the final run:** `python -m jobskill.cli gold-lint` flags placeholder or junk labels (e.g. a skill typed
+  as "none"). `gold-lint --fix` removes placeholders through the append-only log (close the labeler first; the log
+  records annotator `gold-lint-fix`, and `--include-sentences` also removes sentence-like labels such as a degree
+  requirement). Decide by label text alone, never by extractor output. Scoring uses the E3 version named by `e3.prompt_label` in
+  `config/eval.yaml` (its wording lives in `FEWSHOT_NOTES`, so a label can never run with different text); the
+  scored version is printed. Tests use a frozen seed dictionary (`tests/fixtures/skills_seed.yaml`) so growing
+  `config/skills.yaml` never breaks them; one test checks the live file.
+- **Undo a wrong dictionary entry:** `python -m jobskill.cli remove-alias <alias> --dry-run`, then without `--dry-run`,
+  then `build-dictionary`. **Always read the `apply-aliases --dry-run` list before applying it**: suggestions are
+  mechanical (the typo rule once mapped "caching" to "mentoring").
+- **Why did a posting get zero skills?** `python -m jobskill.cli inspect-posting --posting <id>` shows the text, your
+  gold labels and every stored extraction with its raw model reply.
+- **Unknown skills** are compared after a light symmetric normalization (case, hyphens, trailing plural s), applied
+  identically to gold and predictions, so "data pipelines" matches "data pipeline" without a dictionary entry.
+- E1 (a span-tagger baseline) is optional in the spec and is not built.
 
 ## Layout
 `config/` yaml settings and the company list (names only) - `src/jobskill/` code -

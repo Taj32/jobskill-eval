@@ -228,7 +228,7 @@ skills:
   a: [retrieval augmented generation, retrieval-augmented generation, retrieval augmented, rag pipelines, rag systems]
 - c: llms
   cat: ml_method
-  a: [llm, large language models, large language model, generative ai, genai, gen ai, foundation models, ai tools, generative ai tools]
+  a: [llm, large language models, large language model, generative ai, genai, gen ai, foundation models, ai tools, generative ai tools, llm tools]
 - c: prompt engineering
   cat: ml_method
   a: [prompt design, prompting]
@@ -237,7 +237,8 @@ skills:
   a: [finetuning, fine tuning, lora, qlora, peft, model fine-tuning]
 - c: ai agents
   cat: ml_method
-  a: [agents, agentic, agentic workflows, llm agents, multi-agent, agentic ai systems, agentic ai, agentic systems, ai agent systems]
+  a: [agents, agentic, agentic workflows, llm agents, multi-agent, agentic ai systems, agentic ai, agentic systems, ai agent systems, multi agent
+      systems, agentic frameworks, ai agent, agent frameworks]
 - c: embeddings
   cat: ml_method
   a: [text embeddings, embedding models]
@@ -253,7 +254,7 @@ skills:
   p: nlp
 - c: computer vision
   cat: ml_method
-  a: [image recognition, image classification, object detection]
+  a: [image recognition, image classification, object detection, computer vision system software]
 - c: medical image segmentation
   cat: ml_method
   a: [image segmentation, segmentation models, 3d segmentation]
@@ -264,10 +265,10 @@ skills:
 - {c: monai, cat: library, p: pytorch}
 - c: deep learning
   cat: ml_method
-  a: [neural networks, deep neural networks, dnn]
+  a: [neural networks, deep neural networks, dnn, deep learning systems]
 - c: machine learning
   cat: ml_method
-  a: [ml, machine-learning, ml models, predictive modeling, predictive models]
+  a: [ml, machine-learning, ml models, predictive modeling, predictive models, machine learning frameworks, ml frameworks, ml framework]
 - c: reinforcement learning
   cat: ml_method
   a: [rl, rlhf]
@@ -279,7 +280,8 @@ skills:
   a: [statistical analysis, statistical modeling, statistical methods, applied statistics]
 - c: a/b testing
   cat: ml_method
-  a: [ab testing, experimentation, experiment design, hypothesis testing, controlled experiments]
+  a: [ab testing, experimentation, experiment design, hypothesis testing, controlled experiments, experimental design, experimentation tooling,
+    a/b testing frameworks]
   p: statistics
 - c: causal inference
   cat: ml_method
@@ -387,7 +389,7 @@ skills:
   a: [oracle health, oracle cerner]
 - c: ehr data
   cat: domain_standard
-  a: [ehr, emr, electronic health records, electronic medical records, electronic health record]
+  a: [ehr, emr, electronic health records, electronic medical records, electronic health record, emr systems]
 - c: claims data
   cat: domain_standard
   a: [medical claims, insurance claims, healthcare claims, claims analytics]
@@ -563,10 +565,10 @@ skills:
   a: [large-scale data, large scale data]
 - c: data visualization
   cat: tool
-  a: [dashboards, dashboarding, data visualisation, visualization tools, reporting dashboards]
+  a: [dashboards, dashboarding, data visualisation, visualization tools, reporting dashboards, data visualization tools]
 - c: business intelligence
   cat: tool
-  a: [bi, bi tools, bi reporting]
+  a: [bi, bi tools, bi reporting, bi tool, business intelligence platform, business intelligence tools]
 - c: tableau
   cat: tool
   a: [tableau desktop, tableau server]
@@ -592,7 +594,8 @@ skills:
 - {c: github actions, cat: tool, p: ci/cd}
 - c: ci/cd
   cat: tool
-  a: [cicd, ci cd, continuous integration, continuous delivery, continuous deployment, build pipelines, ci/cd pipelines, ci/cd pipeline]
+  a: [cicd, ci cd, continuous integration, continuous delivery, continuous deployment, build pipelines, ci/cd pipelines, ci/cd pipeline, ci/cd
+      systems]
 - {c: jenkins, cat: tool, p: ci/cd}
 - c: docker
   cat: tool
@@ -612,7 +615,7 @@ skills:
 - {c: datadog, cat: tool, p: observability}
 - c: observability
   cat: tool
-  a: [monitoring and observability, application monitoring, logging and monitoring, telemetry]
+  a: [monitoring and observability, application monitoring, logging and monitoring, telemetry, observability tooling]
 - c: hugging face spaces
   cat: tool
   a: [hf spaces, huggingface spaces]
@@ -624,7 +627,8 @@ skills:
 - {c: junit, cat: tool, p: java}
 - c: unit testing
   cat: tool
-  a: [unit tests, test automation, integration testing, tdd, test-driven development, automated testing, testing, software testing]
+  a: [unit tests, test automation, integration testing, tdd, test-driven development, automated testing, testing, software testing, automated
+      testing frameworks]
 - {c: selenium, cat: tool}
 - {c: cypress, cat: tool}
 - {c: k6, cat: tool}
@@ -710,10 +714,11 @@ skills:
   a: [database, relational databases, database management, rdbms]
 - c: ai coding assistants
   cat: tool
-  a: [claude code, codex, cursor, github copilot, copilot, windsurf, ai coding tools, ai-assisted coding, ai-assisted development, ai pair programming]
+  a: [claude code, codex, cursor, github copilot, copilot, windsurf, ai coding tools, ai-assisted coding, ai-assisted development, ai pair programming,
+    ai assisted development tools]
 - c: robotics
   cat: domain_standard
-  a: [robotics engineering, robot control, robotic systems]
+  a: [robotics engineering, robot control, robotic systems, robotics software]
 - c: ros
   cat: framework
   a: [ROS, ROS 2, ROS2, Robot Operating System]
@@ -763,7 +768,7 @@ skills:
   p: embedded systems
 - c: embedded linux
   cat: tool
-  a: [yocto]
+  a: [yocto, embedded linux development]
   p: embedded systems
 - {c: i2c, cat: tool, p: embedded systems}
 - c: spi

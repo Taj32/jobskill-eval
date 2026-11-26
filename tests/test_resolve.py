@@ -2,7 +2,7 @@ from jobskill.config import ROOT
 from jobskill.extract.normalize import Dictionary
 from jobskill.extract.resolve import resolve_mentions
 
-DICT = Dictionary.load(ROOT / "config" / "skills.yaml")
+DICT = Dictionary.load(ROOT / "tests" / "fixtures" / "skills_seed.yaml")
 
 
 def row(pid, surface, guess="", canonical=None, req="required", cat="tool", quote="q"):

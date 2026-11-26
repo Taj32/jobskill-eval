@@ -1,0 +1,41 @@
+kind,skill,postings
+missed,new:data analysis,5
+missed,new:data labeling,3
+missed,new:software engineering,2
+missed,new:evaluation framework,2
+missed,new:tool,2
+missed,new:reliability,2
+missed,c,2
+missed,new:debugging,2
+missed,new:report,2
+missed,new:computer science,2
+missed,new:production code,2
+missed,go,2
+missed,new:reporting,2
+missed,new:required python,1
+missed,new:function calling,1
+missed,new:structured output,1
+missed,new:retrieval augmented workflow,1
+missed,new:evaluation criteria,1
+missed,new:test harnesse,1
+missed,new:gpt,1
+over_extracted,unit testing,4
+over_extracted,machine learning,4
+over_extracted,llms,3
+over_extracted,ai agents,3
+over_extracted,business intelligence,3
+over_extracted,cloud computing,2
+over_extracted,optimization,2
+over_extracted,data engineering,2
+over_extracted,data structures and algorithms,2
+over_extracted,fine-tuning,2
+over_extracted,python,1
+over_extracted,explainability,1
+over_extracted,agile,1
+over_extracted,databases,1
+over_extracted,data science,1
+over_extracted,openai api,1
+over_extracted,llm apis,1
+over_extracted,rest apis,1
+over_extracted,robotics,1
+over_extracted,data quality,1

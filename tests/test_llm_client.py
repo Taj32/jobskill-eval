@@ -256,3 +256,22 @@ def test_ollama_not_running_says_how_to_start_it():
     with pytest.raises(LlmError) as exc:
         OllamaClient(host=f"http://127.0.0.1:{port}", timeout_s=2).complete_json("s", "u", SCHEMA, "n")
     assert "ollama serve" in str(exc.value)
+
+
+def test_examples_become_prior_chat_turns_for_groq_and_ollama():
+    from jobskill.llm.client import build_messages
+    ex = [("u1", "a1"), ("u2", "a2")]
+    assert [m["role"] for m in build_messages("sys", "final", ex)] == ["system", "user", "assistant", "user", "assistant", "user"]
+    assert build_messages("sys", "final", None) == [{"role": "system", "content": "sys"}, {"role": "user", "content": "final"}]
+    client, sdk, _ = make([resp()])
+    client.complete_json("sys", "final", SCHEMA, "n", examples=ex)
+    msgs = sdk.calls[0]["messages"]
+    assert [m["content"] for m in msgs] == ["sys", "u1", "a1", "u2", "a2", "final"]
+    server, h = serve([(200, ok_body())])
+    try:
+        ollama(server).complete_json("sys", "final", SCHEMA, "n", examples=ex)
+    finally:
+        server.shutdown()
+    sent = h.seen[0][1]["messages"]
+    assert [m["role"] for m in sent] == ["system", "user", "assistant", "user", "assistant", "user"]
+    assert [m["content"] for m in sent][1:] == ["u1", "a1", "u2", "a2", "final"]

@@ -8,7 +8,7 @@ from jobskill.extract.evidence import check_evidence, normalize_for_match
 from jobskill.extract.normalize import Dictionary, DictionaryError, Entry
 from jobskill.extract.schema import EXTRACTION_SCHEMA, validate_payload
 
-DICT = Dictionary.load(ROOT / "config" / "skills.yaml")
+DICT = Dictionary.load(ROOT / "tests" / "fixtures" / "skills_seed.yaml")
 FIX = Path(__file__).parent / "fixtures"
 
 
@@ -105,10 +105,12 @@ def test_validate_payload_accepts_good_and_rejects_every_kind_of_bad():
 
 # ---------------- dictionary ----------------
 def test_shipped_dictionary_is_valid_and_covers_every_truth_file_skill():
+    """The ONLY test that reads the live, user-edited dictionary (the rest use a frozen seed copy)."""
+    live = Dictionary.load(ROOT / "config" / "skills.yaml")
     names = (FIX / "truth_canonicals.txt").read_text(encoding="utf-8").split()
     truth = [ln for ln in (FIX / "truth_canonicals.txt").read_text(encoding="utf-8").splitlines() if ln]
     assert len(truth) == 66 and names
-    missing = [t for t in truth if t not in DICT.entries]
+    missing = [t for t in truth if t not in live.entries]
     assert not missing, f"truth skills missing from config/skills.yaml (their `have` would never apply): {missing}"
 
 

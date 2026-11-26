@@ -1,0 +1,1308 @@
+{
+ "results": {
+  "e0": {
+   "extractor": "e0",
+   "version": "keyword/e0_8edc13d6",
+   "metrics": {
+    "tp": 124,
+    "fp": 49,
+    "fn": 266,
+    "n_gold": 390,
+    "n_pred": 173,
+    "micro_precision": 0.7167630057803468,
+    "micro_recall": 0.31794871794871793,
+    "micro_f1": 0.4404973357015986,
+    "macro_f1": 0.8625951825951825,
+    "requirement_accuracy": 0.6774193548387096,
+    "unsupported_rate": 0.2832369942196532,
+    "by_category": {
+     "cloud": {
+      "tp": 8,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888
+     },
+     "data_infra": {
+      "tp": 19,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8260869565217391,
+      "recall": 0.9047619047619048,
+      "f1": 0.8636363636363636
+     },
+     "domain_standard": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "framework": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "language": {
+      "tp": 29,
+      "fp": 2,
+      "fn": 5,
+      "precision": 0.9354838709677419,
+      "recall": 0.8529411764705882,
+      "f1": 0.8923076923076924
+     },
+     "library": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 14,
+      "fp": 20,
+      "fn": 2,
+      "precision": 0.4117647058823529,
+      "recall": 0.875,
+      "f1": 0.56
+     },
+     "tool": {
+      "tp": 45,
+      "fp": 18,
+      "fn": 0,
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1": 0.8333333333333334
+     },
+     "unmapped": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 257,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.6141732283464567,
+      0.7952380952380952
+     ],
+     "micro_recall": [
+      0.23873873873873874,
+      0.4067357512953368
+     ],
+     "micro_f1": [
+      0.34563106796116505,
+      0.532871972318339
+     ],
+     "macro_f1": [
+      0.7864044989064808,
+      0.8971804262870736
+     ],
+     "requirement_accuracy": [
+      0.5177304964539007,
+      0.8013698630136986
+     ],
+     "unsupported_rate": [
+      0.20487804878048776,
+      0.38607594936708856
+     ]
+    },
+    "n_postings": 20
+   },
+   "errors": {
+    "most_missed": [
+     [
+      "new:data analysis",
+      5
+     ],
+     [
+      "new:data labeling",
+      3
+     ],
+     [
+      "new:software engineering",
+      2
+     ],
+     [
+      "new:evaluation framework",
+      2
+     ],
+     [
+      "new:tool",
+      2
+     ],
+     [
+      "new:reliability",
+      2
+     ],
+     [
+      "c",
+      2
+     ],
+     [
+      "new:debugging",
+      2
+     ],
+     [
+      "new:report",
+      2
+     ],
+     [
+      "new:computer science",
+      2
+     ],
+     [
+      "new:production code",
+      2
+     ],
+     [
+      "go",
+      2
+     ],
+     [
+      "new:reporting",
+      2
+     ],
+     [
+      "new:required python",
+      1
+     ],
+     [
+      "new:function calling",
+      1
+     ],
+     [
+      "new:structured output",
+      1
+     ],
+     [
+      "new:retrieval augmented workflow",
+      1
+     ],
+     [
+      "new:evaluation criteria",
+      1
+     ],
+     [
+      "new:test harnesse",
+      1
+     ],
+     [
+      "new:gpt",
+      1
+     ]
+    ],
+    "most_over_extracted": [
+     [
+      "unit testing",
+      4
+     ],
+     [
+      "machine learning",
+      4
+     ],
+     [
+      "llms",
+      3
+     ],
+     [
+      "ai agents",
+      3
+     ],
+     [
+      "business intelligence",
+      3
+     ],
+     [
+      "cloud computing",
+      2
+     ],
+     [
+      "optimization",
+      2
+     ],
+     [
+      "data engineering",
+      2
+     ],
+     [
+      "data structures and algorithms",
+      2
+     ],
+     [
+      "fine-tuning",
+      2
+     ],
+     [
+      "python",
+      1
+     ],
+     [
+      "explainability",
+      1
+     ],
+     [
+      "agile",
+      1
+     ],
+     [
+      "databases",
+      1
+     ],
+     [
+      "data science",
+      1
+     ],
+     [
+      "openai api",
+      1
+     ],
+     [
+      "llm apis",
+      1
+     ],
+     [
+      "rest apis",
+      1
+     ],
+     [
+      "robotics",
+      1
+     ],
+     [
+      "data quality",
+      1
+     ]
+    ]
+   },
+   "evidence": null,
+   "cost_latency": {
+    "n": 20,
+    "latency_s_per_1000": 67.26576999990357,
+    "hosted_equivalent_usd_per_1000": 0.0,
+    "tokens_in_per_posting": 0.0,
+    "tokens_out_per_posting": 0.0
+   },
+   "closed": {
+    "tp": 124,
+    "fp": 49,
+    "fn": 9,
+    "n_gold": 133,
+    "n_pred": 173,
+    "micro_precision": 0.7167630057803468,
+    "micro_recall": 0.9323308270676691,
+    "micro_f1": 0.8104575163398693,
+    "macro_f1": 0.8625951825951825,
+    "requirement_accuracy": 0.6774193548387096,
+    "unsupported_rate": 0.2832369942196532,
+    "by_category": {
+     "cloud": {
+      "tp": 8,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888
+     },
+     "data_infra": {
+      "tp": 19,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8260869565217391,
+      "recall": 0.9047619047619048,
+      "f1": 0.8636363636363636
+     },
+     "domain_standard": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "framework": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "language": {
+      "tp": 29,
+      "fp": 2,
+      "fn": 5,
+      "precision": 0.9354838709677419,
+      "recall": 0.8529411764705882,
+      "f1": 0.8923076923076924
+     },
+     "library": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 14,
+      "fp": 20,
+      "fn": 2,
+      "precision": 0.4117647058823529,
+      "recall": 0.875,
+      "f1": 0.56
+     },
+     "tool": {
+      "tp": 45,
+      "fp": 18,
+      "fn": 0,
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1": 0.8333333333333334
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.6141732283464567,
+      0.7952380952380952
+     ],
+     "micro_recall": [
+      0.8920863309352518,
+      0.968421052631579
+     ],
+     "micro_f1": [
+      0.7350993377483444,
+      0.8654353562005277
+     ],
+     "macro_f1": [
+      0.7864044989064808,
+      0.8971804262870736
+     ],
+     "requirement_accuracy": [
+      0.5177304964539007,
+      0.8013698630136986
+     ],
+     "unsupported_rate": [
+      0.20487804878048776,
+      0.38607594936708856
+     ]
+    },
+    "n_postings": 20
+   },
+   "empty_postings": [],
+   "req_confusion": {
+    "required": {
+     "required": 40,
+     "unspecified": 3,
+     "preferred": 7
+    },
+    "preferred": {
+     "preferred": 29,
+     "unspecified": 16,
+     "required": 8
+    },
+    "unspecified": {
+     "unspecified": 15,
+     "preferred": 1,
+     "required": 5
+    }
+   }
+  },
+  "e2": {
+   "extractor": "e2",
+   "version": "ollama:gpt-oss:20b / e2_v2",
+   "metrics": {
+    "tp": 129,
+    "fp": 15,
+    "fn": 261,
+    "n_gold": 390,
+    "n_pred": 144,
+    "micro_precision": 0.8958333333333334,
+    "micro_recall": 0.33076923076923076,
+    "micro_f1": 0.48314606741573035,
+    "macro_f1": 0.7512676753748183,
+    "requirement_accuracy": 0.7751937984496124,
+    "unsupported_rate": 0.10416666666666663,
+    "by_category": {
+     "cloud": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+     },
+     "data_infra": {
+      "tp": 10,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.9090909090909091,
+      "recall": 0.47619047619047616,
+      "f1": 0.625
+     },
+     "framework": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091
+     },
+     "language": {
+      "tp": 29,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.9666666666666667,
+      "recall": 0.8529411764705882,
+      "f1": 0.90625
+     },
+     "library": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 11,
+      "precision": 1.0,
+      "recall": 0.3125,
+      "f1": 0.47619047619047616
+     },
+     "tool": {
+      "tp": 25,
+      "fp": 4,
+      "fn": 20,
+      "precision": 0.8620689655172413,
+      "recall": 0.5555555555555556,
+      "f1": 0.6756756756756757
+     },
+     "unmapped": {
+      "tp": 47,
+      "fp": 8,
+      "fn": 210,
+      "precision": 0.8545454545454545,
+      "recall": 0.1828793774319066,
+      "f1": 0.30128205128205127
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.8217054263565892,
+      0.9568965517241379
+     ],
+     "micro_recall": [
+      0.2616822429906542,
+      0.39086294416243655
+     ],
+     "micro_f1": [
+      0.3983903420523139,
+      0.5507246376811594
+     ],
+     "macro_f1": [
+      0.5955493781580738,
+      0.8552476508998248
+     ],
+     "requirement_accuracy": [
+      0.6185567010309279,
+      0.8848484848484849
+     ],
+     "unsupported_rate": [
+      0.043165467625899234,
+      0.1785714285714286
+     ]
+    },
+    "n_postings": 20
+   },
+   "errors": {
+    "most_missed": [
+     [
+      "new:data analysis",
+      5
+     ],
+     [
+      "data visualization",
+      4
+     ],
+     [
+      "code review",
+      3
+     ],
+     [
+      "data quality",
+      3
+     ],
+     [
+      "new:data labeling",
+      3
+     ],
+     [
+      "new:software engineering",
+      2
+     ],
+     [
+      "new:tool",
+      2
+     ],
+     [
+      "new:reliability",
+      2
+     ],
+     [
+      "llms",
+      2
+     ],
+     [
+      "new:debugging",
+      2
+     ],
+     [
+      "new:report",
+      2
+     ],
+     [
+      "new:computer science",
+      2
+     ],
+     [
+      "new:production code",
+      2
+     ],
+     [
+      "machine learning",
+      2
+     ],
+     [
+      "sql",
+      2
+     ],
+     [
+      "new:reporting",
+      2
+     ],
+     [
+      "new:required python",
+      1
+     ],
+     [
+      "new:evaluation criteria",
+      1
+     ],
+     [
+      "new:test harnesse",
+      1
+     ],
+     [
+      "new:gpt",
+      1
+     ]
+    ],
+    "most_over_extracted": [
+     [
+      "python",
+      1
+     ],
+     [
+      "new:simulation and hil environment",
+      1
+     ],
+     [
+      "new:secure software development and cybersecurity best practice",
+      1
+     ],
+     [
+      "new:agile or iterative development methodologie",
+      1
+     ],
+     [
+      "new:software verification validation and integration in defense environment",
+      1
+     ],
+     [
+      "openai api",
+      1
+     ],
+     [
+      "llm apis",
+      1
+     ],
+     [
+      "new:c++ and webassembly",
+      1
+     ],
+     [
+      "new:python scientific stack",
+      1
+     ],
+     [
+      "dynamodb",
+      1
+     ],
+     [
+      "new:widesurf",
+      1
+     ],
+     [
+      "node.js",
+      1
+     ],
+     [
+      "new:owasp",
+      1
+     ],
+     [
+      "linux",
+      1
+     ],
+     [
+      "power bi",
+      1
+     ]
+    ]
+   },
+   "evidence": {
+    "failed": 10,
+    "total": 154,
+    "rate": 0.06493506493506493
+   },
+   "cost_latency": {
+    "n": 20,
+    "latency_s_per_1000": 7402.383434999865,
+    "hosted_equivalent_usd_per_1000": 0.32775000000000004,
+    "tokens_in_per_posting": 1808.6,
+    "tokens_out_per_posting": 640.35
+   },
+   "closed": {
+    "tp": 82,
+    "fp": 7,
+    "fn": 51,
+    "n_gold": 133,
+    "n_pred": 89,
+    "micro_precision": 0.9213483146067416,
+    "micro_recall": 0.6165413533834586,
+    "micro_f1": 0.7387387387387387,
+    "macro_f1": 0.7512676753748183,
+    "requirement_accuracy": 0.8536585365853658,
+    "unsupported_rate": 0.0786516853932584,
+    "by_category": {
+     "cloud": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+     },
+     "data_infra": {
+      "tp": 10,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.9090909090909091,
+      "recall": 0.47619047619047616,
+      "f1": 0.625
+     },
+     "framework": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091
+     },
+     "language": {
+      "tp": 29,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.9666666666666667,
+      "recall": 0.8529411764705882,
+      "f1": 0.90625
+     },
+     "library": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 11,
+      "precision": 1.0,
+      "recall": 0.3125,
+      "f1": 0.47619047619047616
+     },
+     "tool": {
+      "tp": 25,
+      "fp": 4,
+      "fn": 20,
+      "precision": 0.8620689655172413,
+      "recall": 0.5555555555555556,
+      "f1": 0.6756756756756757
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.8648648648648649,
+      0.9746835443037974
+     ],
+     "micro_recall": [
+      0.49074074074074076,
+      0.7216494845360825
+     ],
+     "micro_f1": [
+      0.632183908045977,
+      0.8152173913043478
+     ],
+     "macro_f1": [
+      0.5955493781580738,
+      0.8552476508998248
+     ],
+     "requirement_accuracy": [
+      0.7272727272727273,
+      0.9428571428571428
+     ],
+     "unsupported_rate": [
+      0.025974025974025983,
+      0.1351351351351351
+     ]
+    },
+    "n_postings": 20
+   },
+   "empty_postings": [
+    "greenhouse:figureai:4590702006",
+    "greenhouse:lovelytics:4248583009"
+   ],
+   "req_confusion": {
+    "required": {
+     "required": 46
+    },
+    "preferred": {
+     "preferred": 47,
+     "unspecified": 12,
+     "required": 5
+    },
+    "unspecified": {
+     "unspecified": 7,
+     "required": 8,
+     "preferred": 4
+    }
+   }
+  },
+  "e3": {
+   "extractor": "e3",
+   "version": "ollama:gpt-oss:20b / e2_v2+e3_v1+k3+ollama",
+   "metrics": {
+    "tp": 154,
+    "fp": 27,
+    "fn": 236,
+    "n_gold": 390,
+    "n_pred": 181,
+    "micro_precision": 0.850828729281768,
+    "micro_recall": 0.39487179487179486,
+    "micro_f1": 0.5394045534150613,
+    "macro_f1": 0.8401694580799058,
+    "requirement_accuracy": 0.6688311688311688,
+    "unsupported_rate": 0.149171270718232,
+    "by_category": {
+     "cloud": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+     },
+     "data_infra": {
+      "tp": 15,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.9375,
+      "recall": 0.7142857142857143,
+      "f1": 0.8108108108108109
+     },
+     "framework": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "language": {
+      "tp": 32,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.9696969696969697,
+      "recall": 0.9411764705882353,
+      "f1": 0.9552238805970149
+     },
+     "library": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.8333333333333334,
+      "recall": 0.3125,
+      "f1": 0.45454545454545453
+     },
+     "tool": {
+      "tp": 28,
+      "fp": 4,
+      "fn": 17,
+      "precision": 0.875,
+      "recall": 0.6222222222222222,
+      "f1": 0.7272727272727273
+     },
+     "unmapped": {
+      "tp": 58,
+      "fp": 20,
+      "fn": 199,
+      "precision": 0.7435897435897436,
+      "recall": 0.22568093385214008,
+      "f1": 0.34626865671641793
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.7771428571428571,
+      0.9162303664921466
+     ],
+     "micro_recall": [
+      0.3108433734939759,
+      0.48247978436657685
+     ],
+     "micro_f1": [
+      0.44964028776978415,
+      0.6210995542347697
+     ],
+     "macro_f1": [
+      0.7796392496392496,
+      0.8883039045577744
+     ],
+     "requirement_accuracy": [
+      0.5083333333333333,
+      0.8136645962732919
+     ],
+     "unsupported_rate": [
+      0.08383233532934131,
+      0.22289156626506024
+     ]
+    },
+    "n_postings": 20
+   },
+   "errors": {
+    "most_missed": [
+     [
+      "new:data analysis",
+      5
+     ],
+     [
+      "data visualization",
+      4
+     ],
+     [
+      "code review",
+      3
+     ],
+     [
+      "data quality",
+      3
+     ],
+     [
+      "new:data labeling",
+      3
+     ],
+     [
+      "new:software engineering",
+      2
+     ],
+     [
+      "new:evaluation framework",
+      2
+     ],
+     [
+      "new:tool",
+      2
+     ],
+     [
+      "new:reliability",
+      2
+     ],
+     [
+      "new:debugging",
+      2
+     ],
+     [
+      "new:report",
+      2
+     ],
+     [
+      "new:computer science",
+      2
+     ],
+     [
+      "new:reporting",
+      2
+     ],
+     [
+      "new:required python",
+      1
+     ],
+     [
+      "new:function calling",
+      1
+     ],
+     [
+      "new:structured output",
+      1
+     ],
+     [
+      "prompt engineering",
+      1
+     ],
+     [
+      "new:retrieval augmented workflow",
+      1
+     ],
+     [
+      "new:evaluation criteria",
+      1
+     ],
+     [
+      "new:test harnesse",
+      1
+     ]
+    ],
+    "most_over_extracted": [
+     [
+      "python",
+      1
+     ],
+     [
+      "new:protein language model",
+      1
+     ],
+     [
+      "new:microscopy dataset",
+      1
+     ],
+     [
+      "new:gnc",
+      1
+     ],
+     [
+      "new:fpga",
+      1
+     ],
+     [
+      "new:hil",
+      1
+     ],
+     [
+      "new:simulation",
+      1
+     ],
+     [
+      "agile",
+      1
+     ],
+     [
+      "new:web application",
+      1
+     ],
+     [
+      "openai api",
+      1
+     ],
+     [
+      "llm apis",
+      1
+     ],
+     [
+      "new:evaluation framework",
+      1
+     ],
+     [
+      "new:gpu cluster",
+      1
+     ],
+     [
+      "new:petabytes of data",
+      1
+     ],
+     [
+      "new:data strategy",
+      1
+     ],
+     [
+      "new:cloud migration",
+      1
+     ],
+     [
+      "new:modernization",
+      1
+     ],
+     [
+      "new:large ml model",
+      1
+     ],
+     [
+      "dynamodb",
+      1
+     ],
+     [
+      "new:widesurf",
+      1
+     ]
+    ]
+   },
+   "evidence": {
+    "failed": 4,
+    "total": 186,
+    "rate": 0.021505376344086023
+   },
+   "cost_latency": {
+    "n": 20,
+    "latency_s_per_1000": 9615.074794999964,
+    "hosted_equivalent_usd_per_1000": 0.635415,
+    "tokens_in_per_posting": 6339.8,
+    "tokens_out_per_posting": 533.1
+   },
+   "closed": {
+    "tp": 96,
+    "fp": 7,
+    "fn": 37,
+    "n_gold": 133,
+    "n_pred": 103,
+    "micro_precision": 0.9320388349514563,
+    "micro_recall": 0.7218045112781954,
+    "micro_f1": 0.8135593220338984,
+    "macro_f1": 0.8401694580799058,
+    "requirement_accuracy": 0.6979166666666666,
+    "unsupported_rate": 0.06796116504854366,
+    "by_category": {
+     "cloud": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+     },
+     "data_infra": {
+      "tp": 15,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.9375,
+      "recall": 0.7142857142857143,
+      "f1": 0.8108108108108109
+     },
+     "framework": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "language": {
+      "tp": 32,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.9696969696969697,
+      "recall": 0.9411764705882353,
+      "f1": 0.9552238805970149
+     },
+     "library": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "ml_method": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.8333333333333334,
+      "recall": 0.3125,
+      "f1": 0.45454545454545453
+     },
+     "tool": {
+      "tp": 28,
+      "fp": 4,
+      "fn": 17,
+      "precision": 0.875,
+      "recall": 0.6222222222222222,
+      "f1": 0.7272727272727273
+     }
+    },
+    "ci95": {
+     "micro_precision": [
+      0.8888888888888888,
+      0.974025974025974
+     ],
+     "micro_recall": [
+      0.6737588652482269,
+      0.7835051546391752
+     ],
+     "micro_f1": [
+      0.7767857142857143,
+      0.8558951965065502
+     ],
+     "macro_f1": [
+      0.7796392496392496,
+      0.8883039045577744
+     ],
+     "requirement_accuracy": [
+      0.4943820224719101,
+      0.8604651162790697
+     ],
+     "unsupported_rate": [
+      0.02608695652173909,
+      0.11111111111111116
+     ]
+    },
+    "n_postings": 20
+   },
+   "empty_postings": [
+    "greenhouse:figureai:4590702006"
+   ],
+   "req_confusion": {
+    "required": {
+     "required": 50,
+     "preferred": 2
+    },
+    "preferred": {
+     "preferred": 49,
+     "required": 17,
+     "unspecified": 8
+    },
+    "unspecified": {
+     "required": 17,
+     "unspecified": 4,
+     "preferred": 7
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "e0": {
+   "spearman": 0.7275913381049149,
+   "jaccard_top_n": 0.5789473684210527,
+   "entering": [
+    "ai agents",
+    "cloud computing",
+    "cpt",
+    "data engineering",
+    "data structures and algorithms",
+    "databases",
+    "linux",
+    "software security"
+   ],
+   "exiting": [
+    "a/b testing",
+    "c",
+    "data quality",
+    "go",
+    "google cloud",
+    "javascript",
+    "spark",
+    "tensorflow"
+   ],
+   "n_gold_top": 30,
+   "n_ext_top": 30,
+   "spearman_ci95": [
+    0.5831455292952042,
+    0.7978131202014537
+   ],
+   "jaccard_ci95": [
+    0.5384615384615384,
+    0.7647058823529411
+   ]
+  },
+  "e2": {
+   "spearman": 0.6486234883597689,
+   "jaccard_top_n": 0.5789473684210527,
+   "entering": [
+    "dbt",
+    "dynamodb",
+    "linux",
+    "node.js",
+    "nosql",
+    "openai api",
+    "oracle",
+    "prompt engineering"
+   ],
+   "exiting": [
+    "a/b testing",
+    "cassandra",
+    "code review",
+    "data quality",
+    "google cloud",
+    "scala",
+    "spark",
+    "statistics"
+   ],
+   "n_gold_top": 30,
+   "n_ext_top": 30,
+   "spearman_ci95": [
+    0.4709653368231625,
+    0.7766535957098798
+   ],
+   "jaccard_ci95": [
+    0.46153846153846156,
+    0.71875
+   ]
+  },
+  "e3": {
+   "spearman": 0.7434227392259666,
+   "jaccard_top_n": 0.7142857142857143,
+   "entering": [
+    "agile",
+    "dbt",
+    "dynamodb",
+    "kubernetes",
+    "openai api"
+   ],
+   "exiting": [
+    "a/b testing",
+    "code review",
+    "data quality",
+    "google cloud",
+    "statistics"
+   ],
+   "n_gold_top": 30,
+   "n_ext_top": 30,
+   "spearman_ci95": [
+    0.5641337773576119,
+    0.8118061549234679
+   ],
+   "jaccard_ci95": [
+    0.5,
+    0.78125
+   ]
+  }
+ }
+}

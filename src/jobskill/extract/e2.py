@@ -59,7 +59,7 @@ def build_user_message(title: str, text: str) -> str:
 
 def extract_posting(
     client: LlmClient, posting_id: str, title: str, text: str, prompt: str, dictionary: Dictionary,
-    max_chars: int = 12000,
+    max_chars: int = 12000, examples: list[tuple[str, str]] | None = None,
 ) -> E2Outcome:
     sent = text[:max_chars]
     out = E2Outcome(posting_id=posting_id, status="error", truncated=len(text) > max_chars)
@@ -67,7 +67,8 @@ def extract_posting(
     payload: ExtractionResult | None = None
     for attempt in range(2):  # first try + one repair retry
         try:
-            res = client.complete_json(prompt, user, EXTRACTION_SCHEMA, "job_extraction")
+            res = (client.complete_json(prompt, user, EXTRACTION_SCHEMA, "job_extraction", examples=examples)
+                   if examples else client.complete_json(prompt, user, EXTRACTION_SCHEMA, "job_extraction"))
         except BudgetExhausted:
             raise  # the run loop stops cleanly and resumes later
         except LlmError as exc:

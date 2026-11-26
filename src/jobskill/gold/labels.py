@@ -19,6 +19,24 @@ def _now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
+def replay_events(events: list[dict]) -> tuple[dict, dict]:
+    labels: dict[tuple[str, int], dict[str, dict]] = {}
+    done: dict[tuple[str, int], str] = {}
+    for e in events:
+        k = (e.get("posting_id"), e.get("pass"))
+        act = e.get("action")
+        if act == "add":
+            labels.setdefault(k, {})[e["key"]] = {"requirement": e["requirement"], "surface": e.get("surface"),
+                                                  "ts": e["ts"], "source": e.get("source", "manual")}
+        elif act == "remove":
+            labels.get(k, {}).pop(e.get("key"), None)
+        elif act == "done":
+            done[k] = e["ts"]
+        elif act == "reopen":
+            done.pop(k, None)
+    return labels, done
+
+
 class LabelStore:
     def __init__(self, path: Path, annotator: str = "self") -> None:
         self.path, self.annotator = Path(path), annotator
@@ -67,22 +85,50 @@ class LabelStore:
     def replay(self) -> tuple[dict, dict]:
         """Return (labels, done): labels[(posting_id, pass)][key] = {requirement, surface, ts, source};
         done[(posting_id, pass)] = timestamp of the latest `done` that is not followed by `reopen`."""
-        labels: dict[tuple[str, int], dict[str, dict]] = {}
-        done: dict[tuple[str, int], str] = {}
-        for e in self.events():
-            k = (e.get("posting_id"), e.get("pass"))
-            act = e.get("action")
-            if act == "add":
-                labels.setdefault(k, {})[e["key"]] = {"requirement": e["requirement"], "surface": e.get("surface"),
-                                                      "ts": e["ts"], "source": e.get("source", "manual")}
-            elif act == "remove":
-                labels.get(k, {}).pop(e.get("key"), None)
-            elif act == "done":
-                done[k] = e["ts"]
-            elif act == "reopen":
-                done.pop(k, None)
-        return labels, done
+        return replay_events(self.events())
 
     def state(self, posting_id: str, pass_no: int) -> dict[str, dict]:
         """Labels of ONE pass only: the other pass is never exposed (pass 1 stays hidden while re-labeling)."""
         return self.replay()[0].get((posting_id, pass_no), {})
+
+
+def snapshot_at_first_done(events: list[dict]) -> dict[tuple, dict[str, dict]]:
+    """Labels of each (posting, pass) exactly as they stood at the FIRST `done`, before any later reopen/edit.
+
+    This is the human-only version of pass 1 when edits followed an external cross-check; it is the fair side
+    to compare with an independent pass 2.
+    """
+    cur: dict[tuple, dict[str, dict]] = {}
+    snap: dict[tuple, dict[str, dict]] = {}
+    for e in events:
+        k = (e.get("posting_id"), e.get("pass"))
+        act = e.get("action")
+        if act == "add":
+            cur.setdefault(k, {})[e["key"]] = {"requirement": e["requirement"], "surface": e.get("surface"),
+                                               "ts": e["ts"], "source": e.get("source", "manual")}
+        elif act == "remove":
+            cur.get(k, {}).pop(e.get("key"), None)
+        elif act == "done" and k not in snap:
+            snap[k] = {key: dict(v) for key, v in cur.get(k, {}).items()}
+    return snap
+
+
+def revision_summary(events: list[dict], pass_no: int = 1) -> dict:
+    """What changed after the first `done` (final labels vs the first-done snapshot)."""
+    final, _ = replay_events(events)
+    snap = snapshot_at_first_done(events)
+    added = removed = changed = 0
+    touched = set()
+    for (pid, p), first in snap.items():
+        if p != pass_no:
+            continue
+        now = final.get((pid, p), {})
+        a = set(now) - set(first)
+        r = set(first) - set(now)
+        c = {k for k in set(now) & set(first) if now[k]["requirement"] != first[k]["requirement"]}
+        added, removed, changed = added + len(a), removed + len(r), changed + len(c)
+        if a or r or c:
+            touched.add(pid)
+    reopened = sum(1 for e in events if e.get("action") == "reopen" and e.get("pass") == pass_no)
+    return {"postings_with_changes": len(touched), "skills_added": added, "skills_removed": removed,
+            "requirement_changed": changed, "reopen_events": reopened}

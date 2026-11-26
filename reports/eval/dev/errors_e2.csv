@@ -1,0 +1,36 @@
+kind,skill,postings
+missed,new:data analysis,5
+missed,data visualization,4
+missed,code review,3
+missed,data quality,3
+missed,new:data labeling,3
+missed,new:software engineering,2
+missed,new:tool,2
+missed,new:reliability,2
+missed,llms,2
+missed,new:debugging,2
+missed,new:report,2
+missed,new:computer science,2
+missed,new:production code,2
+missed,machine learning,2
+missed,sql,2
+missed,new:reporting,2
+missed,new:required python,1
+missed,new:evaluation criteria,1
+missed,new:test harnesse,1
+missed,new:gpt,1
+over_extracted,python,1
+over_extracted,new:simulation and hil environment,1
+over_extracted,new:secure software development and cybersecurity best practice,1
+over_extracted,new:agile or iterative development methodologie,1
+over_extracted,new:software verification validation and integration in defense environment,1
+over_extracted,openai api,1
+over_extracted,llm apis,1
+over_extracted,new:c++ and webassembly,1
+over_extracted,new:python scientific stack,1
+over_extracted,dynamodb,1
+over_extracted,new:widesurf,1
+over_extracted,node.js,1
+over_extracted,new:owasp,1
+over_extracted,linux,1
+over_extracted,power bi,1

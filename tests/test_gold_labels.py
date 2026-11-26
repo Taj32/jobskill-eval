@@ -9,7 +9,7 @@ from jobskill.gold.labels import LabelStore
 from jobskill.gold.quick import add_quick, resolve_entry, split_entries
 from jobskill.gold.status import days_since, progress, queue_order
 
-DICT = Dictionary.load(ROOT / "config" / "skills.yaml")
+DICT = Dictionary.load(ROOT / "tests" / "fixtures" / "skills_seed.yaml")
 
 
 # ---------------- LabelStore ----------------

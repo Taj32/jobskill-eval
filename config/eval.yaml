@@ -1,0 +1,14 @@
+# S6 evaluation settings. The test split is scored by `eval-score --split test` and E3 is run on it ONCE per
+# configuration (requires --confirm-final). Prompt/few-shot tuning uses the DEV split only.
+bootstrap: {n: 1000, seed: 7}                 # resamples of postings for confidence intervals
+sensitivity: {top_n: 30, n_boot: 300, seed: 13}
+audit: {n: 30, seed: 11}                      # false positives sampled for the manual hallucination audit
+e3:
+  k: 3                                        # few-shot examples, retrieved from the DEV split only
+  retriever: ollama                           # ollama (embeddings via Ollama) | tfidf (no model needed)
+  embed_model: nomic-embed-text               # `ollama pull nomic-embed-text`
+  example_chars: 4000                         # each example posting is truncated to this many characters
+  max_text_chars: 10000                       # the target posting is truncated to this many characters
+  num_ctx: 20480                              # E3 prompts are ~3x longer than E2; needs the room
+  prompt_label: e3_v1                          # e3_v2 was tried on dev and was worse on every metric
+mlflow: {experiment: jobskill-eval, tracking_db: data/mlflow.db}

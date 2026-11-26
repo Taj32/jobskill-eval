@@ -42,6 +42,7 @@ class RunSummary:
     cost_usd: float = 0.0
     latency_s: float = 0.0
     stopped_early: str | None = None
+    split: str = "corpus:main"
 
     @property
     def evidence_fail_rate(self) -> float | None:
@@ -88,18 +89,22 @@ def run_e2(
     store: ExtractionStore, client: LlmClient, dictionary: Dictionary, postings: list[PostingInput],
     prompt: str, prompt_version: str, max_chars: int = 12000,
     price: dict | None = None, run_id: str | None = None,
-    progress: Callable[[str], None] = print,
+    progress: Callable[[str], None] = print, extractor: str = "e2",
+    examples_fn: Callable[[PostingInput], list[tuple[str, str]] | None] | None = None,
+    split: str = "corpus:main",
 ) -> RunSummary:
+    """Run the LLM extractor over postings. extractor="e3" with `examples_fn` gives few-shot per posting."""
     price = price or {"input": 0.0, "output": 0.0}
-    summary = RunSummary(run_id or new_run_id("e2"), "e2", client.model, prompt_version,
-                         n_selected=len(postings))
-    done = store.done_ids("e2", client.model, prompt_version)
+    summary = RunSummary(run_id or new_run_id(extractor), extractor, client.model, prompt_version,
+                         n_selected=len(postings), split=split)
+    done = store.done_ids(extractor, client.model, prompt_version)
     todo = [p for p in postings if p.posting_id not in done]
     summary.n_already_done = len(postings) - len(todo)
     for i, p in enumerate(todo, 1):
         try:
             out: E2Outcome = extract_posting(client, p.posting_id, p.title, p.text, prompt,
-                                             dictionary, max_chars)
+                                             dictionary, max_chars,
+                                             examples=examples_fn(p) if examples_fn else None)
         except BudgetExhausted as exc:
             summary.stopped_early = str(exc)
             progress(f"STOPPED: {exc}. Re-run the same command later: finished postings are skipped.")
@@ -111,14 +116,14 @@ def run_e2(
         summary.n_truncated += int(out.truncated)
         if out.status != "ok":
             summary.n_failed += 1
-            store.save(summary.run_id, "e2", client.model, prompt_version, _row(out), [])
+            store.save(summary.run_id, extractor, client.model, prompt_version, _row(out), [])
             progress(f"[{i}/{len(todo)}] {p.posting_id}: {out.status.upper()} {'; '.join(out.problems)[:120]}")
             continue
         summary.n_ok += 1
         summary.skills_total += len(out.mentions)
         summary.skills_evidence_failed += sum(1 for m in out.mentions if not m.evidence_ok)
         summary.skills_unmatched += sum(1 for m in out.mentions if m.evidence_ok and not m.canonical)
-        store.save(summary.run_id, "e2", client.model, prompt_version, _row(out), out.mentions)
+        store.save(summary.run_id, extractor, client.model, prompt_version, _row(out), out.mentions)
         progress(f"[{i}/{len(todo)}] {p.posting_id}: {len(out.mentions)} skills, "
                  f"{sum(1 for m in out.mentions if not m.evidence_ok)} rejected, "
                  f"{out.prompt_tokens + out.completion_tokens} tokens")

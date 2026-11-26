@@ -1762,3 +1762,52 @@
 {"ts": "2026-11-25T23:43:10+00:00", "annotator": "self", "action": "add", "posting_id": "lever:redhorsecorp:011a33b4-6c60-4b2c-bd2d-0417b8520b83", "pass": 1, "key": "new:ai/ml workflows", "requirement": "unspecified", "surface": "AI/ML workflows", "source": "quick"}
 {"ts": "2026-11-25T23:43:10+00:00", "annotator": "self", "action": "add", "posting_id": "lever:redhorsecorp:011a33b4-6c60-4b2c-bd2d-0417b8520b83", "pass": 1, "key": "new:automated insight discovery", "requirement": "unspecified", "surface": "automated insight discovery", "source": "quick"}
 {"ts": "2026-11-25T23:43:13+00:00", "annotator": "self", "action": "done", "posting_id": "lever:redhorsecorp:011a33b4-6c60-4b2c-bd2d-0417b8520b83", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:biohub:7747517", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:biohub:7747517", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:biohub:7747517", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:brex:8864170002", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:brex:8864170002", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:brex:8864170002", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:constantcontact:8212432", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:constantcontact:8212432", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:constantcontact:8212432", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:datadog:6572669", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:datadog:6572669", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:datadog:6572669", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:figureai:4590702006", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:figureai:4590702006", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:figureai:4590702006", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:fiveringsllc:5349839008", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:fiveringsllc:5349839008", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:fiveringsllc:5349839008", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:grahamcapitalmanagement:4058503005", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:grahamcapitalmanagement:4058503005", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:grahamcapitalmanagement:4058503005", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:intersystems:7804516003", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:intersystems:7804516003", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:intersystems:7804516003", "pass": 1, "key": "new:university degree in nursing or a related healthcare discipline"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:intersystems:7804516003", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:networkbio:5445891008", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:networkbio:5445891008", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:networkbio:5445891008", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:pdtpartners:5403145", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:pdtpartners:5403145", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:pdtpartners:5403145", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:recidiviz:4657637006", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:recidiviz:4657637006", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:recidiviz:4657637006", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:vestwell:8108684003", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:vestwell:8108684003", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:vestwell:8108684003", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "greenhouse:wonderschool:8036581003", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "greenhouse:wonderschool:8036581003", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "greenhouse:wonderschool:8036581003", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "lever:economicmodeling:33baa88b-3388-4402-9a5c-b00914351277", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "lever:economicmodeling:33baa88b-3388-4402-9a5c-b00914351277", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "lever:economicmodeling:33baa88b-3388-4402-9a5c-b00914351277", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "lever:hive:8977b31f-787d-4b17-ab00-5825764774fe", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "lever:hive:8977b31f-787d-4b17-ab00-5825764774fe", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "lever:hive:8977b31f-787d-4b17-ab00-5825764774fe", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "reopen", "posting_id": "lever:planettechnologies:38ff5246-4074-4e57-ae32-07b8d7802fe5", "pass": 1}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "remove", "posting_id": "lever:planettechnologies:38ff5246-4074-4e57-ae32-07b8d7802fe5", "pass": 1, "key": "new:none"}
+{"ts": "2026-11-26T00:55:26+00:00", "annotator": "gold-lint-fix", "action": "done", "posting_id": "lever:planettechnologies:38ff5246-4074-4e57-ae32-07b8d7802fe5", "pass": 1}

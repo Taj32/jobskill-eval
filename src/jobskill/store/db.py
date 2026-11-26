@@ -262,7 +262,7 @@ class DuckStore:
     def save_run(self, summary, config: dict) -> None:
         self.conn.execute(
             "INSERT OR REPLACE INTO eval_runs VALUES (?,?,?,?,?,?,?,?,?,?)",
-            [summary.run_id, summary.extractor, summary.model, summary.prompt_version, "corpus:main",
+            [summary.run_id, summary.extractor, summary.model, summary.prompt_version, summary.split,
              json.dumps(config), json.dumps(summary.metrics()), summary.cost_usd, summary.latency_s,
              datetime.now(UTC).replace(tzinfo=None)])
 
@@ -372,3 +372,92 @@ def load_gold(conn: duckdb.DuckDBPyConnection, sample: list[dict], labels: list[
         [[r["posting_id"], r["skill_id"], r["requirement"], r["annotator_pass"],
           datetime.fromisoformat(r["labeled_at"]).replace(tzinfo=None), r["canonical"], r["surface"], r["split"],
           r["is_new"]] for r in labels])
+
+
+# ---------------- S6: evaluation ----------------
+def load_eval_mentions(conn: duckdb.DuckDBPyConnection, extractor: str, model: str, prompt_version: str,
+                       posting_ids: list[str]) -> list[dict]:
+    """ALL mentions (evidence passing or not) of one extractor version for the given postings."""
+    out: list[dict] = []
+    keys = ("posting_id", "surface", "canonical_guess", "requirement", "evidence_ok", "evidence_quote")
+    for i in range(0, len(posting_ids), 400):
+        chunk = posting_ids[i:i + 400]
+        marks = ", ".join("?" * len(chunk))
+        rows = conn.execute(
+            f"""SELECT m.posting_id, m.surface, m.canonical_guess, m.requirement, m.evidence_ok, m.evidence_quote
+                FROM skill_mentions m JOIN extractions e ON e.posting_id=m.posting_id AND e.run_id=m.run_id
+                     AND e.extractor=m.extractor
+                WHERE e.extractor=? AND e.model=? AND e.prompt_version=? AND e.status='ok'
+                  AND m.posting_id IN ({marks})""", [extractor, model, prompt_version, *chunk]).fetchall()
+        out += [dict(zip(keys, r, strict=True)) for r in rows]
+    return out
+
+
+def versions_covering(conn: duckdb.DuckDBPyConnection, extractor: str, posting_ids: list[str]) -> list[tuple]:
+    """(model, prompt_version, n postings covered), best coverage first, ties broken by recency."""
+    marks = ", ".join("?" * len(posting_ids))
+    return [tuple(r) for r in conn.execute(
+        f"""SELECT model, prompt_version, COUNT(*) FROM extractions
+            WHERE extractor=? AND status='ok' AND posting_id IN ({marks})
+            GROUP BY 1, 2 ORDER BY 3 DESC, MAX(created_at) DESC""", [extractor, *posting_ids]).fetchall()]
+
+
+def covered_ids(conn: duckdb.DuckDBPyConnection, extractor: str, model: str, prompt_version: str,
+                posting_ids: list[str]) -> set[str]:
+    marks = ", ".join("?" * len(posting_ids))
+    rows = conn.execute(
+        f"SELECT posting_id FROM extractions WHERE extractor=? AND model=? AND prompt_version=? AND status='ok' "
+        f"AND posting_id IN ({marks})", [extractor, model, prompt_version, *posting_ids]).fetchall()
+    return {r[0] for r in rows}
+
+
+def extraction_usage(conn: duckdb.DuckDBPyConnection, extractor: str, model: str, prompt_version: str,
+                     posting_ids: list[str]) -> dict:
+    marks = ", ".join("?" * len(posting_ids))
+    n, p, c, o, lat = conn.execute(
+        f"""SELECT COUNT(*), COALESCE(SUM(prompt_tokens), 0), COALESCE(SUM(cached_tokens), 0),
+                   COALESCE(SUM(completion_tokens), 0), COALESCE(SUM(latency_s), 0.0)
+            FROM extractions WHERE extractor=? AND model=? AND prompt_version=? AND status='ok'
+              AND posting_id IN ({marks})""", [extractor, model, prompt_version, *posting_ids]).fetchone()
+    return {"n": int(n), "prompt_tokens": int(p), "cached_tokens": int(c), "completion_tokens": int(o),
+            "latency_s": float(lat)}
+
+
+def company_meta(conn: duckdb.DuckDBPyConnection, company_ids: list[str]) -> dict[str, tuple[bool, str]]:
+    marks = ", ".join("?" * len(company_ids))
+    rows = conn.execute(f"SELECT company_id, is_target, employer_type FROM companies WHERE company_id IN ({marks})",
+                        company_ids).fetchall()
+    return {r[0]: (bool(r[1]), r[2] or "other") for r in rows}
+
+
+def insert_eval_run(conn: duckdb.DuckDBPyConnection, run_id: str, extractor: str, model: str, prompt_version: str,
+                    split: str, config: dict, metrics: dict, cost_usd: float, latency_s: float) -> None:
+    conn.execute("INSERT OR REPLACE INTO eval_runs VALUES (?,?,?,?,?,?,?,?,?,?)",
+                 [run_id, extractor, model, prompt_version, split, json.dumps(config, default=str),
+                  json.dumps(metrics, default=str), cost_usd, latency_s, datetime.now(UTC).replace(tzinfo=None)])
+
+
+def test_run_records(conn: duckdb.DuckDBPyConnection) -> list[tuple]:
+    """Every configuration that has been run or scored on the TEST split (visible record of test usage)."""
+    return [tuple(r) for r in conn.execute(
+        """SELECT extractor, model, prompt_version, COUNT(*), MIN(created_at) FROM eval_runs
+           WHERE split = 'test' GROUP BY 1, 2, 3 ORDER BY 5""").fetchall()]
+
+
+def extraction_details(conn: duckdb.DuckDBPyConnection, posting_id: str) -> list[dict]:
+    """Every stored extraction of one posting (all extractors/versions), newest first, with the raw reply."""
+    keys = ("extractor", "model", "prompt_version", "status", "problems", "strict_used", "truncated",
+            "prompt_tokens", "completion_tokens", "raw_response", "created_at")
+    rows = conn.execute(
+        """SELECT extractor, model, prompt_version, status, problems, strict_used, truncated, prompt_tokens,
+                  completion_tokens, raw_response, created_at FROM extractions WHERE posting_id = ?
+           ORDER BY extractor, created_at DESC""", [posting_id]).fetchall()
+    out = []
+    for r in rows:
+        d = dict(zip(keys, r, strict=True))
+        d["n_mentions"] = conn.execute(
+            "SELECT COUNT(*) FROM skill_mentions m JOIN extractions e ON e.posting_id=m.posting_id AND e.run_id=m.run_id "
+            "AND e.extractor=m.extractor WHERE e.posting_id=? AND e.extractor=? AND e.model=? AND e.prompt_version=?",
+            [posting_id, d["extractor"], d["model"], d["prompt_version"]]).fetchone()[0]
+        out.append(d)
+    return out
