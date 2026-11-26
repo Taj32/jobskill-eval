@@ -33,7 +33,8 @@ def resolve_mentions(rows: list[dict], dictionary: Dictionary, extractor: str = 
         if not canon and extractor == "e0" and r.get("canonical") in dictionary.entries:
             canon = [r["canonical"]]
         if canon:
-            resolved += [{"posting_id": r["posting_id"], "canonical": c, "requirement": r["requirement"]} for c in canon]
+            resolved += [{"posting_id": r["posting_id"], "canonical": c, "requirement": r["requirement"],
+                          "surface": r["surface"], "evidence_quote": r.get("evidence_quote") or ""} for c in canon]
             continue
         key = (r["surface"] or "").strip().lower()
         u = unmatched.setdefault(key, Unmatched(key, guess=r.get("canonical_guess") or "",

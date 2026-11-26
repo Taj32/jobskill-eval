@@ -461,3 +461,63 @@ def extraction_details(conn: duckdb.DuckDBPyConnection, posting_id: str) -> list
             [posting_id, d["extractor"], d["model"], d["prompt_version"]]).fetchone()[0]
         out.append(d)
     return out
+
+
+# ---------------- S7: final gap matrix and exports ----------------
+def load_track_postings(conn: duckdb.DuckDBPyConnection, snapshot_date: str, track: str, extractor: str, model: str,
+                        prompt_version: str) -> list[dict]:
+    """Main-stratum postings of a track that have a usable extraction, with what clustering and grouping need."""
+    keys = ("posting_id", "title", "geo_bucket", "healthcare_flag", "is_target", "employer_type", "company_id", "url")
+    rows = conn.execute(
+        """SELECT p.posting_id, p.title, p.geo_bucket, p.healthcare_flag, c.is_target, c.employer_type, p.company_id, p.url
+           FROM postings_kept p JOIN companies c ON c.company_id = p.company_id
+           JOIN extractions e ON e.posting_id = p.posting_id AND e.extractor=? AND e.model=? AND e.prompt_version=?
+                AND e.status='ok'
+           WHERE p.snapshot_date=? AND p.track=? AND p.stratum='main' ORDER BY p.posting_id""",
+        [extractor, model, prompt_version, snapshot_date, track]).fetchall()
+    return [dict(zip(keys, r, strict=True)) for r in rows]
+
+
+def load_track_posting_texts(conn: duckdb.DuckDBPyConnection, snapshot_date: str, track: str,
+                             posting_ids: list[str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for i in range(0, len(posting_ids), 400):
+        chunk = posting_ids[i:i + 400]
+        marks = ", ".join("?" * len(chunk))
+        for pid, text in conn.execute(
+                f"SELECT posting_id, text_clean FROM postings_kept WHERE snapshot_date=? AND track=? "
+                f"AND posting_id IN ({marks})", [snapshot_date, track, *chunk]).fetchall():
+            out[pid] = text or ""
+    return out
+
+
+def _sql_path(path) -> str:
+    return Path(path).as_posix().replace("'", "''")
+
+
+def export_postings_parquet(conn: duckdb.DuckDBPyConnection, snapshot_date: str, path) -> int:
+    """Posting metadata (no description text) for the dashboard; returns the row count."""
+    import re
+
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", snapshot_date):
+        raise ValueError(f"snapshot_date must be YYYY-MM-DD, got {snapshot_date!r}")
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    sql = (f"SELECT p.posting_id, p.track, p.stratum, p.company_id, c.name AS company, c.employer_type, c.is_target, "
+           f"p.title, p.location, p.geo_bucket, p.url, p.posted_at, p.min_yoe, p.healthcare_flag, p.snapshot_date "
+           f"FROM postings_kept p JOIN companies c ON c.company_id = p.company_id "
+           f"WHERE p.snapshot_date = DATE '{snapshot_date}' ORDER BY p.track, p.posting_id")
+    conn.execute(f"COPY ({sql}) TO '{_sql_path(path)}' (FORMAT PARQUET)")
+    return conn.execute(f"SELECT COUNT(*) FROM ({sql})").fetchone()[0]
+
+
+def export_skills_long_parquet(conn: duckdb.DuckDBPyConnection, rows: list[tuple], path) -> int:
+    """rows: (posting_id, track, canonical, category, level, requirement, surface, evidence_quote, extractor)."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    conn.execute("CREATE OR REPLACE TEMP TABLE skills_long_tmp (posting_id VARCHAR, track VARCHAR, canonical VARCHAR, "
+                 "category VARCHAR, level VARCHAR, requirement VARCHAR, surface VARCHAR, evidence_quote VARCHAR, "
+                 "extractor VARCHAR)")
+    if rows:
+        conn.executemany("INSERT INTO skills_long_tmp VALUES (?,?,?,?,?,?,?,?,?)", rows)
+    conn.execute(f"COPY skills_long_tmp TO '{_sql_path(path)}' (FORMAT PARQUET)")
+    conn.execute("DROP TABLE skills_long_tmp")
+    return len(rows)

@@ -1,0 +1,63 @@
+# Candidate gap-closing projects (spec s8). project_value = sum over covered skills of gap(s) * credibility / sessions,
+# per track, where credibility is 1.5 for a deployable artifact or reported eval numbers and 1.0 otherwise.
+# `covers` must be canonical skill names from config/skills.yaml (checked on load). `sessions` are MY ESTIMATES of
+# 2-hour sessions; edit them, delete what you would not build, and add more. artifact: deployable | eval | none
+projects:
+  - key: clinical_rag_aws
+    name: Clinical RAG with an evaluation harness on AWS, using Synthea FHIR data
+    covers: [rag, llms, llm evaluation, embeddings, vector databases, aws, fhir, python, docker, prompt engineering]
+    sessions: 6
+    artifact: deployable
+  - key: claims_dbt_airflow
+    name: Synthea/CMS claims -> dbt -> Airflow -> dashboard with HEDIS-style measures
+    covers: [dbt, airflow, sql, data modeling, data pipelines, hedis, claims data, data visualization, postgresql]
+    sessions: 5
+    artifact: deployable
+  - key: fhir_postgres_addon
+    name: Synthea FHIR -> Postgres add-on to the existing Health Data Analytics project
+    covers: [fhir, postgresql, sql, data modeling, ehr data]
+    sessions: 2
+    artifact: none
+    notes: an extension of a finished project, so no new deployable artifact
+  - key: punjabi_rag_mvp
+    name: Punjabi tutor RAG, 6-session eval-first MVP (hybrid retrieval, hallucination eval)
+    covers: [rag, llms, embeddings, information retrieval, llm evaluation, python, prompt engineering]
+    sessions: 6
+    artifact: eval
+  - key: aws_deploy_existing
+    name: Deploy an existing project (CT segmentation or Clinical NLP) on AWS with CI/CD
+    covers: [aws, docker, ci/cd, s3]
+    sessions: 2
+    artifact: deployable
+  # ---- suggested additions (Claude): they cover top gaps that the projects above do not touch. The session numbers are
+  # ---- GUESSES: edit them, or delete any project you would not build. `rank-projects` shows how sensitive the order is.
+  - key: fullstack_typescript_app
+    name: Full-stack TypeScript/React app with a Node API, tests and CI, deployed
+    covers: [typescript, react, node.js, rest apis, docker, ci/cd]
+    sessions: 4
+    artifact: deployable
+    notes: suggested; targets the typescript gap in Tracks A and C
+  - key: go_linux_service
+    name: Small Go service on Linux (REST API, Docker, CI) with load testing
+    covers: [go, linux, docker, rest apis, ci/cd]
+    sessions: 3
+    artifact: deployable
+    notes: suggested; targets the go and linux gaps in Track C
+  - key: cpp_systems_project
+    name: C++ systems project with benchmarks and unit tests
+    covers: [c++, linux, system design, unit testing]
+    sessions: 4
+    artifact: eval
+    notes: suggested; c++ is a top-2 gap in Tracks A and C, but your resume plan was to drop it unless you can solve mediums in it
+  - key: bi_dashboard_track_b
+    name: Power BI plus Excel dashboard on a public health dataset, published
+    covers: [power bi, excel, looker, data visualization, sql, tableau]
+    sessions: 2
+    artifact: deployable
+    notes: suggested; targets the excel, power bi and looker gaps in Track B
+  - key: tf_jax_model_project
+    name: TensorFlow and JAX re-implementation of an existing model with a benchmark
+    covers: [tensorflow, jax, deep learning, python]
+    sessions: 3
+    artifact: eval
+    notes: suggested; targets the tensorflow and jax gaps in Track A

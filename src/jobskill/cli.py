@@ -1273,6 +1273,179 @@ def cmd_gold_lint(args, settings: Settings) -> int:
     return 0
 
 
+def _group_skills(mentions: list[dict], pids: set[str], dictionary, exclude: set[str]) -> dict[str, list[str]]:
+    out: dict[str, set[str]] = {pid: set() for pid in pids}
+    for m in mentions:
+        if m["posting_id"] in out and m["canonical"] in dictionary.entries and dictionary.category(m["canonical"]) not in exclude:
+            out[m["posting_id"]].add(m["canonical"])
+    return {pid: sorted(v) for pid, v in out.items()}
+
+
+def cmd_final_gaps(args, settings: Settings) -> int:
+    from jobskill.analysis import cluster as cl
+    from jobskill.analysis.matrix import (attach_groups, base_rows, bootstrap, group_demand, prepare, write_matrix_csv,
+                                          write_meta)
+    from jobskill.analysis.report import render_clusters_md, render_matrix_md
+    from jobskill.analysis.sensitivity import build_variants, render_sensitivity_md, run_variants
+    from jobskill.extract.e0 import E0Extractor
+    from jobskill.extract.resolve import resolve_mentions
+    from jobskill.gap import PostingMeta
+    from jobskill.process.pipeline import load_pipeline_config
+    from jobskill.store import db
+
+    dictionary = _dictionary(settings)
+    cfg = load_yaml(settings.config_dir / "gap.yaml")
+    top_n = int(cfg["top_n"])
+    conn = db.connect(settings.db_path)
+    version = (args.model, args.prompt_version) if args.model and args.prompt_version \
+        else db.pick_extraction_version(conn, args.extractor)
+    if not version:
+        print(f"no successful {args.extractor} extractions yet")
+        return 1
+    model, pv = version
+    truth = db.load_truth_have(conn)
+    if not truth:
+        print("note: the truth table is empty, so every `have` is 0. Run `truth-validate --load` first.")
+    root = settings.data_dir.parent
+    exports, reports = root / "exports", root / "reports"
+    exports.mkdir(exist_ok=True)
+    reports.mkdir(exist_ok=True)
+    mentions, unmatched = resolve_mentions(db.load_gap_mentions(conn, args.extractor, model, pv), dictionary, args.extractor)
+    n_unmapped = sum(u.mentions for u in unmatched)
+    coverage = len(mentions) / (len(mentions) + n_unmapped) if mentions or n_unmapped else None
+    exclude = set(cfg.get("exclude_categories") or [])
+    source = f"{args.extractor} / {model} / {pv}"
+    print(f"source {source}; {coverage:.0%} of mentions map to the dictionary ({n_unmapped} unmapped mentions excluded)")
+    long_rows: list[tuple] = []
+    all_rows: dict[str, list] = {}
+    meta: dict[str, dict] = {}
+    for track, tcfg in load_pipeline_config(settings.config_dir).tracks.items():
+        posts = db.load_track_postings(conn, settings.snapshot_date, track, args.extractor, model, pv)
+        n_selected = db.load_gap_inputs(conn, settings.snapshot_date, track, args.extractor, model, pv)[1]
+        if not posts:
+            print(f"Track {track}: no postings with a usable extraction; skipped")
+            continue
+        pids = {p["posting_id"] for p in posts}
+        metas = [PostingMeta(p["posting_id"], bool(p["is_target"]), p["employer_type"] or "other") for p in posts]
+        inp = prepare(metas, mentions, dictionary, cfg)
+        rows = base_rows(inp, truth, cfg)
+        bootstrap(inp, rows, truth, cfg, args.n_boot, args.seed, top_n)
+        # --- sub-role clusters ---
+        titles = {p["posting_id"]: p["title"] or "" for p in posts}
+        direct = _group_skills(mentions, pids, dictionary, exclude)
+        res = cl.cluster_postings(cl.build_docs(titles, direct), (3, 6), args.seed)
+        cl.label_clusters(res, {k: set(v) for k, v in direct.items()}, titles)
+        by_cluster, _ = group_demand(inp, cfg, res.assign, "cluster")
+        geo = {p["posting_id"]: p["geo_bucket"] or "unplaced" for p in posts}
+        by_geo, _ = group_demand(inp, cfg, geo, "geo", min_size=args.min_geo)
+        cols = attach_groups(rows, by_cluster, by_geo)
+        write_matrix_csv(exports / f"gap_matrix_{track}.csv", rows, cols)
+        cluster_gaps = {c: base_rows(inp, truth, cfg, [p for p, cc in res.assign.items() if cc == c]) for c in res.sizes}
+        (reports / f"gap_matrix_{track}.md").write_text(
+            render_matrix_md(track, tcfg.name, rows, len(posts), n_selected, top_n, args.n_boot, source, coverage), encoding="utf-8")
+        (reports / f"clusters_{track}.md").write_text(render_clusters_md(track, tcfg.name, res, cluster_gaps, len(posts)),
+                                                      encoding="utf-8")
+        # --- sensitivity ---
+        if not args.no_sensitivity:
+            texts = db.load_track_posting_texts(conn, settings.snapshot_date, track, sorted(pids))
+            e0 = E0Extractor(dictionary)
+            e0_mentions = [{"posting_id": pid, "canonical": m.canonical, "requirement": m.requirement}
+                           for pid, text in texts.items() for m in e0.extract(text) if m.canonical]
+            report = run_variants(build_variants(metas, mentions, e0_mentions, dictionary, cfg), truth, top_n)
+            (reports / f"sensitivity_{track}.md").write_text(render_sensitivity_md(track, tcfg.name, report), encoding="utf-8")
+            robust = f"robust top-10: {len(report['robust'])}/10"
+        else:
+            robust = "sensitivity skipped"
+        all_rows[track] = rows
+        meta[track] = {"n_postings": len(posts), "n_selected": n_selected, "coverage": coverage, "source": source}
+        for m in mentions:
+            if m["posting_id"] in pids and m["canonical"] in dictionary.entries:
+                long_rows.append((m["posting_id"], track, m["canonical"], dictionary.category(m["canonical"]), "skill",
+                                  m["requirement"], m.get("surface", ""), m.get("evidence_quote", ""), args.extractor))
+        top = [r for r in rows if r.gap_pct > 0][:5]
+        print(f"Track {track}: {len(posts)}/{n_selected} postings, k={res.k}"
+              f"{' (weak structure)' if res.weak else ''}, {robust}")
+        for r in top:
+            stab = "n/a" if r.rank_stability is None else f"{r.rank_stability:.2f}"
+            print(f"   #{r.rank:<2} {r.skill:24} gap {r.gap_pct:5.1f} ({r.gap_lo or 0:.1f}-{r.gap_hi or 0:.1f})  "
+                  f"demand {r.demand_pct:5.1f}%  have {r.have:g}  stability {stab}")
+    write_meta(exports / "gap_meta.json", meta)
+    n_post = db.export_postings_parquet(conn, settings.snapshot_date, exports / "postings.parquet")
+    n_long = db.export_skills_long_parquet(conn, long_rows, exports / "skills_long.parquet")
+    print(f"exports/: gap_matrix_*.csv, postings.parquet ({n_post} rows), skills_long.parquet ({n_long} rows); reports/: "
+          f"gap_matrix_*.md, clusters_*.md" + ("" if args.no_sensitivity else ", sensitivity_*.md"))
+    print("next: python -m jobskill.cli rank-projects")
+    return 0
+
+
+def _load_matrices(settings: Settings) -> dict:
+    from jobskill.analysis.matrix import read_matrix_csv
+
+    out = {}
+    for path in sorted((settings.data_dir.parent / "exports").glob("gap_matrix_*.csv")):
+        out[path.stem.removeprefix("gap_matrix_")] = read_matrix_csv(path)
+    return out
+
+
+def cmd_rank_projects(args, settings: Settings) -> int:
+    from jobskill.analysis.matrix import read_meta
+    from jobskill.analysis.projects import (ProjectsError, decision_text, load_projects, modules_decision, rank_projects,
+                                            render_projects_md, session_sensitivity)
+    from jobskill.process.pipeline import load_pipeline_config
+
+    matrices = _load_matrices(settings)
+    if not matrices:
+        print("no exports/gap_matrix_*.csv yet: run `final-gaps` first")
+        return 1
+    try:
+        projects = load_projects(settings.config_dir / "projects.yaml", _dictionary(settings))
+    except ProjectsError as exc:
+        print(f"config/projects.yaml problems: {exc}")
+        return 1
+    names = {t: c.name for t, c in load_pipeline_config(settings.config_dir).tracks.items()}
+    ranked = {t: rank_projects(projects, rows, args.top) for t, rows in matrices.items()}
+    stability = {t: session_sensitivity(projects, rows) for t, rows in matrices.items()}
+    meta = read_meta(settings.data_dir.parent / "exports" / "gap_meta.json")
+    sizes = {t: m["n_postings"] for t, m in meta.items()}
+    decision = modules_decision(matrices, args.module_top, sizes)
+    out = settings.data_dir.parent / "reports" / "projects_ranked.md"
+    out.write_text(render_projects_md(ranked, decision, names, args.module_top, stability), encoding="utf-8")
+    for t, items in ranked.items():
+        print(f"Track {t}: " + " > ".join(
+            f"{r['key']} ({r['value']:.1f}, #1 in {stability[t][r['key']]['top1']:.0%} of session perturbations)" for r in items[:3]))
+    for mod, d in decision.items():
+        ranks = ", ".join(f"{t}: {('#' + str(r)) if r else '-'}" for t, r in d["ranks"].items())
+        print(f"{mod} {d['label']}: {decision_text(d)}  ({d['skill']} gap rank {ranks})")
+    print(f"wrote {out}")
+    return 0
+
+
+def cmd_real_hires(args, settings: Settings) -> int:
+    from jobskill.analysis.hires import compare, profile_summary, read_hires, render_hires_md
+
+    path = Path(args.hires) if args.hires else settings.data_dir / "manual" / "real_hires.csv"
+    if not path.exists():
+        print(f"no {path}. Copy the template (05_real_hire_profiles_template.csv) there, delete its example row, and add "
+              f"15-25 anonymized profiles per track (no names or profile URLs).")
+        return 1
+    matrices = _load_matrices(settings)
+    if not matrices:
+        print("no exports/gap_matrix_*.csv yet: run `final-gaps` first")
+        return 1
+    summary = profile_summary(read_hires(path), _dictionary(settings))
+    reports = settings.data_dir.parent / "reports"
+    for track, summ in summary.items():
+        if track not in matrices:
+            print(f"Track {track}: no gap matrix, skipped")
+            continue
+        table = compare(summ, matrices[track])
+        (reports / f"real_hires_{track}.md").write_text(render_hires_md(track, summ, table), encoding="utf-8")
+        wish = [r["skill"] for r in table if r["flag"] == "wish-list"][:5]
+        hidden = [r["skill"] for r in table if r["flag"] == "hidden signal"][:5]
+        print(f"Track {track}: {summ['n']} profiles | wish-list: {', '.join(wish) or '-'} | hidden signals: {', '.join(hidden) or '-'}")
+    return 0
+
+
 def cmd_report(args, settings: Settings) -> int:
     from jobskill.store import db
 
@@ -1411,6 +1584,22 @@ def build_parser() -> argparse.ArgumentParser:
     gl.add_argument("--include-sentences", action="store_true",
                     help="with --fix: also remove sentence-like labels (read the list first; a long skill name would be lost)")
     gl.set_defaults(fn=cmd_gold_lint)
+    fg = sub.add_parser("final-gaps", help="final gap matrix per track: CIs, rank stability, clusters, sensitivity, exports")
+    fg.add_argument("--extractor", choices=["e0", "e2"], default="e2")
+    fg.add_argument("--model")
+    fg.add_argument("--prompt-version")
+    fg.add_argument("--n-boot", type=int, default=1000)
+    fg.add_argument("--seed", type=int, default=20261130)
+    fg.add_argument("--min-geo", type=int, default=15, help="smallest geography bucket to report separately")
+    fg.add_argument("--no-sensitivity", action="store_true")
+    fg.set_defaults(fn=cmd_final_gaps)
+    rp = sub.add_parser("rank-projects", help="rank candidate projects by the gaps they close; decide modules M1/M2")
+    rp.add_argument("--top", type=int, default=5)
+    rp.add_argument("--module-top", type=int, default=15)
+    rp.set_defaults(fn=cmd_rank_projects)
+    rh = sub.add_parser("real-hires", help="compare hand-collected hire profiles with posting demand (optional)")
+    rh.add_argument("--hires", help="default: data/manual/real_hires.csv")
+    rh.set_defaults(fn=cmd_real_hires)
     sub.add_parser("gold-load", help="load sample + completed labels into DuckDB").set_defaults(fn=cmd_gold_load)
     gns = sub.add_parser("gold-new-skills", help="gold skills missing from the dictionary, as an apply-aliases CSV")
     gns.add_argument("--split", choices=["dev", "test", "all"], default="dev",

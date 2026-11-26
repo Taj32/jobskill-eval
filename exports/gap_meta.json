@@ -1,0 +1,20 @@
+{
+ "A": {
+  "coverage": 0.6141092877685671,
+  "n_postings": 181,
+  "n_selected": 181,
+  "source": "e2 / ollama:gpt-oss:20b / e2_v2"
+ },
+ "B": {
+  "coverage": 0.6141092877685671,
+  "n_postings": 36,
+  "n_selected": 36,
+  "source": "e2 / ollama:gpt-oss:20b / e2_v2"
+ },
+ "C": {
+  "coverage": 0.6141092877685671,
+  "n_postings": 349,
+  "n_selected": 349,
+  "source": "e2 / ollama:gpt-oss:20b / e2_v2"
+ }
+}

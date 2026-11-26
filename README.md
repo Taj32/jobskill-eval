@@ -4,7 +4,7 @@ Evaluated LLM skill-extraction pipeline over public ATS job postings: finds the 
 between three resumes (A: MLE/DS/AI, B: Health Data Analyst, C: SWE/DE) and current entry-level
 postings, and measures how trustworthy the extraction is. Spec: `docs/SPEC.md`.
 
-**Status: Session 6 of 8 (evaluation: E0 / E2 / E3 against the gold set).**
+**Status: Session 7 of 8 (final gap matrix, sub-role clusters, sensitivity, project ranking).**
 
 ## Hard rules
 No LinkedIn / Indeed / Glassdoor. Public ATS APIs (Greenhouse, Lever, Ashby), seed lists for
@@ -293,6 +293,35 @@ analysis, gap-ranking sensitivity, audit, test-usage record), `eval_metrics.json
 - **Unknown skills** are compared after a light symmetric normalization (case, hyphens, trailing plural s), applied
   identically to gold and predictions, so "data pipelines" matches "data pipeline" without a dictionary entry.
 - E1 (a span-tagger baseline) is optional in the spec and is not built.
+
+## S7: final gap matrix, clusters, sensitivity, project ranking
+```powershell
+git tag -l                                                   # s6-final marks the frozen S6 state
+python -m jobskill.cli recheck-evidence --extractor e2        # applies the whole-word evidence guard across the corpus
+python -m jobskill.cli final-gaps                             # matrix + CIs + clusters + sensitivity + parquet exports
+python -m jobskill.cli rank-projects                          # reports/projects_ranked.md + the dbt/AWS (M1/M2) decision
+python -m jobskill.cli real-hires                             # OPTIONAL: needs data/manual/real_hires.csv (see below)
+```
+- **Extractor:** E2 (zero-shot) is primary: it covers the whole corpus and tied E3 on the held-out test split (E3 exists only
+  for the gold postings). `--extractor e0` runs the same analysis on the keyword baseline. The sensitivity report compares
+  E2 with E0 and with their union.
+- **Outputs:** `exports/gap_matrix_{A,B,C}.csv` (demand and gap with 95% bootstrap CIs, required share, have, rank, **rank
+  stability** = share of resamples in which the skill stays in the top 30, demand by sub-role cluster and by geography),
+  `exports/postings.parquet` (metadata only, no posting text), `exports/skills_long.parquet`, and in `reports/`:
+  `gap_matrix_*.md`, `clusters_*.md`, `sensitivity_*.md`, `projects_ranked.md`.
+- **Clusters** use TF-IDF over title words and skills with k-means (k from 3 to 6 by silhouette). A silhouette below 0.15
+  is flagged "weak structure": then the groups are a reading aid, not real sub-roles (expect this for the small Track B).
+- **Coverage:** only mentions that map to the dictionary enter the matrix; the printed coverage percentage says how many
+  were excluded. Grow the dictionary (`apply-aliases`, `dictionary-diff`) and re-run to include more.
+- **Project robustness:** session counts are guesses, so `rank-projects` re-ranks 1,000 times with every project's sessions
+  independently scaled by up to +-50% and reports how often each project is #1 and in the top 3. Trust a #1 that holds in
+  most perturbations; treat a project that is #1 in 30% as a coin-flip against its neighbours. Values are per project and
+  not additive: projects that share skills (aws, docker) double-count them.
+- **Projects:** edit `config/projects.yaml` (sessions are estimates; skill names are checked against the dictionary).
+  `project_value = sum(gap) x credibility / sessions`. M1 (dbt) and M2 (AWS) are recommended only if the skill is a top-15 gap
+  in some track.
+- **Real hires (optional):** copy the template to `data/manual/real_hires.csv`, delete its example row, add 15-25 anonymized
+  profiles per track. The report flags wish-list and hidden-signal skills; at this n it gives ratios, not p-values.
 
 ## Layout
 `config/` yaml settings and the company list (names only) - `src/jobskill/` code -
