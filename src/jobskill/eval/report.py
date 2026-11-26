@@ -87,11 +87,13 @@ def render_summary(split: str, n_postings: int, gold_pairs: int, gold_known_shar
     L += ["", "## Hallucination audit", ""]
     if audit and audit["judged"]:
         c = audit["counts"]
-        L += [f"{audit['judged']} of {audit['sampled']} sampled false positives judged: truly absent {c.get('truly_absent', 0)}, "
-              f"gold miss {c.get('gold_miss', 0)}, normalization error {c.get('normalization_error', 0)}.",
-              f"Estimated true hallucination share of false positives: {f3(audit['estimated_true_hallucination_rate_of_fp'])}; "
-              f"estimated precision if gold misses count as correct: {f3(audit['estimated_adjusted_precision'])} "
-              "(an estimate from a small sample)."]
+        L += [f"{audit['judged']} of {audit['sampled']} sampled false positives judged: gold miss {c.get('gold_miss', 0)}, "
+              f"normalization error {c.get('normalization_error', 0)}, not a skill {c.get('not_a_skill', 0)}, "
+              f"truly absent from the posting {c.get('truly_absent', 0)}.",
+              f"Estimated share of false positives that are fabrications: {f3(audit['estimated_true_hallucination_rate_of_fp'])}; "
+              f"estimated precision if the posting-supported ones (gold misses, wording misses) count as correct: "
+              f"{f3(audit['estimated_adjusted_precision'])} (a small-sample estimate). Scored predictions have already passed "
+              "the evidence guard, so fabrications are the guard's leakage; the guard's catch rate is the evidence-fail column."]
     else:
         L.append("not done yet: run `eval-audit-sample`, fill the `verdict` column, then `eval-audit-summary`.")
     L += ["", "## Test-split usage record", ""]

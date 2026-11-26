@@ -86,7 +86,7 @@ def test_audit_sampling_rows_roundtrip_and_summary(tmp_path):
     assert full["estimated_hallucination_rate_of_all_predictions"] == pytest.approx(5 * 0.5 / 15)
     rows[0]["verdict"] = "nonsense"
     assert summarize_audit(rows, 10, 5)["invalid_verdicts"] == ["nonsense"] and set(VERDICTS) == {
-        "truly_absent", "gold_miss", "normalization_error"}
+        "truly_absent", "gold_miss", "normalization_error", "not_a_skill"}
 
 
 # ---------------- E3 through the generic run loop ----------------
@@ -195,3 +195,21 @@ def test_shipped_eval_config_selects_a_known_prompt_label():
     from jobskill.eval.fewshot import FEWSHOT_NOTES
     cfg = yaml.safe_load((ROOT / "config" / "eval.yaml").read_text(encoding="utf-8"))
     assert cfg["e3"]["prompt_label"] in FEWSHOT_NOTES
+
+
+def test_refresh_keeps_typed_verdicts_and_the_summary_counts_all_four_kinds():
+    from jobskill.eval.audit import merge_existing
+    old = [{"posting_id": "p1", "skill": "python", "verdict": "gold_miss", "notes": "named in the quote"},
+           {"posting_id": "p1", "skill": "sql", "verdict": "", "notes": ""}]
+    fresh = [{"posting_id": "p1", "skill": "python", "evidence_quote": "NEW", "verdict": "", "notes": ""},
+             {"posting_id": "p1", "skill": "sql", "evidence_quote": "NEW", "verdict": "", "notes": ""},
+             {"posting_id": "p2", "skill": "aws", "evidence_quote": "NEW", "verdict": "", "notes": ""}]
+    rows, kept = merge_existing(fresh, old)
+    assert kept == 1 and rows[0]["verdict"] == "gold_miss" and rows[0]["evidence_quote"] == "NEW"
+    assert rows[1]["verdict"] == "" and rows[2]["verdict"] == ""
+    four = [{"verdict": v} for v in ["gold_miss"] * 6 + ["normalization_error"] * 2 + ["not_a_skill"] * 1 + ["truly_absent"] * 1]
+    res = summarize_audit(four, 90, 10)
+    assert res["counts"] == {"gold_miss": 6, "normalization_error": 2, "not_a_skill": 1, "truly_absent": 1}
+    assert res["estimated_true_hallucination_rate_of_fp"] == 0.1
+    assert res["estimated_adjusted_precision"] == pytest.approx((90 + 10 * 0.8) / 100)    # gold + wording misses are supported
+    assert res["estimated_hallucination_rate_of_all_predictions"] == pytest.approx(10 * 0.1 / 100)

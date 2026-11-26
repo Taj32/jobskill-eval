@@ -1115,7 +1115,8 @@ def cmd_eval_score(args, settings: Settings) -> int:
 
 
 def cmd_eval_audit_sample(args, settings: Settings) -> int:
-    from jobskill.eval.audit import audit_rows, sample_false_positives, write_audit
+    from jobskill.eval.audit import (VERDICT_HELP, audit_rows, merge_existing, read_audit, sample_false_positives,
+                                     write_audit)
     from jobskill.eval.metrics import false_positives
     from jobskill.store import db
 
@@ -1133,12 +1134,16 @@ def cmd_eval_audit_sample(args, settings: Settings) -> int:
     tracks = {r["posting_id"]: r["track"] for r in sample}
     rows = audit_rows(chosen, sets, meta, {p: texts[p]["text"] for p in pids}, tracks)
     out = settings.data_dir.parent / "reports" / "eval" / split / f"hallucination_audit_{args.extractor}.csv"
+    kept = 0
+    if out.exists():
+        rows, kept = merge_existing(rows, read_audit(out))
     write_audit(out, rows)
     print(f"{len(fps)} false positives for {args.extractor.upper()} on {split}; sampled {len(rows)} -> {out}")
-    print("Open it and fill `verdict` for each row with exactly one of:")
-    print("  truly_absent         the posting does not name this skill (a real hallucination)")
-    print("  gold_miss            the posting DOES name it; my gold labels missed it")
-    print("  normalization_error  it is named, but the dictionary/normalization mapped it to the wrong skill")
+    if kept:
+        print(f"kept {kept} verdict/notes already in the file; quote columns were refreshed")
+    print("Fill `verdict` for each row with exactly one of:")
+    for name, text in VERDICT_HELP.items():
+        print(f"  {name:20} {text}")
     print("Then run `eval-audit-summary` (and re-run `eval-score` to put it in the report).")
     return 0
 

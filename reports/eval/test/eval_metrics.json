@@ -286,7 +286,7 @@
    "evidence": null,
    "cost_latency": {
     "n": 40,
-    "latency_s_per_1000": 66.90975999999864,
+    "latency_s_per_1000": 66.61287999995693,
     "hosted_equivalent_usd_per_1000": 0.0,
     "tokens_in_per_posting": 0.0,
     "tokens_out_per_posting": 0.0

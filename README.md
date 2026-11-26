@@ -248,7 +248,7 @@ python -m jobskill.cli eval-score --split dev --extractors e0,e2,e3
 # 3. FINAL: E3 on TEST, once per final configuration, then score
 python -m jobskill.cli eval-e3 --split test --confirm-final
 python -m jobskill.cli eval-score --split test
-# 4. hallucination audit: 30 sampled false positives that YOU classify
+# 4. audit of 30 sampled false positives that YOU classify (gold_miss / normalization_error / not_a_skill / truly_absent)
 python -m jobskill.cli eval-audit-sample --extractor e2     # fill the `verdict` column in the CSV it writes
 python -m jobskill.cli eval-audit-summary --extractor e2
 python -m jobskill.cli eval-score --split test              # re-run to put the audit in eval_summary.md
@@ -261,6 +261,12 @@ analysis, gap-ranking sensitivity, audit, test-usage record), `eval_metrics.json
 - **Scoring conventions:** gold = pass-1 labels; soft skills excluded both sides; an unknown skill is compared as
   `new:<text>` on both sides; presence is scored at the canonical level named (parents are not expanded); requirement
   accuracy is measured on true positives only.
+- **The audit asks why a false positive is still a false positive.** Scored LLM predictions already passed the
+  evidence guard (their words are in the posting), so `truly_absent` (a fabrication that got past the guard) should be
+  rare; the usual causes are `gold_miss` (the posting names it, my labels missed it), `normalization_error`
+  (wording or mapping) and `not_a_skill` (named, but a duty, data type, soft or implied item). Re-running
+  `eval-audit-sample` refreshes the quote columns and keeps the verdicts already typed. Never add audited skills to
+  the gold labels: that would grade the extractor against its own output.
 - **Two views are reported.** The open view compares unknown skills as `new:<text>` (string match on both sides); the
   **closed view** keeps dictionary skills only. If most gold skills are outside the dictionary, read the closed view for
   extractor quality and the open view as a coverage-limited upper bound. The report also lists the requirement

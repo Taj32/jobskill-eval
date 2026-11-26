@@ -183,3 +183,15 @@ def test_unknown_skill_keys_are_normalized_symmetrically_so_trivial_variants_mat
                                  "evidence_ok": True, "evidence_quote": "q"}], D, ["p1"])
     assert pred == {"p1": {"new:data pipeline": "required"}}
     assert evaluate(normalize_new_keys(gold), pred, CAT, n_boot=0)["micro_f1"] == 1.0
+
+
+def test_evidence_details_follow_the_key_when_symmetric_normalization_renames_it():
+    ms = [{"posting_id": "p1", "surface": "prompting skills", "canonical_guess": "", "requirement": "required",
+           "evidence_ok": True, "evidence_quote": "Strong prompting skills"},
+          {"posting_id": "p1", "surface": "Repositories and Factories", "canonical_guess": "", "requirement": "preferred",
+           "evidence_ok": True, "evidence_quote": "knowledge of Repositories and Factories"}]
+    sets, meta = mentions_to_sets(ms, D, ["p1"])
+    assert sorted(sets["p1"]) == ["new:prompting skill", "new:repositories and factorie"]      # the stemmed keys
+    for key in sets["p1"]:
+        assert key in meta["p1"], key                                                         # ...and their evidence is found
+    assert meta["p1"]["new:prompting skill"]["quote"] == "Strong prompting skills"

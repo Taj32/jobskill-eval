@@ -1,6 +1,6 @@
 # Evaluation summary: test split
 
-Generated 2026-11-26 01:04 UTC. 40 postings, 1035 gold (posting, skill) pairs. Gold = my pass-1 labels; soft skills excluded; unknown skills compared as `new:<text>` on both sides. Dictionary covers 0.375 of gold pairs. Intervals are 95% bootstrap CIs over postings.
+Generated 2026-11-26 01:55 UTC. 40 postings, 1035 gold (posting, skill) pairs. Gold = my pass-1 labels; soft skills excluded; unknown skills compared as `new:<text>` on both sides. Dictionary covers 0.375 of gold pairs. Intervals are 95% bootstrap CIs over postings.
 
 ## Comparison
 
@@ -66,12 +66,15 @@ Postings with ZERO predicted skills (check these for a broken extraction): E2: g
 
 ## Hallucination audit
 
-not done yet: run `eval-audit-sample`, fill the `verdict` column, then `eval-audit-summary`.
+30 of 30 sampled false positives judged: gold miss 24, normalization error 3, not a skill 2, truly absent from the posting 1.
+Estimated share of false positives that are fabrications: 0.033; estimated precision if the posting-supported ones (gold misses, wording misses) count as correct: 0.986 (a small-sample estimate). Scored predictions have already passed the evidence guard, so fabrications are the guard's leakage; the guard's catch rate is the evidence-fail column.
 
 ## Test-split usage record
 
-1 configuration(s) evaluated on test (each row is one configuration):
-- e3 / ollama:gpt-oss:20b / e2_v2+e3_v1+k3+ollama: 1 record(s), first on 2026-11-26 01:04:05.476298
+3 configuration(s) evaluated on test (each row is one configuration):
+- e3 / ollama:gpt-oss:20b / e2_v2+e3_v1+k3+ollama: 4 record(s), first on 2026-11-26 01:04:05.476298
+- e0 / keyword / e0_8edc13d6: 3 record(s), first on 2026-11-26 01:04:09.962522
+- e2 / ollama:gpt-oss:20b / e2_v2: 3 record(s), first on 2026-11-26 01:04:12.098873
 More than one E3 or E2 configuration here means the test set was used for selection; say so in the write-up.
 
 ## Limitations

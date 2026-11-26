@@ -216,3 +216,17 @@ def test_e0_keeps_the_strongest_requirement_per_skill():
     text = "Requirements\n- Python\nPreferred\n- Python and Docker"
     got = {m.canonical: m.requirement for m in E0Extractor(DICT).extract(text)}
     assert got == {"python": "required", "docker": "preferred"}
+
+
+def test_guard_matches_the_surface_as_whole_words_not_inside_longer_words():
+    from jobskill.extract.evidence import check_evidence, normalize_for_match
+    quote = "Experience performing exploratory data analysis on structured and unstructured data"
+    text = normalize_for_match(quote)
+    assert check_evidence(quote, "unstructured data", text) == (True, None)
+    assert check_evidence(quote, "structured data", text) == (False, "surface_not_in_quote")   # only inside "unstructured"
+    assert check_evidence(quote, "structured", text) == (True, None)                           # a real whole word
+    for q, surface in [("We use C++ and Node.js daily", "C++"), ("We use C++ and Node.js daily", "Node.js"),
+                       ("Skills: .NET, C#, and SQL Server", ".NET"), ("Skills: .NET, C#, and SQL Server", "C#"),
+                       ("Hands-on experience with CI/CD pipelines", "CI/CD"), ("Experience with APIs", "APIs")]:
+        assert check_evidence(q, surface, normalize_for_match(q)) == (True, None), (q, surface)
+    assert check_evidence("Experience with Pythonic style", "Python", normalize_for_match("Experience with Pythonic style"))[0] is False

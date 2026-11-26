@@ -95,7 +95,13 @@ def mentions_to_sets(mentions: list[dict], dictionary: Dictionary,
             if c not in sets[pid] or RANK[m["requirement"]] > RANK[sets[pid][c]]:
                 sets[pid][c] = m["requirement"]
             meta[pid].setdefault(c, {"surface": m["surface"], "quote": m.get("evidence_quote") or ""})
-    return normalize_new_keys(drop_soft(sets, dictionary)), meta
+    # the symmetric normalization renames some keys ("prompting skills" -> "prompting skill"): re-key the evidence
+    # details too, or the audit looks them up under the old key and finds nothing
+    rekeyed: dict[str, dict[str, dict]] = {pid: {} for pid in posting_ids}
+    for pid, details in meta.items():
+        for key, value in details.items():
+            rekeyed[pid].setdefault(scoring_key(key), value)
+    return normalize_new_keys(drop_soft(sets, dictionary)), rekeyed
 
 
 def evidence_failure(mentions: list[dict], posting_ids: list[str]) -> tuple[int, int]:

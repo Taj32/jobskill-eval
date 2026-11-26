@@ -27,7 +27,7 @@ def check_evidence(quote: str, surface: str, text_norm: str) -> tuple[bool, str 
     """Return (ok, reject_reason). `text_norm` is normalize_for_match(posting text), computed once.
 
     Rules (spec s6): quote <= 200 chars, quote is a substring of the posting after normalization,
-    and the surface phrase appears inside the quote.
+    and the surface phrase appears inside the quote as whole words.
     """
     if not quote or not quote.strip():
         return False, "empty_quote"
@@ -37,6 +37,12 @@ def check_evidence(quote: str, surface: str, text_norm: str) -> tuple[bool, str 
     if not q or q not in text_norm:
         return False, "quote_not_in_text"
     s = normalize_for_match(surface or "").strip(_BOUNDARY)
-    if not s or s not in q:
+    if not s or not _contains_phrase(q, s):
         return False, "surface_not_in_quote"
     return True, None
+
+
+def _contains_phrase(haystack: str, phrase: str) -> bool:
+    """`phrase` occurs in `haystack` as whole words: "structured data" is NOT found inside "unstructured data"
+    (a plain substring test accepted it)."""
+    return re.search(r"(?<![a-z0-9_])" + re.escape(phrase) + r"(?![a-z0-9_])", haystack) is not None
