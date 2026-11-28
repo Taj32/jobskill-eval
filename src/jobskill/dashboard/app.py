@@ -24,12 +24,7 @@ STATUS = {"TP": "✅ both agree", "FP": "⚠️ model only", "FN": "❌ model mi
 
 
 def find_data() -> Path | None:
-    here = Path(__file__).resolve().parent
-    cands = [Path(os.environ["JOBSKILL_DATA"])] if os.environ.get("JOBSKILL_DATA") else []
-    cands.append(here / "dashboard_data")                                   # inside a Space
-    for anc in here.parents[:4]:
-        cands += [anc / "dashboard_data_private", anc / "dashboard_data"]   # inside the repo
-    return next((c for c in cands if (c / "meta.json").exists()), None)
+    return core.find_data(Path(__file__).resolve().parent, os.environ.get("JOBSKILL_DATA"))
 
 
 @st.cache_resource

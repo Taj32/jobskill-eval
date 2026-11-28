@@ -93,3 +93,26 @@ def test_explorer_summary_and_highlighting():
     assert core.explorer_summary({"rows": []})["precision"] is None
     hl = core.highlight_skills("We use Python, SQL and C++; not pythonic or Pythons.", ["python", "sql", "c++", ""])
     assert hl == "We use **Python**, **SQL** and **C++**; not pythonic or Pythons."
+
+
+def test_find_data_an_explicit_setting_is_authoritative_and_the_search_order_is_private_first(tmp_path):
+    def bundle(path):
+        path.mkdir(parents=True)
+        (path / "meta.json").write_text("{}", encoding="utf-8")
+        return path
+    repo = tmp_path / "repo"
+    here = repo / "src" / "jobskill" / "dashboard"
+    here.mkdir(parents=True)
+    assert core.find_data(here, None) is None
+    public = bundle(repo / "dashboard_data")
+    assert core.find_data(here, None) == public                                  # a committed public bundle in the repo root
+    private = bundle(repo / "dashboard_data_private")
+    assert core.find_data(here, None) == private                                 # the private bundle wins when both exist
+    beside = bundle(here / "dashboard_data")
+    assert core.find_data(here, None) == beside                                  # a bundle next to the app (a Space) is first
+    other = bundle(tmp_path / "somewhere")
+    assert core.find_data(here, str(other)) == other                             # an explicit setting is used as given
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert core.find_data(here, str(empty)) is None                              # ...and NEVER falls back to another bundle
+    assert core.find_data(here, str(tmp_path / "does-not-exist")) is None

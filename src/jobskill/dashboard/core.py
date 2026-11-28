@@ -76,6 +76,22 @@ def load_bundle(path) -> Bundle:
     return b
 
 
+def find_data(here: Path, env: str | None = None) -> Path | None:
+    """Locate the bundle directory.
+
+    An explicit `env` (the JOBSKILL_DATA setting) is authoritative: if it is set but holds no bundle the answer is None,
+    never a silent fallback to some other bundle. Without it: a bundle beside the app (a Hugging Face Space), then, walking
+    up the repo, the private bundle before the public one.
+    """
+    if env:
+        explicit = Path(env)
+        return explicit if (explicit / "meta.json").exists() else None
+    cands = [here / "dashboard_data"]
+    for anc in here.parents[:4]:
+        cands += [anc / "dashboard_data_private", anc / "dashboard_data"]
+    return next((c for c in cands if (c / "meta.json").exists()), None)
+
+
 # ---------------------------------------------------------------- lenses
 def group_columns(rows: list[dict]) -> list[str]:
     return sorted({k for r in rows for k in r if k.startswith(GROUP_PREFIXES)})
